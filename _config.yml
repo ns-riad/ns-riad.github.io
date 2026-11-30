@@ -14,8 +14,9 @@ description: > # the ">" symbol means to ignore newlines until "footer_text:"
 
 keywords: Md Nazmus Shakib, machine learning, intelligent transportation systems, cyber-physical systems, mixed autonomy, UAH
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: favicon.svg # tab icon in /assets/img/ (three inputs fusing into one: a neuron / multimodal fusion). An emoji also works, e.g. 🧠
-apple_touch_icon: apple-touch-icon.png # image name in /assets/img/ (or a rooted path / absolute URL) used for iOS home-screen bookmarks; needs a real 180x180 PNG, since Safari ignores the emoji favicon above. Left empty, iOS falls back to a screenshot of the page.
+icon: favicon.svg # fallback only; the tab icon is chosen by `site_icon` below
+site_icon: favicon.svg # tab + phone home-screen icon: any SVG/PNG in assets/logos/ (see _plugins/site_icon.rb)
+apple_touch_icon: apple-touch-icon.png # fallback only; set automatically from `site_icon` above
 
 url: https://ns-riad.github.io # the base hostname & protocol for your site
 baseurl: # the subpath of your site, e.g. /blog/. Leave blank for root

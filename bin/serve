@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Start the local preview safely:  bin/serve   (extra flags are passed to jekyll, e.g. bin/serve --drafts)
+#  1. stops any earlier preview of this site that is still holding the ports (e.g. paused with Ctrl+Z)
+#  2. turns Ctrl+Z off while the server runs, so it can't be paused by accident (Ctrl+C still stops it)
+#  3. restores your terminal settings when the server stops
+cd "$(dirname "$0")/.." || exit 1
+
+for port in 4000 35729; do
+  for pid in $(lsof -tiTCP:"$port" -sTCP:LISTEN 2>/dev/null); do
+    if ps -p "$pid" -o command= | grep -q jekyll; then
+      echo "Stopping an old preview server (pid $pid) on port $port"
+      kill -CONT "$pid" 2>/dev/null; kill "$pid" 2>/dev/null; sleep 1; kill -9 "$pid" 2>/dev/null
+    fi
+  done
+done
+
+old_stty=$(stty -g 2>/dev/null)
+stty susp undef 2>/dev/null          # Ctrl+Z does nothing while serving
+trap '[ -n "$old_stty" ] && stty "$old_stty" 2>/dev/null' EXIT
+
+bundle exec jekyll serve --livereload "$@"

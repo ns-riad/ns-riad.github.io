@@ -17,7 +17,7 @@ backend:
 app_title: Content portal
 site_url: https://ns-riad.github.io
 display_url: https://ns-riad.github.io
-logo_url: /assets/img/favicon.svg
+logo_url: /assets/logos/neuron-smooth.svg
 show_preview_links: true
 
 # images inserted into posts etc. go here; photos have their own folder (below)

@@ -32,6 +32,13 @@
     if (!heads.length) return nav.remove();
     document.body.appendChild(nav); // fixed to the window, outside the theme's scrolling wrapper
     nav.hidden = false;
+    document.documentElement.classList.add("has-pjnav");
+    var sheetList = nav.querySelector(".pjnav-sheet .pjnav-list");
+    var topLi = document.createElement("li"), topA = document.createElement("a");
+    topA.href = "#"; topA.className = "pjnav-top";
+    topA.innerHTML = '<span class="n">↑</span><span class="t">Back to top</span>';
+    topA.addEventListener("click", function (e) { e.preventDefault(); setOpen(false); scrollTo({ top: 0, behavior: "smooth" }); });
+    topLi.appendChild(topA);
     nav.style.setProperty("--pjtl-n", heads.length);
     var fab = nav.querySelector(".pjnav-fab"), tlFill = nav.querySelector(".pjtl-fill"),
       ring = nav.querySelector(".pjnav-ring .fg"), num = nav.querySelector(".pjnav-fab-num");
@@ -85,6 +92,7 @@
       goTo(h);
     });
 
+    sheetList.insertBefore(topLi, sheetList.firstChild);
     function setOpen(o) { nav.classList.toggle("is-open", o); fab.setAttribute("aria-expanded", o); }
     fab.addEventListener("click", function (e) { e.stopPropagation(); setOpen(!nav.classList.contains("is-open")); });
     document.addEventListener("click", function (e) { if (!nav.contains(e.target)) setOpen(false); });

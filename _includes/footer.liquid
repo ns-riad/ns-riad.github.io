@@ -1,14 +1,13 @@
 {% comment %}
   SITE OVERRIDE of al_folio_core/_includes/footer.liquid
-  Change: one concise, centred line, "© 2026 Md Nazmus Shakib · Updated Nov 2026 ·", where the last
-  faint "·" opens the /admin content portal. `last_updated: false` in _config.yml hides the date part.
+  Change: one concise, centred line, "© 2026 Md Nazmus Shakib · Updated Nov 2026 ·", where the
+  "·" before "Updated" quietly opens the /admin content portal. `last_updated: false` in _config.yml hides the date part.
 {% endcomment %}
 {% capture footer_contents %}
   <span class="ft-line">
     &copy; {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}
     {%- if site.impressum_path %} · <a href="{{ site.impressum_path | relative_url }}">Impressum</a>{% endif %}
-    {%- if site.last_updated %} · Updated {{ site.time | date: '%b %Y' }}{% endif %}
-    <a class="footer-admin" href="{{ '/admin/' | relative_url }}" rel="nofollow" aria-label="Site admin" title="Admin">·</a>
+    {%- if site.last_updated %} <a class="footer-admin" href="{{ '/admin/' | relative_url }}" rel="nofollow" aria-label="Site admin">·</a> Updated {{ site.time | date: '%b %Y' }}{% endif %}
   </span>
 {% endcapture %}
 

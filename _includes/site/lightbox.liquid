@@ -24,7 +24,10 @@
       e.preventDefault();
       img.src = t.dataset.certImg;
       img.alt = t.dataset.certTitle || "";
-      title.textContent = t.dataset.certTitle || "";
+      // project figures: reuse the caption already on the page, so math shows typeset (not raw $$…$$)
+      var cap = t.closest("figure") && t.closest("figure").querySelector("figcaption");
+      if (cap) title.innerHTML = cap.innerHTML;
+      else title.textContent = t.dataset.certTitle || "";
       if (t.dataset.certPdf) { pdf.href = t.dataset.certPdf; pdf.hidden = false; } else { pdf.hidden = true; }
       dlg.showModal();
     });

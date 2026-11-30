@@ -52,7 +52,7 @@ $dark-glow: 1; /* dark mode: golden-brown glow + grain, 0 to 1 (0 = plain dark) 
     --global-newsletter-bg-color: #{$paper-card-light};
     --global-divider-color: rgba(84, 60, 26, 0.14);
     --global-text-color: #2a2521; /* warm near-black, softer on ivory */
-    --global-text-color-light: #7a7066;
+    --global-text-color-light: #665c52; /* 5.1:1 on the page, meets WCAG AA */
     --global-footer-bg-color: #{$footer-light};
     --global-footer-text-color: #f3e6c8;
     --global-footer-link-color: #fff8e6;
@@ -2991,7 +2991,6 @@ details.pj-more {
       box-shadow 0.25s $ease,
       border-color 0.25s $ease;
     &:hover {
-      transform: translateY(-2px);
       border-left-color: var(--global-theme-color);
       box-shadow: 0 12px 26px -18px color-mix(in srgb, var(--global-theme-color) 60%, transparent);
     }
@@ -3850,5 +3849,150 @@ footer .ft-line {
   }
   html.nav-hidden progress#progress {
     transform: translateY(-80px);
+  }
+}
+
+/* ---------- BRAND MARK: NSR logo in navbar and footer ---------- */
+.brand-mark {
+  display: inline-flex;
+  vertical-align: -0.38em;
+  margin-right: 0.5rem;
+  img {
+    width: 28px;
+    height: 28px;
+    transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+  .bm-dark {
+    display: none;
+  }
+}
+html[data-theme="dark"] .brand-mark {
+  .bm-light {
+    display: none;
+  }
+  .bm-dark {
+    display: inline;
+  }
+}
+.navbar-brand:hover .brand-mark img {
+  transform: rotate(-8deg) scale(1.06);
+}
+.navbar-brand.brand-home .brand-mark {
+  margin-right: 0;
+}
+.ft-mark {
+  width: 14px;
+  height: 14px;
+  margin-right: 0.35rem;
+  vertical-align: -0.15em;
+  opacity: 0.9;
+}
+
+/* 404 page */
+.nf {
+  text-align: center;
+  padding: 1.5rem 0 2rem;
+}
+.nf-mark {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 1rem;
+}
+.nf-lead {
+  max-width: 460px;
+  margin: 0 auto 1.25rem;
+  text-align: center !important;
+  color: var(--global-text-color-light);
+}
+.nf-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+/* CV header mark */
+.cvx-mark {
+  width: 30px;
+  height: 30px;
+  margin-right: 0.55rem;
+  vertical-align: -0.22em;
+}
+html[data-theme="dark"] .cvx-mark {
+  content: url("/assets/logos/nsr-flat-cobalt-light.svg");
+}
+
+/* ---------- RESEARCH THEMES (top of /research/) ---------- */
+.rthemes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0.5rem 0 2rem;
+}
+.rtheme {
+  padding: 1.1rem 1.15rem 1rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 10px;
+  background: var(--global-card-bg-color);
+  display: flex;
+  flex-direction: column;
+  h2 {
+    font-size: 1.02rem;
+    font-weight: 600;
+    margin: 0.6rem 0 0.35rem;
+  }
+  p {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--global-text-color-light);
+    margin: 0 0 0.7rem;
+    flex: 1;
+    text-align: left !important; /* narrow cards: justified text leaves gaps */
+    hyphens: manual !important;
+  }
+  a,
+  .rtheme-note {
+    font-size: 0.8rem;
+  }
+  a i {
+    font-size: 0.7rem;
+    transition: transform 0.25s $ease;
+  }
+  a:hover i {
+    transform: translateX(3px);
+  }
+  .rtheme-note {
+    color: var(--global-text-color-light);
+    font-style: italic;
+  }
+}
+.rtheme-ic {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--global-theme-color);
+  background: color-mix(in srgb, var(--global-theme-color) 10%, transparent);
+}
+@media (max-width: 760px) {
+  .rthemes {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* skip link: first Tab press on any page jumps past the menu */
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -3rem;
+  z-index: 2100;
+  padding: 0.45rem 0.8rem;
+  border-radius: 6px;
+  background: var(--global-theme-color);
+  color: #fff !important;
+  font-size: 0.85rem;
+  transition: top 0.2s $ease;
+  &:focus {
+    top: 0.6rem;
   }
 }

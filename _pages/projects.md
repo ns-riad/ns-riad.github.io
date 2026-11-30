@@ -2,7 +2,7 @@
 layout: page
 title: Projects
 permalink: /projects/
-description: Research and coursework projects, from traffic dynamics to processors.
+description: Research and coursework projects in multimodal fusion, traffic control, machine learning and computer architecture, several with full technical write-ups.
 nav: true
 nav_order: 3
 display_categories: [research, coursework]

@@ -1,0 +1,50 @@
+---
+layout: page
+permalink: /research/
+title: Research
+description: Research on reliable multimodal learning, trustworthy machine intelligence and mixed-autonomy traffic for autonomous and cyber-physical systems. Publications listed newest first.
+nav: true
+nav_order: 1
+section: research
+---
+
+<!-- Research themes (edit here). Publications below are generated from _bibliography/papers.bib by jekyll-scholar. -->
+<section class="rthemes" aria-label="Research themes">
+  <article class="rtheme">
+    <div class="rtheme-ic"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+    <h2>Reliable multimodal learning</h2>
+    <p>How camera, LiDAR and other sensor streams can be fused so that predictions stay dependable when a sensor is missing, corrupted or out of distribution.</p>
+    <a href="{{ '/projects/0_carla_ros2_fusion/' | relative_url }}">Headway estimation in CARLA + ROS 2 <i class="fa-solid fa-arrow-right"></i></a>
+  </article>
+  <article class="rtheme">
+    <div class="rtheme-ic"><i class="fa-solid fa-circle-nodes" aria-hidden="true"></i></div>
+    <h2>Trustworthy representations</h2>
+    <p>Using topological data analysis to see how learned representations change under degradation, and to flag predictions that should not be trusted.</p>
+    <span class="rtheme-note">Ongoing doctoral research</span>
+  </article>
+  <article class="rtheme">
+    <div class="rtheme-ic"><i class="fa-solid fa-car-side" aria-hidden="true"></i></div>
+    <h2>Mixed-autonomy traffic</h2>
+    <p>String stability, car-following and driver behaviour when automated and human-driven vehicles share the road.</p>
+    <a href="{{ '/projects/1_followerstopper/' | relative_url }}">String stability of Followerstopper <i class="fa-solid fa-arrow-right"></i></a>
+  </article>
+</section>
+
+
+{% include bib_search.liquid %}
+
+<!-- pub-tl = vertical timeline with years on the left (style: _sass/_custom.scss → "RESEARCH TIMELINE") -->
+<div class="publications pub-tl">
+
+{% bibliography %}
+
+</div>
+
+<script>
+  // Number papers newest = highest ([13] … [1]). Numbers belong to the paper,
+  // so they stay the same when the search box filters the list.
+  (function () {
+    var items = document.querySelectorAll(".pub-tl ol.bibliography > li");
+    items.forEach(function (li, i) { li.setAttribute("data-n", items.length - i); });
+  })();
+</script>

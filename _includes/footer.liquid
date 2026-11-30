@@ -5,6 +5,7 @@
 {% endcomment %}
 {% capture footer_contents %}
   <span class="ft-line">
+    <img class="ft-mark" src="{{ '/assets/logos/nsr-flat-cobalt-light.svg' | relative_url }}" alt="" width="14" height="14">
     &copy; {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}
     {%- if site.impressum_path %} · <a href="{{ site.impressum_path | relative_url }}">Impressum</a>{% endif %}
     {%- if site.last_updated %} <a class="footer-admin" href="{{ '/admin/' | relative_url }}" rel="nofollow" aria-label="Site admin">·</a> Updated {{ site.time | date: '%b %Y' }}{% endif %}

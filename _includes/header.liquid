@@ -2,14 +2,21 @@
   SITE OVERRIDE of al_folio_core/_includes/header.liquid
   Changes: (1) dropdown children honour `section:` toggles, (2) icon-only search button (magnifying glass only; the ⌘K / Ctrl+K shortcut still works),
   (3) two-state theme button with circle reveal, (4) scroll reveal + cursor spotlight scripts at the bottom,
-  (5) phones: navbar hides on scroll down and returns on scroll up.
+  (5) phones: navbar hides on scroll down and returns on scroll up, (6) NSR mark in the brand (all pages).
 {% endcomment %}
 <header>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <script>document.addEventListener("DOMContentLoaded",function(){var m=document.querySelector("[role=main]");if(m&&!m.id)m.id="main";});</script>
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
+      {% capture brand_mark %}<span class="brand-mark" aria-hidden="true"><img class="bm-light" src="{{ '/assets/logos/nsr-flat-cobalt.svg' | relative_url }}" alt="" width="24" height="24"><img class="bm-dark" src="{{ '/assets/logos/nsr-flat-cobalt-light.svg' | relative_url }}" alt="" width="24" height="24"></span>{% endcapture %}
+      {% if page.permalink == '/' %}
+        <a class="navbar-brand brand-home" href="{{ site.baseurl }}/" aria-label="{{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}, home">{{ brand_mark }}</a>
+      {% endif %}
       {% if page.permalink != '/' %}
         <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
+          {{ brand_mark }}
           {% if site.title == 'blank' %}
             {% if site.first_name %}
               <span class="font-weight-bold">

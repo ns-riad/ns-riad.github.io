@@ -8,9 +8,9 @@ middle_name:
 last_name: Shakib
 # contact_note: >
 #   Email is the best way to reach me.
-description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Md Nazmus Shakib — Ph.D. student in Electrical & Computer Engineering at the University of Alabama in Huntsville,
-  working on machine learning for intelligent transportation and cyber-physical systems.
+description: > # site-wide default description (search results and link previews)
+  Md Nazmus Shakib, Ph.D. student in Computer Engineering at the University of Alabama in Huntsville,
+  working on reliable multimodal learning for autonomous and cyber-physical systems.
 
 keywords: Md Nazmus Shakib, machine learning, intelligent transportation systems, cyber-physical systems, mixed autonomy, UAH
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
@@ -130,7 +130,7 @@ max_width: 930px
 # see https://schema.org/docs/faq.html for more information
 serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: true # Include Schema.org in the HTML head
-og_image: assets/img/profile.jpg # The site-wide (default for all links) Open Graph preview image
+og_image: assets/img/og-card.jpg # site-wide link-preview image (1200×630); project pages use their own thumbnail
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification

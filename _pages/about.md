@@ -38,6 +38,7 @@ latest_posts:
   enabled: false # "Latest writing": blog posts
   scrollable: false
   limit: 3
+description: Md Nazmus Shakib is a Ph.D. student in Computer Engineering at the University of Alabama in Huntsville, working on reliable multimodal learning for autonomous and cyber-physical systems.
 ---
 
 I am a Ph.D. student in Computer Engineering at the **University of Alabama in Huntsville (UAH)**, where I conduct my doctoral research in the AI, Autonomy, Resilience, Control (AARC) Lab under the supervision of Dr. Rahul Bhadani.

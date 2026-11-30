@@ -2364,16 +2364,50 @@ html[data-theme="dark"] {
   #navbar .dropdown-item:hover {
     padding-left: 0.75rem; /* no desktop nudge on touch */
   }
-  /* search + theme buttons: a row of larger tap targets */
+  /* search + theme: full-width rows with a label, like the page links */
   #navbar .navbar-nav > .nav-item:has(#search-toggle),
   #navbar .navbar-nav > .toggle-container {
-    width: auto;
-    display: inline-flex;
+    width: 100%;
+    display: block;
   }
   #navbar #search-toggle,
   #navbar #light-toggle {
-    min-width: 44px;
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-start !important;
+    gap: 0.75rem;
+    width: 100%;
     min-height: 44px;
+    padding: 0.7rem 0.75rem !important;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--global-text-color);
+    font-size: 1rem;
+    text-align: left;
+    transform: none !important;
+    transition: background-color 0.2s $ease;
+    &:hover,
+    &:active {
+      background: color-mix(in srgb, var(--global-theme-color) 9%, transparent);
+    }
+  }
+  #navbar #search-toggle .search-icon {
+    padding: 0 !important;
+  }
+  #navbar .navbar-nav > .toggle-container,
+  #navbar .navbar-nav > .nav-item:has(#search-toggle) {
+    text-align: left;
+    margin: 0 !important;
+  }
+  #navbar #search-toggle::after {
+    content: "Search";
+  }
+  #navbar #light-toggle::after {
+    content: "Dark mode";
+  }
+  html[data-theme="dark"] #navbar #light-toggle::after {
+    content: "Light mode";
   }
 }
 
@@ -3807,4 +3841,14 @@ footer .ft-line {
   border-bottom: 1px dashed var(--global-divider-color);
   border-radius: 6px 6px 0 0;
   margin-bottom: 0.2rem;
+}
+
+/* phones: the reading-progress line travels with the navbar instead of floating over the text */
+@media (max-width: 575.98px) {
+  progress#progress {
+    transition: transform 0.3s cubic-bezier(0.22, 0.8, 0.28, 1);
+  }
+  html.nav-hidden progress#progress {
+    transform: translateY(-80px);
+  }
 }

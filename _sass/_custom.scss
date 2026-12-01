@@ -36,7 +36,7 @@ html[data-theme="dark"] {
  *   $footer-light                   footer bar color in light mode
  * Some light tones to try: #f6f1e6 (ivory, current) · #f3ecdc (aged paper) · #f8f5ee (hint of warm)
  * ========================================================================== */
-$paper-enabled: true;
+$paper-enabled: false;
 $paper-light: #f9edcf;
 $paper-card-light: #fcf7ea;
 $paper-dark: #1c1a17; /* base under the golden glow below */

@@ -25,5 +25,7 @@ assets/photography/_originals/
 # assets/img/projects/ are published; the reports themselves stay on this computer.
 assets/projects/
 
-# Personal maintenance guide: kept on this computer only (back it up with the private zip)
+# Personal maintenance guide
 SITE_GUIDE.md
+
+PageSpeed_Insight/

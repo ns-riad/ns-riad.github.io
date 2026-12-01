@@ -289,8 +289,12 @@
         document.addEventListener("DOMContentLoaded", function () {
           var main = document.querySelector("[role=main]");
           if (!main) return d.classList.add("motion-ready");
+          // Blocks already on the first screen are never hidden: they paint immediately
+          // (keeps Largest Contentful Paint fast). Only blocks below the fold fade up.
+          var fold = window.innerHeight;
           var els = [].filter.call(main.querySelectorAll(SEL), function (el) {
-            return !el.closest(SKIP) && !(el.parentElement && el.parentElement.closest(".rv"));
+            return !el.closest(SKIP) && !(el.parentElement && el.parentElement.closest(".rv")) &&
+              el.getBoundingClientRect().top > fold;
           });
           var io = new IntersectionObserver(function (entries) {
             var n = 0; // stagger blocks that appear together

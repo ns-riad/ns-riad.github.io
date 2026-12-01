@@ -291,9 +291,6 @@ $rv-duration: 0.6s; // how long one block takes
 html.motion .rv {
   opacity: 0;
 }
-html.motion:not(.motion-ready) [role="main"] {
-  opacity: 0; /* for the few ms before blocks are tagged — avoids a flash */
-}
 html.motion .rv.is-in {
   animation: rv-up $rv-duration cubic-bezier(0.22, 1, 0.36, 1) var(--rv-delay, 0s) both;
 }

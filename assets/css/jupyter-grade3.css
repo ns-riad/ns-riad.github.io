@@ -130,16 +130,6 @@ div#notebook {
   background-color: #ffffff;
 }
 
-#header .header-bar {
-  background: #ffffff;
-  background-color: #ffffff;
-}
-
-body > #header .header-bar {
-  width: 100%;
-  background: #ffffff;
-}
-
 .navbar {
   border: none;
 }
@@ -449,7 +439,6 @@ h1,
 h2,
 h3,
 h4,
-h5,
 pre,
 code,
 form,

@@ -3,7 +3,7 @@ teaching: true
 projects: true
 awards: true
 cv: true
-blog: true
+blog: false
 writing: false
 photography: true
 vlog: false

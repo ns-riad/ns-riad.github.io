@@ -71,7 +71,11 @@ $dark-glow: 1; /* dark mode: golden-brown glow + grain, 0 to 1 (0 = plain dark) 
   body::after {
     content: "";
     position: fixed;
-    inset: 0;
+    /* sized to the LARGE viewport (browser bar hidden), so a fast scroll on a phone never
+       uncovers an unpainted strip at the bottom (it flashed black in dark mode) */
+    inset: 0 0 auto 0;
+    height: 100vh;
+    height: 100lvh;
     z-index: 2000;
     pointer-events: none;
     opacity: $grain-opacity;
@@ -3078,7 +3082,7 @@ details.pj-more {
   }
   .pjnav-fab {
     position: fixed;
-    left: 1rem;
+    right: 1rem;
     bottom: calc(var(--footer-h, 0px) + 1rem);
     z-index: 1040;
     display: flex;
@@ -3152,7 +3156,7 @@ details.pj-more {
   .pjnav-sheet {
     display: block;
     position: fixed;
-    left: 1rem;
+    right: 1rem;
     bottom: calc(var(--footer-h, 0px) + 1rem + 58px);
     z-index: 1040;
     width: min(290px, calc(100vw - 2rem));
@@ -3165,7 +3169,7 @@ details.pj-more {
     backdrop-filter: blur(16px) saturate(1.1);
     -webkit-backdrop-filter: blur(16px) saturate(1.1);
     box-shadow: 0 24px 48px -24px rgba(40, 28, 10, 0.6);
-    transform-origin: bottom left;
+    transform-origin: bottom right;
     transform: translateY(8px) scale(0.92);
     opacity: 0;
     visibility: hidden;
@@ -3819,15 +3823,9 @@ footer .ft-line {
   line-height: 1.75;
 }
 
-/* ---------- PHONES: headroom navbar, one floating button at most ---------- */
-@media (max-width: 575.98px) {
-  #navbar {
-    transition: transform 0.3s cubic-bezier(0.22, 0.8, 0.28, 1);
-  }
-  html.nav-hidden #navbar {
-    transform: translateY(-110%);
-  }
-  /* write-ups: the section button already offers "Back to top" */
+/* ---------- one floating button at most ---------- */
+@media (max-width: 1239.98px) {
+  /* write-ups: the section button (bottom right) already offers "Back to top" */
   html.has-pjnav .to-top {
     display: none !important;
   }
@@ -3839,15 +3837,6 @@ footer .ft-line {
   margin-bottom: 0.2rem;
 }
 
-/* phones: the reading-progress line travels with the navbar instead of floating over the text */
-@media (max-width: 575.98px) {
-  progress#progress {
-    transition: transform 0.3s cubic-bezier(0.22, 0.8, 0.28, 1);
-  }
-  html.nav-hidden progress#progress {
-    transform: translateY(-80px);
-  }
-}
 
 /* ---------- BRAND MARK: NSR logo in navbar and footer ---------- */
 .brand-mark {
@@ -3906,16 +3895,6 @@ html[data-theme="dark"] .brand-mark {
   justify-content: center;
   flex-wrap: wrap;
   gap: 0.6rem;
-}
-/* CV header mark */
-.cvx-mark {
-  width: 30px;
-  height: 30px;
-  margin-right: 0.55rem;
-  vertical-align: -0.22em;
-}
-html[data-theme="dark"] .cvx-mark {
-  content: url("/assets/logos/nsr-flat-cobalt-light.svg");
 }
 
 /* ---------- RESEARCH THEMES (top of /research/) ---------- */

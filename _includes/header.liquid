@@ -344,19 +344,6 @@
       })();
     </script>
   {% endunless %}
-  <script>
-    // Phones: the navbar slides away while scrolling down and returns on any scroll up ("headroom").
-    (function () {
-      var d = document.documentElement, last = scrollY, mq = matchMedia("(max-width: 575.98px)");
-      addEventListener("scroll", function () {
-        var y = scrollY, menu = document.getElementById("navbarNav");
-        if (!mq.matches || y < 80 || (menu && menu.classList.contains("show"))) { d.classList.remove("nav-hidden"); last = y; return; }
-        if (Math.abs(y - last) < 8) return;
-        d.classList.toggle("nav-hidden", y > last);
-        last = y;
-      }, { passive: true });
-    })();
-  </script>
   {% if site.top_button %}
     {% comment %} Minimal "Top" button (OUR addition). Style: _sass/_custom.scss → "TOP BUTTON". {% endcomment %}
     <button class="to-top" id="to-top" type="button" aria-label="Back to top">

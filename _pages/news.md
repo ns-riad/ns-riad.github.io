@@ -3,7 +3,7 @@ layout: page
 title: News
 section: news
 permalink: /news/
-description: Latest updates: papers, presentations and research milestones.
+description: "Latest updates: papers, presentations and research milestones."
 ---
 
 {% comment %}

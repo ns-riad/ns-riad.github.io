@@ -2,7 +2,7 @@
 layout: page
 title: Multimodal Headway Estimation in CARLA + ROS 2
 description: A camera–LiDAR simulation pipeline in CARLA and ROS 2, and a lightweight fusion model that stays accurate when one sensor degrades.
-img: assets/img/projects/carla_ros2.jpg
+img: assets/img/projects/carla_ros2/card.jpg
 importance: 1
 category: research
 writeup: true

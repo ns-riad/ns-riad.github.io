@@ -2957,12 +2957,9 @@ details.pj-more {
   &::before {
     content: counter(pjsec, decimal-leading-zero);
     flex-shrink: 0;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    font-variant-numeric: tabular-nums;
+    font: inherit; /* same font, size and weight as the title */
+    font-variant-numeric: lining-nums tabular-nums;
     color: var(--global-theme-color);
-    transform: translateY(-0.12em);
   }
   &::after {
     content: "";

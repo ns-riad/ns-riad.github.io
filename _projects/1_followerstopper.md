@@ -77,8 +77,11 @@ Between the boundaries the command blends smoothly from a full stop to the leade
 - **Human baseline:** before Followerstopper is switched on, and in the all-human comparison run, followers use the Intelligent Driver Model (IDM), a standard model of human car following:
 
 $$
-\dot v = a_{\max}\left[1 - \left(\frac{v}{v_0}\right)^{\delta} - \left(\frac{s^*(v, \Delta v)}{s}\right)^{2}\right],
-\qquad s^* = s_0 + vT + \frac{v\,\Delta v}{2\sqrt{a_{\max} b}}
+\dot v = a_{\max}\left[1 - \left(\frac{v}{v_0}\right)^{\delta} - \left(\frac{s^*(v, \Delta v)}{s}\right)^{2}\right]
+$$
+
+$$
+s^*(v, \Delta v) = s_0 + vT + \frac{v\,\Delta v}{2\sqrt{a_{\max} b}}
 $$
 
 <div class="pj-where" markdown="1">

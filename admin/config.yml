@@ -199,9 +199,9 @@ collections:
               - { name: limit, label: How many, widget: number, value_type: int, default: 3 }
           - { name: body, label: Bio, widget: markdown }
 
-      - name: teaching
-        label: Teaching (roles and courses)
-        file: _data/teaching.yml
+      - name: experience
+        label: Experience (research and teaching roles, courses)
+        file: _data/experience.yml
         fields:
           - name: roles
             label: Roles (newest first)
@@ -322,7 +322,7 @@ collections:
         file: _data/sections.yml
         fields:
           - { name: research, label: Research (publications page), widget: boolean, default: true }
-          - { name: teaching, label: Teaching, widget: boolean, default: true }
+          - { name: experience, label: Experience, widget: boolean, default: true }
           - { name: projects, label: Projects, widget: boolean, default: true }
           - { name: awards, label: Awards & certificates, widget: boolean, default: true }
           - { name: cv, label: CV, widget: boolean, default: true }

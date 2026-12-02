@@ -1,4 +1,4 @@
-# Teaching experience — rendered by _includes/site/teaching.liquid on /teaching/.
+# Experience (research and teaching roles) — rendered by _includes/site/experience.liquid on /experience/.
 # Newest role first.
 #
 # A course (in `courses:` or inside a term) can be a plain string, or an object:
@@ -12,6 +12,14 @@
 #         icon: fa-solid fa-file-powerpoint   # optional Font Awesome class
 
 roles:
+  - title: Graduate Student Researcher
+    org: University of Alabama in Huntsville
+    org_url: https://www.uah.edu/
+    dept: AARC Lab
+    period: Summer 2026
+    location: Huntsville, AL, USA
+    summary: Research on multimodal sensing and fusion for intelligent transportation systems.
+
   - title: Graduate Teaching Assistant
     org: University of Alabama in Huntsville
     org_url: https://www.uah.edu/

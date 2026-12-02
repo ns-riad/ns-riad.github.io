@@ -101,7 +101,7 @@ $footer-dark: #a5823f; /* dark-mode footer: antique gold, clearly lighter than t
 }
 
 /* TAG COLORS: small boxed labels (light value / dark-mode value).
- *   --tag-status : "Submitted" (Research, CV) and semester chips (Teaching)
+ *   --tag-status : "Submitted" (Research, CV) and semester chips (Experience)
  *   --tag-theory : THEORY course tag
  *   --tag-lab    : LAB course tag (the theme color)                         */
 :root {
@@ -486,7 +486,7 @@ html.motion .rv.is-in {
   }
 }
 
-/* ---------- TEACHING timeline ---------- */
+/* ---------- EXPERIENCE timeline (roles and courses) ---------- */
 .timeline {
   position: relative;
   padding-left: 1.6rem;
@@ -1956,7 +1956,7 @@ a {
   }
 }
 
-/* teaching: course rows and chips */
+/* experience: course rows and chips */
 .sem-chip,
 .pill {
   transition:
@@ -3762,7 +3762,7 @@ html[data-theme="dark"] .mn-tabs button.is-on {
 /* ---------- ALIGNED RIGHT COLUMNS ----------
    CV: every entry in a section shares one grid (subgrid), so the right column (dates, places, tools)
    is as wide as the widest one in that section and all descriptions end at the same edge.
-   Teaching: the date/place column and the THEORY/LAB tag column get one fixed width. */
+   Experience: the date/place column and the THEORY/LAB tag column get one fixed width. */
 @media (min-width: 576px) {
   .cvx-section {
     display: grid;

@@ -1,4 +1,4 @@
-{% assign t = site.data.teaching %}
+{% assign t = site.data.experience %}
 <div class="timeline">
   {% for r in t.roles %}
     <section class="tl-item reveal">
@@ -169,7 +169,7 @@
       });
       collapseBtn.addEventListener("click", function () { show(null); });
 
-      // open a semester from the URL, e.g. /teaching/#green-university-of-bangladesh-fall-2023
+      // open a semester from the URL, e.g. /experience/#green-university-of-bangladesh-fall-2023
       if (location.hash) {
         var t = nav.querySelector('[data-panel="' + location.hash.slice(1) + '"]');
         if (t) show(t);

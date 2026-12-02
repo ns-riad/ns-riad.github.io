@@ -171,13 +171,14 @@ module MediaLibrary
           "thumb" => thumb_url,
         }
       end
-      # Order: category priority (the order of `categories:` in _data/certificates.yml),
-      # then optional `rank:` (lower first), then newest first, then title.
+      # Order: newest first across all groups (so "All" is by date, and each tab is too),
+      # then optional `rank:` (lower first), then category priority, then title A to Z.
+      # Undated certificates go last.
       order = labels.keys
       pos = ->(c) { order.index(c) || order.size }
-      ranks = items.to_h { |i| [i["key"], (meta.dig(i["key"], "rank") || 50).to_i] }
-      items = items.group_by { |i| [pos.(i["category"]), ranks[i["key"]]] }.sort_by(&:first).flat_map do |_, group|
-        group.sort_by { |i| [i["date"].empty? ? "0" : i["date"], i["title"]] }.reverse
+      rank = ->(i) { (meta.dig(i["key"], "rank") || 50).to_i }
+      items.sort! do |a, b|
+        [b["date"], rank.(a), pos.(a["category"]), a["title"]] <=> [a["date"], rank.(b), pos.(b["category"]), b["title"]]
       end
 
       found = items.map { |i| i["key"] }
@@ -185,7 +186,7 @@ module MediaLibrary
         m.merge("key" => k, "title" => m["title"] || MediaLibrary.humanize(k), "date" => m["date"].to_s,
                 "date_label" => MediaLibrary.date_label(m["date"]))
       end
-      listed_only.sort_by! { |i| [i["date"].empty? ? "0" : i["date"], i["title"]] }.reverse!
+      listed_only.sort! { |a, b| [b["date"], a["title"]] <=> [a["date"], b["title"]] }
 
       cats = items.map { |i| i["category"] }.uniq
       ordered = labels.keys.select { |k| cats.include?(k) } + (cats - labels.keys).sort

@@ -15,9 +15,9 @@
 # "Also completed" section: lists items below that have no file yet. true = show, false = hide.
 show_also_completed: false
 
-# Order = priority. Tabs and the gallery ("All") follow the order of `categories:` below,
-# newest first inside each group. Move a line up or down to change the priority.
-# `rank:` on an item (lower = earlier, default 50) pins it within its group.
+# Tabs follow the order of `categories:` below (move a line to reorder them).
+# Certificates are shown newest first, in "All" and in every tab; undated ones go last.
+# `rank:` on an item (lower = earlier, default 50) only breaks ties between equal dates.
 # A tab only appears once its folder has at least one file. "All" always comes first.
 #
 #   assets/certificates/
@@ -25,15 +25,15 @@ show_also_completed: false
 #   ├── research/ ...... Research & Service  presentations, peer review, CITI
 #   ├── ml-ai/ ......... ML & AI             deep learning, data science courses
 #   ├── programming/ ... Programming         languages, tools
-#   ├── others/ ........ Others              CTL, general courses, anything else
-#   └── memberships/ ... Memberships         IEEE, IEEE ITSS, …
+#   ├── memberships/ ... Memberships         IEEE, IEEE ITSS, …
+#   └── others/ ........ Others              CTL, general courses, anything else
 categories:
   honors: Honors & Awards
   research: Research & Service
   ml-ai: ML & AI
   programming: Programming
-  others: Others
   memberships: Memberships
+  others: Others
 
 # Keys = file name without extension (quote names that contain spaces).
 items:
@@ -58,6 +58,7 @@ items:
   Chess_certificate:
     title: Intra-district Chess Champion
     issuer: District Sports Office, Bogura
+    date: 2011-06-27
 
   # ---- Research & Service ----
   southeastcon2026-certificate:
@@ -72,6 +73,10 @@ items:
     title: Responsible Conduct of Research
     issuer: CITI Program
     date: 2025-01-19
+  rco_certificate:
+    title: Researcher Connect Online Programme
+    issuer: British Council
+    date: 2024-11
 
   # ---- ML & AI (Coursera) ----
   "ML with Python":

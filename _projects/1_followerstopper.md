@@ -45,8 +45,10 @@ $$
 The headline measure is the **head-to-tail amplification**, the last follower's largest speed swing compared with the first follower's:
 
 $$
-A_{ht} = \max_t \frac{\lvert v_n(t) - v_{eq} \rvert}{\lvert v_1(t) - v_{eq} \rvert}, \qquad A_{ht} < 1 \;\Rightarrow\; \text{disturbances attenuate}.
+A_{ht} = \max_t \frac{\lvert v_n(t) - v_{eq} \rvert}{\lvert v_1(t) - v_{eq} \rvert}
 $$
+
+A value $$A_{ht} < 1$$ means disturbances **attenuate** on their way down the platoon.
 
 <div class="pj-where" markdown="1">
 - $$v_i(t)$$: speed of vehicle $$i$$ ($$i = 0$$ is the human-driven leader, $$i = 1, \dots, n$$ the followers, $$n = 7$$)
@@ -134,8 +136,10 @@ A **time-domain** framework, so it applies to real, non-sinusoidal traffic rathe
 - **Relative-speed energy** between each pair of neighbours. Disturbances attenuate when it shrinks down the platoon:
 
 $$
-E_n = \lVert v_{n-1}(t) - v_n(t) \rVert_2 , \qquad \text{string stable if } E_{n+1} \le E_n \text{ for every } n .
+E_n = \lVert v_{n-1}(t) - v_n(t) \rVert_2
 $$
+
+The platoon is string stable in this sense if $$E_{n+1} \le E_n$$ for every $$n$$.
 
 <div class="pj-where" markdown="1">
 - $$v_n(t)$$: speed of vehicle $$n$$ ($$n = 0$$ is the leader)

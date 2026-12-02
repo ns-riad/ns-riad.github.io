@@ -4013,3 +4013,24 @@ b,
 strong {
   font-weight: 600;
 }
+
+/* ---------- NO FLASHING SCROLLBAR ON PAGES WITH TABLES ----------
+   The theme's script adds .table-responsive (overflow-x: auto) to every table's PARENT. In a Markdown page
+   that parent is the whole <article>, which turns it into a scroll box; its overflow-y then becomes auto too,
+   and whenever content pokes out by a pixel or two (scroll-in animations, figure hover lift) the article
+   flashed its own vertical scrollbar. Tables scroll sideways by themselves instead. */
+.post article.table-responsive {
+  overflow: visible;
+}
+.post article > table:not(.pj-table) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.post article > table {
+  overflow-y: hidden; /* sideways scrolling only: never a vertical bar on a table */
+}
+/* code blocks scroll sideways only (an empty phantom line made them scroll vertically by ~1 line) */
+.post article pre {
+  overflow-y: hidden;
+}

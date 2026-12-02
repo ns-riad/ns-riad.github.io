@@ -55,8 +55,10 @@ From velocity $$v(t)$$, acceleration $$a(t)$$ and space headway $$\text{SH}(t)$$
 A **Gaussian Mixture Model** assigns each driving window a probability of belonging to each style $$k \in \{\text{aggressive}, \text{moderate}, \text{protective}\}$$:
 
 $$
-p(\mathbf x) = \sum_{k=1}^{3} \pi_k\, \mathcal N(\mathbf x \mid \boldsymbol\mu_k, \boldsymbol\Sigma_k),
-\qquad
+p(\mathbf x) = \sum_{k=1}^{3} \pi_k\, \mathcal N(\mathbf x \mid \boldsymbol\mu_k, \boldsymbol\Sigma_k)
+$$
+
+$$
 P_k(\mathbf x) = \frac{\pi_k\, \mathcal N(\mathbf x \mid \boldsymbol\mu_k, \boldsymbol\Sigma_k)}{p(\mathbf x)} .
 $$
 

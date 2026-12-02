@@ -29,6 +29,12 @@
     var nav = document.querySelector(".pjnav");
     if (!nav) return;
     var heads = [].slice.call(document.querySelectorAll(".post article > h2"));
+    // the layout's "References" heading (after the article) is the last section
+    var refs = document.querySelector(".post > .publications");
+    if (refs && refs.previousElementSibling && refs.previousElementSibling.tagName === "H2") {
+      if (!refs.previousElementSibling.id) refs.previousElementSibling.id = "references";
+      heads.push(refs.previousElementSibling);
+    }
     if (!heads.length) return nav.remove();
     document.body.appendChild(nav); // fixed to the window, outside the theme's scrolling wrapper
     nav.hidden = false;

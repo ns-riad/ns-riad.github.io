@@ -2886,6 +2886,40 @@ details.pj-more {
     animation: roll-content 0.45s cubic-bezier(0.22, 0.8, 0.28, 1) both;
   }
 }
+/* "where" list: defines every symbol of the equation right above it.
+   Markdown:  <div class="pj-where" markdown="1">  - $$x$$: meaning  </div> */
+.pj-where {
+  width: fit-content;
+  max-width: 100%;
+  margin: -0.4rem auto 1.5rem;
+  padding: 0.55rem 1rem 0.6rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--global-text-color-light);
+  &::before {
+    content: "where";
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--global-theme-color);
+    margin-bottom: 0.2rem;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.1rem;
+  }
+  li {
+    text-align: left;
+  }
+  mjx-container {
+    color: var(--global-text-color);
+  }
+}
 /* projects grid: "Full Text" marker on cards with a detailed page */
 .pcard-writeup {
   display: inline-flex;
@@ -2900,49 +2934,50 @@ details.pj-more {
 }
 
 /* ---------- PROJECT PAGE: headings, equations, section nav (pages with a facts box) ---------- */
-.post:has(.pj-facts) article {
+.post:has(.pj-facts) {
   counter-reset: pjsec;
-  /* section: centered, numbered, with a faded rule that turns burgundy on hover */
-  > h2 {
-    counter-increment: pjsec;
-    position: relative;
-    text-align: center;
-    font-size: 1.75rem;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    margin: 3.5rem 0 1.6rem;
-    padding-bottom: 0.85rem;
-    scroll-margin-top: 7rem;
-    cursor: default;
-    &::before {
-      content: counter(pjsec, decimal-leading-zero);
-      display: block;
-      margin-bottom: 0.2rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      color: var(--global-theme-color);
-      transition: letter-spacing 0.35s $ease;
-    }
-    &::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: 0;
-      width: min(420px, 80%);
-      height: 1px;
-      transform: translateX(-50%);
-      background: linear-gradient(90deg, transparent, var(--global-divider-color) 20%, var(--global-divider-color) 80%, transparent);
-      transition: background 0.4s $ease, width 0.4s $ease;
-    }
-    &:hover::before {
-      letter-spacing: 0.34em;
-    }
-    &:hover::after {
-      width: min(520px, 92%);
-      background: linear-gradient(90deg, transparent, var(--global-theme-color) 25%, var(--global-theme-color) 75%, transparent);
-    }
+}
+/* section heading: one compact line, number, title, then a hairline that fills the row
+   (turns burgundy on hover). The layout's "References" heading gets the same style. */
+.post:has(.pj-facts) article > h2,
+.post:has(.pj-facts) > h2:has(+ .publications) {
+  counter-increment: pjsec;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  text-align: left;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  margin: 3rem 0 1.1rem;
+  padding: 0;
+  border: 0;
+  scroll-margin-top: 7rem;
+  cursor: default;
+  &::before {
+    content: counter(pjsec, decimal-leading-zero);
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    font-variant-numeric: tabular-nums;
+    color: var(--global-theme-color);
+    transform: translateY(-0.12em);
   }
+  &::after {
+    content: "";
+    flex: 1 1 2rem;
+    min-width: 2rem;
+    height: 1px;
+    align-self: center;
+    background: linear-gradient(90deg, var(--global-divider-color), transparent);
+    transition: background 0.4s $ease;
+  }
+  &:hover::after {
+    background: linear-gradient(90deg, var(--global-theme-color), transparent);
+  }
+}
+.post:has(.pj-facts) article {
   /* subsection: left, with an accent marker; same spacing everywhere */
   > h3 {
     display: flex;
@@ -2998,11 +3033,13 @@ details.pj-more {
 }
 
 @media (max-width: 640px) {
+  .post:has(.pj-facts) article > h2,
+  .post:has(.pj-facts) > h2:has(+ .publications) {
+    font-size: 1.3rem;
+    gap: 0.6rem;
+    margin-top: 2.5rem;
+  }
   .post:has(.pj-facts) article {
-    > h2 {
-      font-size: 1.45rem;
-      margin-top: 2.75rem;
-    }
     mjx-container[display="true"] {
       padding: 0.7rem 0.7rem;
       font-size: 88% !important;
@@ -3669,7 +3706,7 @@ html[data-theme="dark"] .mn-tabs button.is-on {
 
 /* ---------- PROJECT PAGES: "References" block (layout page.liquid, related_publications: true) ----------
    The theme repeats a faded year heading inside the list; on a project page that only adds empty space. */
-.post > h2:has(+ .publications) {
+.post:not(:has(.pj-facts)) > h2:has(+ .publications) {
   margin: 2.25rem 0 0.9rem;
   padding-bottom: 0.5rem;
   font-size: 1.35rem;
@@ -3970,4 +4007,12 @@ html[data-theme="dark"] .brand-mark {
   &:focus {
     top: 0.6rem;
   }
+}
+
+/* ---------- BOLD TEXT ----------
+   Body text is weight 300, which Lora doesn't have (it renders as 400). The browser's "bolder" from 300
+   is 400 too, so **bold** looked like normal text. Use Lora's real semibold. */
+b,
+strong {
+  font-weight: 600;
 }

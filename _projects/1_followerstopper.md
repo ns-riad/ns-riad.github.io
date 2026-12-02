@@ -4,7 +4,7 @@ title: String Stability of Followerstopper
 description: Does a wave-dampening controller actually stop phantom traffic jams in a mixed-autonomy platoon? A time-domain string-stability study in SUMO and CARLA.
 importance: 2
 category: research
-img: assets/img/projects/fs_block.jpg
+img: assets/img/projects/followerstopper/graphical_abstract_card.jpg
 writeup: true
 related_publications: true
 github: https://github.com/nsriad/FollowerStopper-String-Stability
@@ -14,6 +14,7 @@ facts:
   - { label: Platoon, value: "1 human-driven leader + 7 automated followers" }
   - { label: Leader input, value: "Real-world speed profile" }
   - { label: Head-to-tail amplification, value: "**≈ 0.994** in both simulators", highlight: true }
+  - { label: Mean flow speed, value: "**12.83 → 15.68 m/s** once Followerstopper engages", highlight: true }
   - { label: Published, value: "**IEEE IV 2026**, Detroit", highlight: true }
   - { label: Also presented, value: "TRB Annual Meeting 2026, Washington, D.C." }
 citation:
@@ -29,18 +30,29 @@ citation:
 
 Stop-and-go waves, the "phantom traffic jams" that appear without any obstacle, grow as small speed changes are amplified from one car to the next. *Followerstopper* is an adaptive cruise control law designed to absorb those waves. This project asks whether it does so in a realistic platoon where a human drives the lead car {% cite shakib2026iv %}.
 
+{% include site/project_parts/figure.liquid src="/assets/img/projects/followerstopper/graphical_abstract.webp" n=1 width=1000 caption="Graphical abstract: the eight-vehicle platoon, the two simulators and the Followerstopper loop, the string-stability metrics, and the key results. Click to enlarge." %}
+
 ## The question
 
-A platoon is **string stable** if disturbances shrink, rather than grow, as they travel from the leader to the last vehicle. The key measure is the head-to-tail amplification
+A platoon is **string stable** if a disturbance shrinks, rather than grows, as it travels back from the leader. In terms of each follower's speed error,
 
 $$
-\gamma = \frac{\lVert v_N \rVert_2}{\lVert v_0 \rVert_2}, \qquad \gamma < 1 \;\Rightarrow\; \text{disturbances attenuate}.
+\lvert \Delta v_i(t) \rvert \le \lvert v_{i-1}(t) \rvert \quad \forall\, i \ge 1,
+\qquad
+\Delta v_i(t) = v_{i-1}(t) - v_i(t) .
+$$
+
+The headline measure is the **head-to-tail amplification**, the last follower's largest speed swing compared with the first follower's:
+
+$$
+A_{ht} = \max_t \frac{\lvert v_n(t) - v_{eq} \rvert}{\lvert v_1(t) - v_{eq} \rvert}, \qquad A_{ht} < 1 \;\Rightarrow\; \text{disturbances attenuate}.
 $$
 
 <div class="pj-where" markdown="1">
-- $$v_0(t)$$: speed of the human-driven leader; $$v_N(t)$$: speed of the last follower ($$N = 7$$)
-- $$\lVert x \rVert_2 = \big(\int x(t)^2\,dt\big)^{1/2}$$: the $$L_2$$ norm, i.e. the "energy" of a signal over the whole run
-- $$\gamma$$: head-to-tail amplification; above 1 the wave grows down the platoon, below 1 it fades
+- $$v_i(t)$$: speed of vehicle $$i$$ ($$i = 0$$ is the human-driven leader, $$i = 1, \dots, n$$ the followers, $$n = 7$$)
+- $$\Delta v_i(t)$$: relative speed to the car ahead; positive when the follower is slower than its leader
+- $$v_{eq}$$: equilibrium (mean) speed of the platoon
+- $$A_{ht}$$: head-to-tail amplification; above 1 the wave grows down the platoon, below 1 it fades
 </div>
 
 ## The controller
@@ -73,7 +85,7 @@ Between the boundaries the command blends smoothly from a full stop to the leade
 
 ## Setup
 
-- **Platoon:** eight vehicles. One human-driven leader replays a real-world speed profile (Fig. 1), followed by seven automated vehicles.
+- **Platoon:** eight vehicles. One human-driven leader replays a real-world speed profile (Fig. 2), followed by seven automated vehicles.
 - **Human baseline:** before Followerstopper is switched on, and in the all-human comparison run, followers use the Intelligent Driver Model (IDM), a standard model of human car following:
 
 $$
@@ -95,29 +107,30 @@ $$
 - **Two simulators**, so the result doesn't depend on one tool's vehicle model:
   - **SUMO**, a microscopic traffic simulator;
   - **CARLA**, a high-fidelity physics-engine simulator.
+- **Time step:** 0.02 s (50 Hz). Followers drive as humans (IDM) for the first 120 s, then switch to Followerstopper.
 - **Framework:** an open SUMO setup supporting ring, straight and circular networks, exporting speed, headway and spacing-error plots.
 
-{% include site/project_parts/figure.liquid src="/assets/img/projects/followerstopper/leader_speed_profile.webp" n=1 caption="Real-world speed profile replayed by the human-driven leader: repeated stops, slowdowns and accelerations up to about 30 m/s." %}
+{% include site/project_parts/figure.liquid src="/assets/img/projects/followerstopper/leader_speed_profile.webp" n=2 caption="Real-world speed profile replayed by the human-driven leader: repeated stops, slowdowns and accelerations up to about 30 m/s." %}
 
 ## What changes
 
 The same leader drives the same profile twice: once with all-human (IDM) followers, and once with Followerstopper switched on at $$t \approx 120$$ s.
 
 <div class="pj-fig-row">
-{% include site/project_parts/figure.liquid src="/assets/img/projects/followerstopper/speeds_human.webp" n=2 caption="All followers human-driven (IDM): every slowdown is passed on, and later vehicles lag further and further behind." %}
-{% include site/project_parts/figure.liquid src="/assets/img/projects/followerstopper/speeds_fs.webp" n=3 caption="Followerstopper switched on at 120 s: the followers' speeds collapse onto one smooth curve." %}
+{% include site/project_parts/figure.liquid src="/assets/img/projects/followerstopper/speeds_human.webp" n=3 caption="All followers human-driven (IDM): every slowdown is passed on, and later vehicles lag further and further behind." %}
+{% include site/project_parts/figure.liquid src="/assets/img/projects/followerstopper/speeds_fs.webp" n=4 caption="Followerstopper switched on at 120 s: the followers' speeds collapse onto one smooth curve." %}
 </div>
 
 <div class="pj-fig-row">
-{% include site/project_parts/figure.liquid src="/assets/img/projects/followerstopper/relative_speed.webp" n=4 caption="Relative speed $$\Delta v_i(t)$$ between neighbours: large oscillations under manual driving, near zero once Followerstopper is on." %}
-{% include site/project_parts/figure.liquid src="/assets/img/projects/followerstopper/space_headway.webp" n=5 caption="Space headway $$\Delta x_i(t)$$: after activation each gap settles to a steady value instead of oscillating." %}
+{% include site/project_parts/figure.liquid src="/assets/img/projects/followerstopper/relative_speed.webp" n=5 caption="Relative speed $$\Delta v_i(t)$$ between neighbours: large oscillations under manual driving, near zero once Followerstopper is on." %}
+{% include site/project_parts/figure.liquid src="/assets/img/projects/followerstopper/space_headway.webp" n=6 caption="Space headway $$\Delta x_i(t)$$: after activation each gap settles to a steady value instead of oscillating." %}
 </div>
 
 ## Evaluation
 
 A **time-domain** framework, so it applies to real, non-sinusoidal traffic rather than idealized frequency responses:
 
-- **Head-to-tail amplification** $$\gamma$$ (above).
+- **Head-to-tail amplification** $$A_{ht}$$ (above).
 - **Relative-speed energy** between each pair of neighbours. Disturbances attenuate when it shrinks down the platoon:
 
 $$
@@ -129,11 +142,20 @@ $$
 - $$E_n$$: $$L_2$$ "energy" of the speed difference between vehicle $$n$$ and the car ahead of it
 </div>
 
-- **Relative-speed** and **spacing-error** statistics between neighbouring vehicles (Figs. 4 and 5).
+- **Spacing error**, how far each gap is from the gap the follower should keep:
 
-{% include site/project_parts/figure.liquid src="/assets/img/projects/followerstopper/l2_norm.webp" n=6 caption="$$L_2$$ norm of the relative speed for each pair of neighbours (SUMO). Every bar is smaller than the one before it: the disturbance loses energy at each step." %}
+$$
+e_i(t) = x_{i-1}(t) - x_i(t) - d_i^{des}(t), \qquad d_i^{des}(t) = d_0 + h\, v_i(t)
+$$
 
-<div class="pj-caption">Table 1. Relative-speed energy down the platoon (values from Fig. 6)</div>
+<div class="pj-where" markdown="1">
+- $$x_i(t)$$: position of vehicle $$i$$; $$x_{i-1}(t) - x_i(t)$$: its actual gap
+- $$d_i^{des}(t)$$: desired gap, growing with speed; $$d_0$$: standstill distance; $$h$$: time headway
+</div>
+
+{% include site/project_parts/figure.liquid src="/assets/img/projects/followerstopper/l2_norm.webp" n=7 caption="$$L_2$$ norm of the relative speed for each pair of neighbours (SUMO). Every bar is smaller than the one before it: the disturbance loses energy at each step." %}
+
+<div class="pj-caption">Table 1. Relative-speed energy down the platoon (values from Fig. 7)</div>
 
 | Pair | $$E_n$$ | $$E_n / E_{n-1}$$ |
 |:--|--:|--:|
@@ -150,14 +172,15 @@ Every ratio is below 1, so each vehicle passes on less disturbance than it recei
 
 ## Results
 
-- **Amplification:** $$\gamma \approx 0.994$$ in **both SUMO and CARLA**. The leader's perturbations are slightly *attenuated* rather than amplified.
+- **Amplification:** $$A_{ht} \approx 0.994$$ in **both SUMO and CARLA**. The leader's perturbations are slightly *attenuated* rather than amplified.
 - **Energy:** the $$L_2$$ disturbance energy decreases downstream along the platoon (Table 1).
-- **Transients:** once Followerstopper engages, large relative-speed oscillations and spacing deviations are damped quickly (Figs. 4 and 5).
+- **Flow:** the mean flow speed rises from about **12.83 to 15.68 m/s**, and space headways settle around **35–40 m**.
+- **Transients:** once Followerstopper engages, large relative-speed oscillations and spacing deviations are damped quickly (Figs. 5 and 6).
 - **Consistency:** the same behaviour in both simulators shows the result holds under realistic vehicle dynamics, not just in one model.
 
 <div class="pj-fig-row">
-{% include site/project_parts/figure.liquid src="/assets/img/projects/followerstopper/heatmap_human.webp" n=7 caption="Time–space diagram, all-human platoon: trajectories fan out as the wave spreads." %}
-{% include site/project_parts/figure.liquid src="/assets/img/projects/followerstopper/heatmap_fs.webp" n=8 caption="With Followerstopper: the platoon moves as one tight band." %}
+{% include site/project_parts/figure.liquid src="/assets/img/projects/followerstopper/heatmap_human.webp" n=8 caption="Time–space diagram, all-human platoon: trajectories fan out as the wave spreads." %}
+{% include site/project_parts/figure.liquid src="/assets/img/projects/followerstopper/heatmap_fs.webp" n=9 caption="With Followerstopper: the platoon moves as one tight band." %}
 </div>
 
 ## Takeaways

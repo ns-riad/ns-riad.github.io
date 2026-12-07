@@ -324,6 +324,15 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  # not for search results: the private /admin portal (blocked in robots.txt) and the Search Console verification file
+  - scope:
+      path: "admin"
+    values:
+      sitemap: false
+  - scope:
+      path: "google5a0b8f0cf34bd6c4.html"
+    values:
+      sitemap: false
   # section tags drive the on/off switches in `sections:` above
   - scope:
       type: posts

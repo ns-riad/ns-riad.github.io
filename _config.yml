@@ -213,6 +213,7 @@ collections:
     output: true
   projects:
     output: true
+    permalink: /projects/:title/ # number prefix dropped by _plugins/clean_project_urls.rb
   poems: # short verse; layout: poem
     output: true
     permalink: /writing/poems/:title/

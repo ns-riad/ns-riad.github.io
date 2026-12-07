@@ -20,7 +20,7 @@ facts:
 
 {% include site/project_parts/sectionnav.liquid %}
 
-Radix-4 **Booth encoding** is the textbook way to speed up a multiplier: it halves the number of partial-product rows the adder tree has to sum. But each of those rows now passes through an encoder and a selector instead of a single AND gate. This project measures the net effect for **8-bit signed** operands. Two multipliers are built so that the **only** difference between them is the partial-product stage, then both are taken through the full standard-cell flow, from SystemVerilog to a routed layout and power analysis.
+Radix-4 **Booth encoding** is the textbook way to speed up a multiplier: it halves the number of partial-product rows the adder tree has to sum. But each of those rows now passes through an encoder and a selector instead of a single AND gate. This project measures the net effect for **8-bit signed** operands, building on earlier work on Booth-encoded multipliers <a class="pj-cite" href="#ref-1">[1]</a>, <a class="pj-cite" href="#ref-2">[2]</a>. Two multipliers are built so that the **only** difference between them is the partial-product stage, then both are taken through the full standard-cell flow, from SystemVerilog to a routed layout and power analysis.
 
 ## The question
 
@@ -106,11 +106,11 @@ For $$A = 8$$ and $$B = 7$$, the digits are $$d_0 = -1$$ and $$d_1 = +2$$. Row 0
 
 ### Baugh-Wooley array
 
-The baseline forms the eight rows $$a_i b_j$$, each shifted by $$j$$. With signed operands, the terms that involve exactly one sign bit ($$a_7 b_j$$ for $$j < 7$$ and $$a_i b_7$$ for $$i < 7$$) carry negative weight. Following Baugh and Wooley, these terms are **inverted** and two constant 1s are added in columns 8 and 15 (the constant row `16'h8100`). The signed product is then a plain sum of **nine** rows.
+The baseline forms the eight rows $$a_i b_j$$, each shifted by $$j$$. With signed operands, the terms that involve exactly one sign bit ($$a_7 b_j$$ for $$j < 7$$ and $$a_i b_7$$ for $$i < 7$$) carry negative weight. Following Baugh and Wooley <a class="pj-cite" href="#ref-4">[4]</a>, these terms are **inverted** and two constant 1s are added in columns 8 and 15 (the constant row `16'h8100`). The signed product is then a plain sum of **nine** rows.
 
 ### Carry-save tree
 
-Both trees are built from the same **3:2 compressor**, a full adder that takes three bits of one column and returns a sum bit in that column and a carry bit in the next:
+Both trees are built from the same **3:2 compressor** <a class="pj-cite" href="#ref-3">[3]</a>, a full adder that takes three bits of one column and returns a sum bit in that column and a carry bit in the next:
 
 $$
 s = x \oplus y \oplus z
@@ -270,6 +270,15 @@ For $$m = 5$$ this gives 3 layers and for $$m = 9$$ it gives 4. Halving the rows
 - At 8 bits, radix-4 Booth is an **area optimization**: about a quarter smaller with a third less wire. For a delay- or energy-constrained design, the simpler **array multiplier** is the better choice.
 - The final adder matters as much as the partial-product stage. With a carry-lookahead or parallel-prefix adder instead of a ripple-carry one, the Booth delay penalty would shrink to the encoder cost minus the saved layer.
 - **Limits:** both designs were synthesized for minimum area at a relaxed clock, and power comes from 12 directed cases rather than typical data.
-- **Next steps:** synthesis under a tight clock with a fast adder, power with random inputs, a 16-bit version (where Booth saves more layers), and an **approximate Booth** design that simplifies the low-order columns.
+- **Next steps:** synthesis under a tight clock with a fast adder, power with random inputs, a 16-bit version (where Booth saves more layers), and an **approximate Booth** design that simplifies the low-order columns <a class="pj-cite" href="#ref-1">[1]</a>.
+
+## References
+
+<ol class="pj-refs">
+<li id="ref-1">W. Liu, L. Qian, C. Wang, H. Jiang, J. Han and F. Lombardi, "Design of approximate radix-4 Booth multipliers for error-tolerant computing," <em>IEEE Transactions on Computers</em>, vol. 66, no. 8, pp. 1435–1441, 2017.</li>
+<li id="ref-2">W.-C. Yeh and C.-W. Jen, "High-speed Booth encoded parallel multiplier design," <em>IEEE Transactions on Computers</em>, vol. 49, no. 7, pp. 692–701, 2000.</li>
+<li id="ref-3">C. S. Wallace, "A suggestion for a fast multiplier," <em>IEEE Transactions on Electronic Computers</em>, vol. EC-13, no. 1, pp. 14–17, 1964.</li>
+<li id="ref-4">C. R. Baugh and B. A. Wooley, "A two's complement parallel array multiplication algorithm," <em>IEEE Transactions on Computers</em>, vol. C-22, no. 12, pp. 1045–1047, 1973.</li>
+</ol>
 
 {% include site/lightbox.liquid %}

@@ -2720,6 +2720,35 @@ html[data-theme="dark"] .seg-tabs .chip-btn.is-active {
     border-top: 1px dashed var(--global-divider-color);
   }
 }
+/* External references on coursework pages: [n] links in the text, numbered list at the end */
+.pj-cite {
+  white-space: nowrap;
+}
+.pj-refs {
+  list-style: none;
+  counter-reset: pjref;
+  padding: 0;
+  font-size: 0.9rem;
+  color: var(--global-text-color-light);
+  li {
+    counter-increment: pjref;
+    text-align: left;
+    hyphens: none;
+    position: relative;
+    padding-left: 2.2rem;
+    margin-bottom: 0.55rem;
+    scroll-margin-top: 5rem;
+    &::before {
+      content: "[" counter(pjref) "]";
+      position: absolute;
+      left: 0;
+      color: var(--global-theme-color);
+    }
+    &:target {
+      color: var(--global-text-color);
+    }
+  }
+}
 .pj-note.pj-ref p {
   margin: 0 0 0.5rem;
   &:last-child {

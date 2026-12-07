@@ -1,0 +1,592 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <title> Radix-4 Booth vs. Array Multiplier: RTL to Layout | Md Nazmus Shakib </title> <meta name="author" content="Md Nazmus Shakib"> <meta name="description" content="An 8-bit signed radix-4 Booth multiplier and a Baugh-Wooley array baseline, taken from SystemVerilog to routed layout in 90 nm and compared on area, delay and power."> <meta name="keywords" content="Md Nazmus Shakib, machine learning, intelligent transportation systems, cyber-physical systems, mixed autonomy, UAH"> <meta property="og:site_name" content="Md Nazmus Shakib"> <meta property="og:type" content="website"> <meta property="og:title" content="Md Nazmus Shakib | Radix-4 Booth vs. Array Multiplier: RTL to Layout"> <meta property="og:url" content="https://ns-riad.github.io/projects/11_booth_multiplier/"> <meta property="og:description" content="An 8-bit signed radix-4 Booth multiplier and a Baugh-Wooley array baseline, taken from SystemVerilog to routed layout in 90 nm and compared on area, delay and power."> <meta property="og:image" content="https://ns-riad.github.io/assets/img/projects/booth-multiplier/card.webp"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Radix-4 Booth vs. Array Multiplier: RTL to Layout"> <meta name="twitter:description" content="An 8-bit signed radix-4 Booth multiplier and a Baugh-Wooley array baseline, taken from SystemVerilog to routed layout in 90 nm and compared on area, delay and power."> <meta name="twitter:image" content="https://ns-riad.github.io/assets/img/projects/booth-multiplier/card.webp"> <script type="application/ld+json">
+    {
+        "author":
+        {
+            "@type": "Person",
+            "name": "Md Nazmus Shakib"
+        },
+        "url": "https://ns-riad.github.io/projects/11_booth_multiplier/",
+        "@type": "WebSite",
+        "description": "An 8-bit signed radix-4 Booth multiplier and a Baugh-Wooley array baseline, taken from SystemVerilog to routed layout in 90 nm and compared on area, delay and power.",
+        "headline": "Radix-4 Booth vs. Array Multiplier: RTL to Layout",
+        
+        "sameAs": ["https://scholar.google.com/citations?user=0ulwrwEAAAAJ","https://orcid.org/0000-0002-5209-9597","https://www.researchgate.net/profile/Md-Nazmus-Shakib-4/","https://github.com/nsriad","https://www.linkedin.com/in/nazmus-shakib-riad"],
+        
+        "name": "Md Nazmus Shakib",
+        "@context": "https://schema.org"
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"></noscript> <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"></noscript> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Lora:400,400i,500,600,700,700i|Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons|Noto+Serif+Bengali:400,600|Hind+Siliguri:400,500&amp;display=swap"> <link defer rel="stylesheet" data-href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/logos/nsr-flat-cobalt-light-tab.svg?v=ecd71705a62924176b6d312265241892"> <link rel="apple-touch-icon" href="/assets/logos/nsr-flat-cobalt-light-tab-180.png?v=41e7182441ab358191ddd2f06d2b8d08"> <link rel="stylesheet" href="/assets/css/main.css?v=7aae248545f83019a9f3ca3c93202710"> <link rel="canonical" href="https://ns-riad.github.io/projects/11_booth_multiplier/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" data-href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <a class="skip-link" href="#main">Skip to content</a> <script>document.addEventListener("DOMContentLoaded",function(){var m=document.querySelector("[role=main]");if(m&&!m.id)m.id="main";});</script> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="brand-mark" aria-hidden="true"><img class="bm-light" src="/assets/logos/nsr-flat-cobalt.svg" alt="" width="24" height="24"><img class="bm-dark" src="/assets/logos/nsr-flat-cobalt-light.svg" alt="" width="24" height="24"></span> <span class="font-weight-bold">Md Nazmus</span> Shakib </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">About </a> </li> <li class="nav-item "> <a class="nav-link" href="/research/">Research </a> </li> <li class="nav-item "> <a class="nav-link" href="/experience/">Experience </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">Projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/awards/">Awards </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">More </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/photography/">Photography</a> <div class="dropdown-divider"></div> <a class="dropdown-item " href="/news/">News</a> </div> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> <script>
+    // THEME BUTTON: two states only (light ⇄ dark). The first visit follows the device;
+    // a click switches and the new theme spreads out in a circle from the button.
+    // Replaces the theme's 3-way cycle (al_folio_core/assets/js/theme.js → toggleThemeSetting).
+    if (typeof toggleThemeSetting !== "undefined") {
+      toggleThemeSetting = function () {
+        var d = document.documentElement;
+        var next = determineComputedTheme() === "dark" ? "light" : "dark";
+        var btn = document.getElementById("light-toggle");
+        var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!document.startViewTransition || reduce || !btn) return setThemeSetting(next);
+        var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        d.style.setProperty("--vt-x", x + "px");
+        d.style.setProperty("--vt-y", y + "px");
+        d.style.setProperty("--vt-r", Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + "px");
+        d.classList.add("theme-vt");
+        var t = document.startViewTransition(function () { setThemeSetting(next); d.classList.remove("transition"); });
+        t.ready.catch(function () {});
+        t.finished.finally(function () { d.classList.remove("theme-vt"); });
+      };
+    }
+  </script> <script>
+    // ROLL: dropdowns and panels unroll like a paper scroll instead of snapping open.
+    // Covers: publication Abs / Bib / Award panels, the mobile menu, the "More" dropdown.
+    // Timing: ROLL_OPEN / ROLL_CLOSE below. Look: _sass/_custom.scss → "ROLL".
+    document.addEventListener("DOMContentLoaded", function () {
+      if (!window.Element || !Element.prototype.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var ROLL_OPEN = 520, ROLL_CLOSE = 360; // ms
+      var EASE_OPEN = "cubic-bezier(0.22, 0.8, 0.28, 1)", EASE_CLOSE = "cubic-bezier(0.4, 0, 0.6, 1)";
+      var targets = [
+        { sel: ".publications .abstract.hidden, .publications .bibtex.hidden, .publications .award.hidden", cls: "open" },
+        { sel: "#navbar .navbar-collapse", cls: "show" },
+        { sel: "#navbar .dropdown-menu", cls: "show" }
+      ];
+      function run(el, opening) {
+        if (el._roll) el._roll.cancel();
+        el.classList.add("is-rolling");
+        if (!opening) {
+          el.classList.add("is-closing");
+          if (getComputedStyle(el).display === "none") el.style.setProperty("display", "block", "important"); // theme hides it at once
+        }
+        el.style.maxHeight = "none";
+        el.style.overflow = "hidden";
+        var h = el.scrollHeight;
+        var dur = opening ? Math.min(ROLL_OPEN + h * 0.15, 760) : ROLL_CLOSE;
+        el._roll = el.animate(
+          opening
+            ? [{ height: "0px", opacity: 0.35 }, { height: h + "px", opacity: 1 }]
+            : [{ height: h + "px", opacity: 1 }, { height: "0px", opacity: 0.2 }],
+          { duration: dur, easing: opening ? EASE_OPEN : EASE_CLOSE }
+        );
+        el._roll.onfinish = el._roll.oncancel = function () {
+          el._roll = null;
+          el.classList.remove("is-rolling", "is-closing");
+          el.style.maxHeight = "";
+          el.style.overflow = "";
+          el.style.removeProperty("display");
+        };
+      }
+      targets.forEach(function (t) {
+        document.querySelectorAll(t.sel).forEach(function (el) {
+          new MutationObserver(function (muts) {
+            muts.forEach(function (m) {
+              var was = (m.oldValue || "").split(/\s+/).indexOf(t.cls) > -1;
+              var now = el.classList.contains(t.cls);
+              if (was !== now) run(el, now);
+            });
+          }).observe(el, { attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+        });
+      });
+    });
+  </script> <script>
+    // Research/selected papers: show the bib `note` ("Submitted", …) as a tag next to the venue
+    // instead of on its own line. Style: _sass/_custom.scss → "status tag".
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll(".publications .periodical + .periodical").forEach(function (n) {
+        var t = n.textContent.trim();
+        n.classList.add("is-note-empty");
+        if (!t) return;
+        var tag = document.createElement("span");
+        tag.className = "pub-note";
+        tag.textContent = t;
+        n.previousElementSibling.appendChild(tag);
+      });
+      // "N more authors": the theme types the hidden names back as plain text; once it finishes,
+      // highlight my name there too (same <em> as in the visible list).
+      var ME = /(Md\.? Nazmus Shakib|M\. ?N\. Shakib)/;
+      document.querySelectorAll(".publications .more-authors").forEach(function (el) {
+        new MutationObserver(function () {
+          if (/more authors?$/.test(el.textContent) || el.querySelector("em") || !ME.test(el.textContent)) return;
+          clearTimeout(el._me);
+          el._me = setTimeout(function () {
+            if (ME.test(el.textContent) && !el.querySelector("em")) el.innerHTML = el.innerHTML.replace(ME, "<em>$1</em>");
+          }, 60);
+        }).observe(el, { childList: true, characterData: true, subtree: true });
+      });
+    });
+  </script> <script>
+      (function () {
+        var d = document.documentElement;
+        if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        d.classList.add("motion");
+        setTimeout(function () { d.classList.add("motion-ready"); }, 900); // never keep the page hidden
+        var SEL = [
+          ".post-header", ".reveal", ".hero-rule",
+          ".publications h2.bibliography", "ol.bibliography > li",
+          ".projects h2.category", ".projects .row > .col",
+          ".tl-item", ".terms-head", ".sem-nav",
+          ".award-row", ".cert-card", ".cert-text", ".awards h2", ".awards h3",
+          ".cvx-head", ".cvx-title", ".cvx-entry", ".cvx-oneline", ".cvx-pubs > li", ".cvx-text",
+          ".news tr", ".post-list > li", ".video-card", ".poem-list > li",
+          ".post > article > h2", ".post > article > p", ".post > article > ul", ".post > article > figure",
+          ".post .post-content > *"
+        ].join(",");
+        var SKIP = ".desk, .sem-panels, .photo-page, .home .hero-interests, .rv-off";
+        document.addEventListener("DOMContentLoaded", function () {
+          var main = document.querySelector("[role=main]");
+          if (!main) return d.classList.add("motion-ready");
+          // Blocks already on the first screen are never hidden: they paint immediately
+          // (keeps Largest Contentful Paint fast). Only blocks below the fold fade up.
+          var fold = window.innerHeight;
+          var els = [].filter.call(main.querySelectorAll(SEL), function (el) {
+            return !el.closest(SKIP) && !(el.parentElement && el.parentElement.closest(".rv")) &&
+              el.getBoundingClientRect().top > fold;
+          });
+          var io = new IntersectionObserver(function (entries) {
+            var n = 0; // stagger blocks that appear together
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              var el = e.target;
+              io.unobserve(el);
+              el.style.setProperty("--rv-delay", Math.min(n++ * 70, 350) + "ms");
+              el.classList.add("is-in");
+              el.addEventListener("animationend", function () {
+                el.classList.remove("rv", "is-in");
+                el.style.removeProperty("--rv-delay");
+              }, { once: true });
+            });
+          }, { threshold: 0.06, rootMargin: "0px 0px -6% 0px" });
+          els.forEach(function (el) { el.classList.add("rv"); io.observe(el); });
+          d.classList.add("motion-ready");
+
+          // CURSOR SPOTLIGHT: a soft glow follows the mouse over list items and cards.
+          // Which items: the SPOT list. Look: _sass/_custom.scss → "SPOTLIGHT".
+          if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            var SPOT = "ol.bibliography > li, .cvx-entry, .cvx-pubs > li, .course, .tl-item > .card-soft, .award-row, .cert-card, .pcard, .news tr, .post-list > li, .video-card";
+            main.querySelectorAll(SPOT).forEach(function (el) { el.classList.add("spot"); });
+            var tgt = null, px = 0, py = 0, raf = 0;
+            var paint = function () {
+              raf = 0;
+              if (!tgt) return;
+              var r = tgt.getBoundingClientRect();
+              tgt.style.setProperty("--mx", px - r.left + "px");
+              tgt.style.setProperty("--my", py - r.top + "px");
+            };
+            document.addEventListener("pointermove", function (e) {
+              var t = e.target.closest ? e.target.closest(".spot") : null; // innermost item only
+              if (t !== tgt) {
+                if (tgt) tgt.classList.remove("is-spot");
+                if (t) t.classList.add("is-spot");
+                tgt = t;
+              }
+              if (!tgt) return;
+              px = e.clientX; py = e.clientY;
+              if (!raf) raf = requestAnimationFrame(paint);
+            }, { passive: true });
+            document.addEventListener("pointerleave", function () { if (tgt) tgt.classList.remove("is-spot"); tgt = null; });
+          }
+          window.addEventListener("beforeprint", function () { d.classList.remove("motion"); });
+        });
+      })();
+    </script> <button class="to-top" id="to-top" type="button" aria-label="Back to top"> <svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg> <span>Top</span> </button> <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var b = document.getElementById("to-top");
+        var f = document.querySelector("footer.fixed-bottom");
+        var fh = function () { document.documentElement.style.setProperty("--footer-h", (f ? f.offsetHeight : 0) + "px"); };
+        fh();
+        addEventListener("resize", fh);
+        var on = function () { b.classList.toggle("is-visible", scrollY > Math.min(600, innerHeight * 0.8)); };
+        addEventListener("scroll", on, { passive: true });
+        on();
+        b.addEventListener("click", function () {
+          scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        });
+      });
+    </script> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Radix-4 Booth vs. Array Multiplier: RTL to Layout</h1> <p class="post-description">An 8-bit signed radix-4 Booth multiplier and a Baugh-Wooley array baseline, taken from SystemVerilog to routed layout in 90 nm and compared on area, delay and power.</p> </header> <article> <div class="pj-facts"> <dl> <div class="pj-fact"> <dt>Tools</dt> <dd>SystemVerilog · VCS · Design Compiler · Formality · IC Compiler · PrimeTime PX</dd> </div> <div class="pj-fact"> <dt>Technology</dt> <dd>SAED 90 nm standard cells, 20 ns clock</dd> </div> <div class="pj-fact is-key"> <dt>Verified</dt> <dd> <strong>All 65,536 input pairs</strong> at RTL, post-synthesis and post-layout; formal equivalence 48/48</dd> </div> <div class="pj-fact is-key"> <dt>Booth wins</dt> <dd> <strong>−25.9 %</strong> cell area, <strong>−35.2 %</strong> wire length</dd> </div> <div class="pj-fact is-key"> <dt>Array wins</dt> <dd> <strong>29.6 % shorter</strong> critical path, <strong>36.2 % lower</strong> power-delay product</dd> </div> </dl> <div class="pj-actions"> <a class="pcard-btn" href="https://github.com/nsriad/signed-booth-multiplier-8bit" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-github"></i> Code (SystemVerilog · TCL flow)</a> </div> </div> <nav class="pjnav" aria-label="On this page" hidden=""> <div class="pjtl"> <div class="pjtl-inner"> <div class="pjtl-track"><span class="pjtl-fill"></span></div> <ol class="pjtl-list"></ol> </div> </div> <button class="pjnav-fab" type="button" aria-expanded="false" aria-label="Sections"> <svg class="pjnav-ring" viewbox="0 0 50 50" aria-hidden="true"> <rect class="bg" x="1.5" y="1.5" width="47" height="47" rx="11" pathlength="100"></rect> <rect class="fg" x="1.5" y="1.5" width="47" height="47" rx="11" pathlength="100"></rect> </svg> <span class="pjnav-fab-num">01</span> <i class="fa-solid fa-list-ul" aria-hidden="true"></i> </button> <div class="pjnav-sheet" role="dialog" aria-label="Sections"> <div class="pjnav-head">On this page</div> <ol class="pjnav-list"></ol> </div> </nav> <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var nav = document.querySelector(".pjnav");
+    if (!nav) return;
+    var heads = [].slice.call(document.querySelectorAll(".post article > h2"));
+    // the layout's "References" heading (after the article) is the last section
+    var refs = document.querySelector(".post > .publications");
+    if (refs && refs.previousElementSibling && refs.previousElementSibling.tagName === "H2") {
+      if (!refs.previousElementSibling.id) refs.previousElementSibling.id = "references";
+      heads.push(refs.previousElementSibling);
+    }
+    if (!heads.length) return nav.remove();
+    document.body.appendChild(nav); // fixed to the window, outside the theme's scrolling wrapper
+    nav.hidden = false;
+    document.documentElement.classList.add("has-pjnav");
+    var sheetList = nav.querySelector(".pjnav-sheet .pjnav-list");
+    var topLi = document.createElement("li"), topA = document.createElement("a");
+    topA.href = "#"; topA.className = "pjnav-top";
+    topA.innerHTML = '<span class="n">↑</span><span class="t">Back to top</span>';
+    topA.addEventListener("click", function (e) { e.preventDefault(); setOpen(false); scrollTo({ top: 0, behavior: "smooth" }); });
+    topLi.appendChild(topA);
+    nav.style.setProperty("--pjtl-n", heads.length);
+    var fab = nav.querySelector(".pjnav-fab"), tlFill = nav.querySelector(".pjtl-fill"),
+      ring = nav.querySelector(".pjnav-ring .fg"), num = nav.querySelector(".pjnav-fab-num");
+    var groups = [].map.call(nav.querySelectorAll(".pjnav-list"), function (ol) {
+      return heads.map(function (h, i) {
+        if (!h.id) h.id = "s-" + (i + 1);
+        var li = document.createElement("li"), a = document.createElement("a");
+        a.href = "#" + h.id;
+        a.style.setProperty("--i", i);
+        a.innerHTML = '<span class="n">' + String(i + 1).padStart(2, "0") + '</span><span class="t">' + h.textContent.trim() + "</span>";
+        a.addEventListener("click", function () { setOpen(false); });
+        li.appendChild(a);
+        ol.appendChild(li);
+        return a;
+      });
+    });
+    // desktop timeline: dots spaced evenly, each at the centre of its slot
+    var n = heads.length, pos = heads.map(function (_, i) { return ((i + 0.5) / n) * 100; });
+    var dots = heads.map(function (h, i) {
+      var li = document.createElement("li"), a = document.createElement("a");
+      li.style.top = pos[i] + "%";
+      a.href = "#" + h.id;
+      a.title = h.textContent.trim();
+      a.innerHTML = '<span class="dot"></span><span class="lbl"><span class="n">' + String(i + 1).padStart(2, "0") + "</span>" + h.textContent.trim() + "</span>";
+      li.appendChild(a);
+      nav.querySelector(".pjtl-list").appendChild(li);
+      return li;
+    });
+    var navbar = document.getElementById("navbar");
+
+    // section links scroll to an exact spot just below the fixed bars (no stacked offsets)
+    function offsetTop() {
+      return (navbar ? navbar.getBoundingClientRect().bottom : 0) + 24;
+    }
+    function goTo(h, tries) {
+      tries = tries || 0;
+      var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      scrollTo({ top: h.getBoundingClientRect().top + scrollY - offsetTop(), behavior: reduce || tries ? "auto" : "smooth" });
+      if (!tries) history.replaceState(null, "", "#" + h.id);
+      // figures above may finish loading during the scroll and push the section down: re-check once settled
+      if (tries < 4) setTimeout(function () {
+        if (Math.abs(h.getBoundingClientRect().top - offsetTop()) > 4) goTo(h, tries + 1);
+      }, tries ? 250 : 700);
+    }
+    nav.addEventListener("click", function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var h = document.getElementById(a.getAttribute("href").slice(1));
+      if (!h) return;
+      e.preventDefault();
+      goTo(h);
+    });
+
+    sheetList.insertBefore(topLi, sheetList.firstChild);
+    function setOpen(o) { nav.classList.toggle("is-open", o); fab.setAttribute("aria-expanded", o); }
+    fab.addEventListener("click", function (e) { e.stopPropagation(); setOpen(!nav.classList.contains("is-open")); });
+    document.addEventListener("click", function (e) { if (!nav.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+    var article = document.querySelector(".post article"), active = -2;
+    function docTop(el) { return el.getBoundingClientRect().top + scrollY; }
+    function update() {
+      var line = scrollY + innerHeight * 0.3; // the reading line
+      var start = docTop(article), end = start + article.offsetHeight - innerHeight * 0.6;
+      var tops = heads.map(docTop), i = -1;
+      tops.forEach(function (t, k) { if (t <= line) i = k; });
+      var atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+      if (atEnd) i = n - 1; // the last section may never reach the reading line
+      // timeline fill: interpolate between the dots of the current and next section
+      var f;
+      if (atEnd) f = 100;
+      else if (i < 0) f = pos[0] * Math.max(0, (line - start) / (tops[0] - start));
+      else {
+        var a = tops[i], b = i + 1 < n ? tops[i + 1] : Math.max(end, a + 1), to = i + 1 < n ? pos[i + 1] : 100;
+        f = pos[i] + (to - pos[i]) * Math.min(1, Math.max(0, (line - a) / (b - a)));
+      }
+      tlFill.style.transform = "scaleY(" + Math.min(f, 100) / 100 + ")";
+      var p = Math.min(1, Math.max(0, (line - start) / (end - start)));
+      ring.style.strokeDashoffset = 100 - p * 100;
+      nav.classList.toggle("is-shown", scrollY > 280);
+      if (i === active) return;
+      active = i;
+      dots.forEach(function (d, k) { d.classList.toggle("is-active", k === i); d.classList.toggle("is-read", k < i); });
+      groups.forEach(function (g) { g.forEach(function (a, k) { a.classList.toggle("is-active", k === i); a.classList.toggle("is-read", k < i); }); });
+      num.textContent = String(Math.max(i, 0) + 1).padStart(2, "0");
+    }
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
+  });
+</script> <p>Radix-4 <strong>Booth encoding</strong> is the textbook way to speed up a multiplier: it halves the number of partial-product rows the adder tree has to sum. But each of those rows now passes through an encoder and a selector instead of a single AND gate. This project measures the net effect for <strong>8-bit signed</strong> operands. Two multipliers are built so that the <strong>only</strong> difference between them is the partial-product stage, then both are taken through the full standard-cell flow, from SystemVerilog to a routed layout and power analysis.</p> <h2 id="the-question">The question</h2> <p>Both designs share the same input and output registers, the same carry-save (CSA) cell and the same 16-bit final adder (CPA). Only the block that forms the partial products changes:</p> <ul> <li> <strong>Radix-4 Booth:</strong> a Booth encoder and partial-product (PP) generator produce <strong>4 rows</strong> plus a row of correction bits, <strong>5 rows</strong> in total.</li> <li> <strong>Array baseline:</strong> an AND array with Baugh-Wooley sign handling produces <strong>8 rows</strong> plus a constant row, <strong>9 rows</strong> in total.</li> </ul> <p>Any difference in area, delay or power can therefore be traced to that one stage and to the size of the tree it feeds.</p> <figure class="pj-fig" style="max-width: 1000px"> <button type="button" class="pj-fig-btn" data-cert-img="/assets/img/projects/booth-multiplier/overview.webp" data-cert-title="Fig. 1. Top level. The registers, CSA tree and CPA are shared; only the partial-product stage differs (Booth, top; array, bottom). The product appears two clock cycles after its inputs. Dashed blocks mark where an approximate version could simplify the low-order columns (future work)." aria-label="Enlarge figure 1"> <img src="/assets/img/projects/booth-multiplier/overview.webp" alt="Top level. The registers, CSA tree and CPA are shared; only the partial-product stage differs (Booth, top; array, bottom). The product appears two clock cycles after its inputs. Dashed blocks mark where an approximate version could simplify the low-order columns (future work)." loading="lazy"> </button> <figcaption><span class="pj-fig-n">Fig. 1</span> Top level. The registers, CSA tree and CPA are shared; only the partial-product stage differs (Booth, top; array, bottom). The product appears two clock cycles after its inputs. Dashed blocks mark where an approximate version could simplify the low-order columns (future work).</figcaption> </figure> <h2 id="radix-4-booth-encoding">Radix-4 Booth encoding</h2> <p>Booth encoding reads the multiplier \(B\) as a base-4 number whose digits may be negative. A zero is appended below the least significant bit (\(b_{-1} = 0\)), and the bits are read in four overlapping groups of three. Each group gives one digit:</p> \[d_i = -2\,b_{2i+1} + b_{2i} + b_{2i-1} \;\in\; \{-2, -1, 0, +1, +2\}\] \[P = A \times B = \sum_{i=0}^{3} d_i \, A \, 4^{i}\] <div class="pj-where"> <ul> <li>\(A\): the multiplicand; \(B\): the multiplier, with bits \(b_7 \dots b_0\) and the appended \(b_{-1} = 0\)</li> <li>\(i = 0, \dots, 3\): the group index; group \(G_i = (b_{2i+1}, b_{2i}, b_{2i-1})\) gives digit \(d_i\)</li> <li>\(d_i A\,4^i\): partial-product row \(i\), which is \(0\), \(\pm A\) or \(\pm 2A\) shifted left by \(2i\) bits</li> <li>\(P\): the 16-bit signed product</li> </ul> </div> <p>The encoder turns each digit into three control bits, <strong>neg</strong>, <strong>one</strong> and <strong>two</strong>, so the four digits leave on 12 wires:</p> <div class="pj-caption">Table 1. Radix-4 Booth recoding</div> <table class="pj-table"> <thead> <tr> <th style="text-align: center">\(b_{2i+1}\,b_{2i}\,b_{2i-1}\)</th> <th style="text-align: center">\(d_i\)</th> <th style="text-align: center">neg</th> <th style="text-align: center">one</th> <th style="text-align: center">two</th> <th style="text-align: center">Row \(i\)</th> </tr> </thead> <tbody> <tr> <td style="text-align: center">000</td> <td style="text-align: center">0</td> <td style="text-align: center">0</td> <td style="text-align: center">0</td> <td style="text-align: center">0</td> <td style="text-align: center">0</td> </tr> <tr> <td style="text-align: center">001</td> <td style="text-align: center">+1</td> <td style="text-align: center">0</td> <td style="text-align: center">1</td> <td style="text-align: center">0</td> <td style="text-align: center">+A</td> </tr> <tr> <td style="text-align: center">010</td> <td style="text-align: center">+1</td> <td style="text-align: center">0</td> <td style="text-align: center">1</td> <td style="text-align: center">0</td> <td style="text-align: center">+A</td> </tr> <tr> <td style="text-align: center">011</td> <td style="text-align: center">+2</td> <td style="text-align: center">0</td> <td style="text-align: center">0</td> <td style="text-align: center">1</td> <td style="text-align: center">+2A</td> </tr> <tr> <td style="text-align: center">100</td> <td style="text-align: center">−2</td> <td style="text-align: center">1</td> <td style="text-align: center">0</td> <td style="text-align: center">1</td> <td style="text-align: center">−2A</td> </tr> <tr> <td style="text-align: center">101</td> <td style="text-align: center">−1</td> <td style="text-align: center">1</td> <td style="text-align: center">1</td> <td style="text-align: center">0</td> <td style="text-align: center">−A</td> </tr> <tr> <td style="text-align: center">110</td> <td style="text-align: center">−1</td> <td style="text-align: center">1</td> <td style="text-align: center">1</td> <td style="text-align: center">0</td> <td style="text-align: center">−A</td> </tr> <tr> <td style="text-align: center">111</td> <td style="text-align: center">0</td> <td style="text-align: center">0</td> <td style="text-align: center">0</td> <td style="text-align: center">0</td> <td style="text-align: center">0</td> </tr> </tbody> </table> <p>Each bit of a row is then picked from \(A\) or \(2A\) (a one-bit shift) and inverted for a negative digit:</p> \[pp_{ij} = \big( (one_i \wedge a_j) \vee (two_i \wedge a_{j-1}) \big) \oplus neg_i\] <div class="pj-where"> <ul> <li>\(pp_{ij}\): bit \(j\) of partial-product row \(i\); \(a_j\): bit \(j\) of the multiplicand \(A\)</li> <li>\(one_i\), \(two_i\): select \(A\) or \(2A\) (both 0 gives a zero row); \(neg_i\): the digit is negative</li> <li>\(\wedge\), \(\vee\), \(\oplus\): AND, OR, XOR</li> </ul> </div> <p>Inverting a row gives the one’s complement, so a negative row also needs <strong>+1</strong> in its lowest column, \(2i\). Those correction bits land in columns 0, 2, 4 and 6, never collide, and are collected into one extra row. The tree therefore receives <strong>five</strong> rows.</p> <figure class="pj-fig" style="max-width: 1000px"> <button type="button" class="pj-fig-btn" data-cert-img="/assets/img/projects/booth-multiplier/booth.webp" data-cert-title="Fig. 2. Partial products. Left: the recoding table and the logic of one Booth bit. Right: the Booth array (4 rows plus neg correction bits) and the baseline AND array (8 rows plus Baugh-Wooley constants). Each dot is one bit; rows are shifted by their weight." aria-label="Enlarge figure 2"> <img src="/assets/img/projects/booth-multiplier/booth.webp" alt="Partial products. Left: the recoding table and the logic of one Booth bit. Right: the Booth array (4 rows plus neg correction bits) and the baseline AND array (8 rows plus Baugh-Wooley constants). Each dot is one bit; rows are shifted by their weight." loading="lazy"> </button> <figcaption><span class="pj-fig-n">Fig. 2</span> Partial products. Left: the recoding table and the logic of one Booth bit. Right: the Booth array (4 rows plus neg correction bits) and the baseline AND array (8 rows plus Baugh-Wooley constants). Each dot is one bit; rows are shifted by their weight.</figcaption> </figure> <h3 id="a-worked-example">A worked example</h3> <figure class="pj-fig" style="max-width: 900px"> <button type="button" class="pj-fig-btn" data-cert-img="/assets/img/projects/booth-multiplier/booth_example.webp" data-cert-title="Fig. 3. Booth encoding of B=5 and B=7, with A=8. The ellipses mark the four overlapping groups; a bit shared by two groups belongs to both. Each group becomes one digit and three control bits." aria-label="Enlarge figure 3"> <img src="/assets/img/projects/booth-multiplier/booth_example.webp" alt="Booth encoding of B=5 and B=7, with A=8. The ellipses mark the four overlapping groups; a bit shared by two groups belongs to both. Each group becomes one digit and three control bits." loading="lazy"> </button> <figcaption><span class="pj-fig-n">Fig. 3</span> Booth encoding of B = 5 and B = 7, with A = 8. The ellipses mark the four overlapping groups; a bit shared by two groups belongs to both. Each group becomes one digit and three control bits.</figcaption> </figure> <p>For \(A = 8\) and \(B = 7\), the digits are \(d_0 = -1\) and \(d_1 = +2\). Row 0 is \(A\) inverted and sign-extended (\(-9\)), with the \(+1\) correction in column 0; row 1 is \(2A\) shifted by two bits (\(+64\)):</p> <div class="pj-caption">Table 2. Rows for A = 8, B = 7</div> <table class="pj-table"> <thead> <tr> <th style="text-align: left">Row</th> <th style="text-align: center">Bits (15 … 0)</th> <th style="text-align: right">Value</th> </tr> </thead> <tbody> <tr> <td style="text-align: left">PP0</td> <td style="text-align: center"><code class="language-plaintext highlighter-rouge">1111111111110111</code></td> <td style="text-align: right">−9</td> </tr> <tr> <td style="text-align: left">PP1</td> <td style="text-align: center"><code class="language-plaintext highlighter-rouge">0000000001000000</code></td> <td style="text-align: right">+64</td> </tr> <tr> <td style="text-align: left">PP2</td> <td style="text-align: center"><code class="language-plaintext highlighter-rouge">0000000000000000</code></td> <td style="text-align: right">0</td> </tr> <tr> <td style="text-align: left">PP3</td> <td style="text-align: center"><code class="language-plaintext highlighter-rouge">0000000000000000</code></td> <td style="text-align: right">0</td> </tr> <tr> <td style="text-align: left">corr</td> <td style="text-align: center"><code class="language-plaintext highlighter-rouge">0000000000000001</code></td> <td style="text-align: right">+1</td> </tr> <tr> <td style="text-align: left"><strong>P</strong></td> <td style="text-align: center"><code class="language-plaintext highlighter-rouge">0000000000111000</code></td> <td style="text-align: right"><strong>+56</strong></td> </tr> </tbody> </table> <h2 id="the-baseline-and-the-reduction-tree">The baseline and the reduction tree</h2> <h3 id="baugh-wooley-array">Baugh-Wooley array</h3> <p>The baseline forms the eight rows \(a_i b_j\), each shifted by \(j\). With signed operands, the terms that involve exactly one sign bit (\(a_7 b_j\) for \(j &lt; 7\) and \(a_i b_7\) for \(i &lt; 7\)) carry negative weight. Following Baugh and Wooley, these terms are <strong>inverted</strong> and two constant 1s are added in columns 8 and 15 (the constant row <code class="language-plaintext highlighter-rouge">16'h8100</code>). The signed product is then a plain sum of <strong>nine</strong> rows.</p> <h3 id="carry-save-tree">Carry-save tree</h3> <p>Both trees are built from the same <strong>3:2 compressor</strong>, a full adder that takes three bits of one column and returns a sum bit in that column and a carry bit in the next:</p> \[s = x \oplus y \oplus z\] \[c = xy + xz + yz\] <div class="pj-where"> <ul> <li>\(x, y, z\): three bits of the same column \(j\)</li> <li>\(s\): sum bit, stays in column \(j\); \(c\): carry bit, goes to column \(j+1\)</li> </ul> </div> <p>One layer of these cells turns three rows into two <strong>with no carry rippling inside the layer</strong>, so each layer costs one full-adder delay however wide the rows are. Five rows need <strong>three layers</strong>; nine rows need <strong>four</strong>. The final sum and carry rows go to a 16-bit carry-propagate adder (CPA).</p> <figure class="pj-fig" style="max-width: 1000px"> <button type="button" class="pj-fig-btn" data-cert-img="/assets/img/projects/booth-multiplier/csa_tree.webp" data-cert-title="Fig. 4. The 3:2 compressor, and the row count after each layer: 5 → 4 → 3 → 2 for Booth (three layers) and 9 → 6 → 4 → 3 → 2 for the array (four layers)." aria-label="Enlarge figure 4"> <img src="/assets/img/projects/booth-multiplier/csa_tree.webp" alt="The 3:2 compressor, and the row count after each layer: 5 → 4 → 3 → 2 for Booth (three layers) and 9 → 6 → 4 → 3 → 2 for the array (four layers)." loading="lazy"> </button> <figcaption><span class="pj-fig-n">Fig. 4</span> The 3:2 compressor, and the row count after each layer: 5 → 4 → 3 → 2 for Booth (three layers) and 9 → 6 → 4 → 3 → 2 for the array (four layers).</figcaption> </figure> <p>At the architecture level the comparison comes down to one question: <strong>do four fewer rows and one fewer tree layer save more than the encoder and selectors cost?</strong></p> <h2 id="design-flow-and-verification">Design flow and verification</h2> <p>Both designs go through the same flow with identical scripts, clock and library corner. The scripts differ only in file names and one macro that selects the array core.</p> <div class="pj-caption">Table 3. Design flow</div> <table class="pj-table"> <thead> <tr> <th style="text-align: left">Step</th> <th style="text-align: left">Tool</th> <th style="text-align: left">Output</th> </tr> </thead> <tbody> <tr> <td style="text-align: left">RTL design</td> <td style="text-align: left">SystemVerilog</td> <td style="text-align: left">one module per block, shared top level</td> </tr> <tr> <td style="text-align: left">RTL simulation</td> <td style="text-align: left">VCS</td> <td style="text-align: left">self-checking testbench</td> </tr> <tr> <td style="text-align: left">Synthesis</td> <td style="text-align: left">Design Compiler</td> <td style="text-align: left">SAED 90 nm netlist, area / timing / power reports</td> </tr> <tr> <td style="text-align: left">Equivalence</td> <td style="text-align: left">Formality</td> <td style="text-align: left">netlist vs. RTL</td> </tr> <tr> <td style="text-align: left">Place and route</td> <td style="text-align: left">IC Compiler</td> <td style="text-align: left">floorplan (0.6 utilization), power rails, placement, clock tree, routing, RC extraction</td> </tr> <tr> <td style="text-align: left">Gate-level simulation</td> <td style="text-align: left">VCS</td> <td style="text-align: left">post-synthesis and post-layout netlists, switching activity</td> </tr> <tr> <td style="text-align: left">Power</td> <td style="text-align: left">PrimeTime PX</td> <td style="text-align: left">averaged and time-based power from post-layout activity</td> </tr> </tbody> </table> <p>An 8-bit multiplier has only \(2^{16} = 65{,}536\) input pairs, so it is verified <strong>exhaustively</strong>, not by random sampling. The testbench first runs 12 directed corner cases (largest positive and negative operands, ±1, zero, a −2 digit, alternating bits) and then checks every input pair against the product computed in the testbench. The same testbench runs at every step:</p> <div class="pj-caption">Table 4. Verification at each step</div> <table class="pj-table"> <thead> <tr> <th style="text-align: left">Step</th> <th style="text-align: center">Booth</th> <th style="text-align: center">Array</th> </tr> </thead> <tbody> <tr> <td style="text-align: left">RTL simulation</td> <td style="text-align: center">0 errors</td> <td style="text-align: center">0 errors</td> </tr> <tr> <td style="text-align: left">Formal equivalence (compare points)</td> <td style="text-align: center">48 / 48</td> <td style="text-align: center">48 / 48</td> </tr> <tr> <td style="text-align: left">Post-synthesis simulation</td> <td style="text-align: center">0 errors</td> <td style="text-align: center">0 errors</td> </tr> <tr> <td style="text-align: left">Post-layout simulation</td> <td style="text-align: center">0 errors</td> <td style="text-align: center">0 errors</td> </tr> </tbody> </table> <p>The two designs are compared on four metrics:</p> \[\text{PDP} = P_{avg} \cdot t_d\] <div class="pj-where"> <ul> <li> <strong>Area</strong>: total standard-cell area from the area report</li> <li>\(t_d\): critical-path delay, from the clock edge at an input register to the setup point of the output register</li> <li>\(P_{avg}\): averaged power from PrimeTime PX, using post-layout switching activity and extracted parasitics</li> <li> <strong>PDP</strong>: power-delay product, the energy of one operation if the design were clocked at its critical path</li> </ul> </div> <h2 id="results">Results</h2> <h3 id="area">Area</h3> <div class="pj-caption">Table 5. Cell area by block after synthesis (µm²)</div> <table class="pj-table"> <thead> <tr> <th style="text-align: left">Block</th> <th style="text-align: right">Booth</th> <th style="text-align: right">Array</th> </tr> </thead> <tbody> <tr> <td style="text-align: left">Registers (32 flip-flops)</td> <td style="text-align: right">1034.0</td> <td style="text-align: right">1032.2</td> </tr> <tr> <td style="text-align: left">Partial-product generation</td> <td style="text-align: right">1255.2</td> <td style="text-align: right">433.2</td> </tr> <tr> <td style="text-align: left">CSA tree</td> <td style="text-align: right">1874.5 (3 cells)</td> <td style="text-align: right">4315.9 (7 cells)</td> </tr> <tr> <td style="text-align: left">16-bit CPA</td> <td style="text-align: right">456.2</td> <td style="text-align: right">456.2</td> </tr> <tr> <td style="text-align: left"><strong>Total</strong></td> <td style="text-align: right"><strong>4620.0</strong></td> <td style="text-align: right"><strong>6237.4</strong></td> </tr> </tbody> </table> <figure class="pj-fig"> <button type="button" class="pj-fig-btn" data-cert-img="/assets/img/projects/booth-multiplier/plot_area.webp" data-cert-title="Fig. 5. Cell area by block. The array's CSA tree alone is 69 % of its area." aria-label="Enlarge figure 5"> <img src="/assets/img/projects/booth-multiplier/plot_area.webp" alt="Cell area by block. The array's CSA tree alone is 69 % of its area." loading="lazy"> </button> <figcaption><span class="pj-fig-n">Fig. 5</span> Cell area by block. The array’s CSA tree alone is 69 % of its area.</figcaption> </figure> <p>The Booth design is <strong>25.9 % smaller</strong>. Its encoders and selectors cost <strong>822 µm²</strong> more than the AND gates, but its smaller tree saves <strong>2441 µm²</strong>, about three times as much. Layout keeps this result: the Booth design has 133 fewer cells and <strong>35.2 % less wire</strong>.</p> <h3 id="delay">Delay</h3> <p>Synthesis estimates were replaced by extracted wires after layout, which roughly halved both critical paths. Even so, the <strong>array stays faster</strong>:</p> <div class="pj-caption">Table 6. Critical path after layout (ns), both ending at product[15]</div> <table class="pj-table"> <thead> <tr> <th style="text-align: left">Segment</th> <th style="text-align: right">Booth</th> <th style="text-align: right">Array</th> </tr> </thead> <tbody> <tr> <td style="text-align: left">Input register, clock to Q</td> <td style="text-align: right">0.71</td> <td style="text-align: right">0.74</td> </tr> <tr> <td style="text-align: left">Partial-product generation</td> <td style="text-align: right">2.20</td> <td style="text-align: right">0.62</td> </tr> <tr> <td style="text-align: left">CSA tree</td> <td style="text-align: right">1.89 (3 layers)</td> <td style="text-align: right">2.59 (4 layers)</td> </tr> <tr> <td style="text-align: left">16-bit CPA</td> <td style="text-align: right">5.62 (bits 1–15)</td> <td style="text-align: right">4.09 (bits 5–15)</td> </tr> <tr> <td style="text-align: left"><strong>Total</strong></td> <td style="text-align: right"><strong>10.42</strong></td> <td style="text-align: right"><strong>8.04</strong></td> </tr> </tbody> </table> <figure class="pj-fig"> <button type="button" class="pj-fig-btn" data-cert-img="/assets/img/projects/booth-multiplier/plot_path.webp" data-cert-title="Fig. 6. Critical path after layout, split by segment. The CPA is the longest segment in both designs." aria-label="Enlarge figure 6"> <img src="/assets/img/projects/booth-multiplier/plot_path.webp" alt="Critical path after layout, split by segment. The CPA is the longest segment in both designs." loading="lazy"> </button> <figcaption><span class="pj-fig-n">Fig. 6</span> Critical path after layout, split by segment. The CPA is the longest segment in both designs.</figcaption> </figure> <p>Three effects decide the result:</p> <ul> <li> <strong>Tree:</strong> each layer costs about 0.65 ns, so one fewer layer saves Booth <strong>0.70 ns</strong>.</li> <li> <strong>Partial products:</strong> the encoder and selector cost <strong>1.58 ns</strong> more than one AND gate.</li> <li> <strong>Final adder:</strong> the tool built a ripple-carry CPA to save area. The Booth path enters it at bit 1 instead of bit 5, so it ripples through four more full adders (<strong>+1.53 ns</strong>).</li> </ul> <h3 id="power">Power</h3> <div class="pj-caption">Table 7. Power after layout (µW, PrimeTime PX)</div> <table class="pj-table"> <thead> <tr> <th style="text-align: left"> </th> <th style="text-align: right">Booth</th> <th style="text-align: right">Array</th> </tr> </thead> <tbody> <tr> <td style="text-align: left">Internal</td> <td style="text-align: right">27.2</td> <td style="text-align: right">19.8</td> </tr> <tr> <td style="text-align: left">Switching</td> <td style="text-align: right">8.73</td> <td style="text-align: right">8.63</td> </tr> <tr> <td style="text-align: left">Leakage</td> <td style="text-align: right">16.0</td> <td style="text-align: right">21.0</td> </tr> <tr> <td style="text-align: left">Glitch</td> <td style="text-align: right">4.76</td> <td style="text-align: right">2.58</td> </tr> <tr> <td style="text-align: left"><strong>Averaged total</strong></td> <td style="text-align: right"><strong>51.9</strong></td> <td style="text-align: right"><strong>49.4</strong></td> </tr> <tr> <td style="text-align: left">Peak (mW)</td> <td style="text-align: right">3.64</td> <td style="text-align: right">10.8</td> </tr> </tbody> </table> <figure class="pj-fig"> <button type="button" class="pj-fig-btn" data-cert-img="/assets/img/projects/booth-multiplier/plot_power.webp" data-cert-title="Fig. 7. Averaged power by block. The Booth partial-product stage uses almost three times the power of the AND array." aria-label="Enlarge figure 7"> <img src="/assets/img/projects/booth-multiplier/plot_power.webp" alt="Averaged power by block. The Booth partial-product stage uses almost three times the power of the AND array." loading="lazy"> </button> <figcaption><span class="pj-fig-n">Fig. 7</span> Averaged power by block. The Booth partial-product stage uses almost three times the power of the AND array.</figcaption> </figure> <p>Two effects pull in opposite directions. Leakage follows the cell count, so Booth leaks <strong>23.8 % less</strong>. But a negative digit inverts its whole row and sign extension copies the top bit up to column 15, so many bits switch together; the deeper logic also glitches more. Dynamic power wins by a small margin, and Booth uses <strong>5.1 % more</strong> averaged power. Its peak power, on the other hand, is about <strong>three times lower</strong>.</p> <div class="pj-fig-row"> <figure class="pj-fig"> <button type="button" class="pj-fig-btn" data-cert-img="/assets/img/projects/booth-multiplier/layout_booth.webp" data-cert-title="Fig. 8. Routed layout, Booth design." aria-label="Enlarge figure 8"> <img src="/assets/img/projects/booth-multiplier/layout_booth.webp" alt="Routed layout, Booth design." loading="lazy"> </button> <figcaption><span class="pj-fig-n">Fig. 8</span> Routed layout, Booth design.</figcaption> </figure> <figure class="pj-fig"> <button type="button" class="pj-fig-btn" data-cert-img="/assets/img/projects/booth-multiplier/layout_array.webp" data-cert-title="Fig. 9. Routed layout, array baseline. Both meet timing with no setup, hold or design-rule violations. (Not to the same scale.)" aria-label="Enlarge figure 9"> <img src="/assets/img/projects/booth-multiplier/layout_array.webp" alt="Routed layout, array baseline. Both meet timing with no setup, hold or design-rule violations. (Not to the same scale.)" loading="lazy"> </button> <figcaption><span class="pj-fig-n">Fig. 9</span> Routed layout, array baseline. Both meet timing with no setup, hold or design-rule violations. (Not to the same scale.)</figcaption> </figure> </div> <h2 id="comparison">Comparison</h2> <div class="pj-caption">Table 8. Final comparison after layout (SAED 90 nm, 20 ns clock)</div> <table class="pj-table"> <thead> <tr> <th style="text-align: left">Metric</th> <th style="text-align: right">Booth</th> <th style="text-align: right">Array</th> <th style="text-align: right">Booth vs. array</th> </tr> </thead> <tbody> <tr> <td style="text-align: left">Cell area (µm²)</td> <td style="text-align: right">4620.0</td> <td style="text-align: right">6237.4</td> <td style="text-align: right"><strong>−25.9 %</strong></td> </tr> <tr> <td style="text-align: left">Net length (µm)</td> <td style="text-align: right">9103.0</td> <td style="text-align: right">14049.7</td> <td style="text-align: right"><strong>−35.2 %</strong></td> </tr> <tr> <td style="text-align: left">Critical path \(t_d\) (ns)</td> <td style="text-align: right">10.42</td> <td style="text-align: right">8.04</td> <td style="text-align: right">+29.6 %</td> </tr> <tr> <td style="text-align: left">Average power \(P_{avg}\) (µW)</td> <td style="text-align: right">51.9</td> <td style="text-align: right">49.4</td> <td style="text-align: right">+5.1 %</td> </tr> <tr> <td style="text-align: left">PDP (pJ)</td> <td style="text-align: right">0.541</td> <td style="text-align: right">0.397</td> <td style="text-align: right">+36.2 %</td> </tr> </tbody> </table> <figure class="pj-fig"> <button type="button" class="pj-fig-btn" data-cert-img="/assets/img/projects/booth-multiplier/plot_compare.webp" data-cert-title="Fig. 10. Booth relative to the array baseline after layout. Bars below the dashed line favour Booth." aria-label="Enlarge figure 10"> <img src="/assets/img/projects/booth-multiplier/plot_compare.webp" alt="Booth relative to the array baseline after layout. Bars below the dashed line favour Booth." loading="lazy"> </button> <figcaption><span class="pj-fig-n">Fig. 10</span> Booth relative to the array baseline after layout. Bars below the dashed line favour Booth.</figcaption> </figure> <p>The answer to the opening question is <strong>yes for area, no for delay and energy</strong>. The reason is how each quantity scales with the number of rows \(m\):</p> \[\text{tree layers} = \left\lceil \log_{3/2} \tfrac{m}{2} \right\rceil\] \[\text{tree area} \propto m\] <p>For \(m = 5\) this gives 3 layers and for \(m = 9\) it gives 4. Halving the rows removes more than half of the tree’s area, but only <strong>one</strong> layer of its depth at 8 bits, about 0.65 ns. The encoder adds a fixed cost of about 1.6 ns that does not shrink with fewer rows.</p> <h2 id="takeaways">Takeaways</h2> <ul> <li>At 8 bits, radix-4 Booth is an <strong>area optimization</strong>: about a quarter smaller with a third less wire. For a delay- or energy-constrained design, the simpler <strong>array multiplier</strong> is the better choice.</li> <li>The final adder matters as much as the partial-product stage. With a carry-lookahead or parallel-prefix adder instead of a ripple-carry one, the Booth delay penalty would shrink to the encoder cost minus the saved layer.</li> <li> <strong>Limits:</strong> both designs were synthesized for minimum area at a relaxed clock, and power comes from 12 directed cases rather than typical data.</li> <li> <strong>Next steps:</strong> synthesis under a tight clock with a fast adder, power with random inputs, a 16-bit version (where Booth saves more layers), and an <strong>approximate Booth</strong> design that simplifies the low-order columns.</li> </ul> <dialog class="lightbox" id="lightbox" aria-label="Image viewer"> <button class="lightbox-close" type="button" aria-label="Close">×</button> <img class="lightbox-img" src="" alt=""> <div class="lightbox-bar"> <span class="lightbox-title"></span> <a class="lightbox-pdf" href="#" target="_blank" rel="noopener">Open PDF <i class="fa-solid fa-arrow-up-right-from-square"></i></a> </div> </dialog> <script>
+  (function () {
+    var dlg = document.getElementById("lightbox");
+    if (!dlg || dlg.dataset.bound) return;
+    dlg.dataset.bound = "1";
+    var img = dlg.querySelector(".lightbox-img"),
+      title = dlg.querySelector(".lightbox-title"),
+      pdf = dlg.querySelector(".lightbox-pdf");
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-cert-img]");
+      if (!t) return;
+      e.preventDefault();
+      img.src = t.dataset.certImg;
+      img.alt = t.dataset.certTitle || "";
+      // project figures: reuse the caption already on the page, so math shows typeset (not raw $$…$$)
+      var cap = t.closest("figure") && t.closest("figure").querySelector("figcaption");
+      if (cap) title.innerHTML = cap.innerHTML;
+      else title.textContent = t.dataset.certTitle || "";
+      if (t.dataset.certPdf) { pdf.href = t.dataset.certPdf; pdf.hidden = false; } else { pdf.hidden = true; }
+      dlg.showModal();
+    });
+    dlg.addEventListener("click", function (e) {
+      if (e.target === dlg || e.target.classList.contains("lightbox-close")) dlg.close();
+    });
+  })();
+</script> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> <span class="ft-line"> <img class="ft-mark" src="/assets/logos/nsr-flat-cobalt-light.svg" alt="" width="14" height="14"> © 2026 Md Nazmus Shakib <a class="footer-admin" href="/admin/" rel="nofollow" aria-label="Site admin">·</a> Updated Dec 2026 </span> </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "About",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-research",
+          title: "Research",
+          description: "Research on reliable multimodal learning, trustworthy machine intelligence and mixed-autonomy traffic for autonomous and cyber-physical systems. Publications listed newest first.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/research/";
+          },
+        },{id: "nav-experience",
+          title: "Experience",
+          description: "Research and teaching experience, from graduate research and teaching in the US to two and a half years as a Lecturer in Bangladesh.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/experience/";
+          },
+        },{id: "nav-projects",
+          title: "Projects",
+          description: "Research and coursework projects in multimodal fusion, traffic control, machine learning and computer architecture, several with full technical write-ups.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-awards",
+          title: "Awards",
+          description: "Honors, awards and certifications, including the ICEEICT 2021 Best Paper Award and the IEEE IV 2026 travel grant.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/awards/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "Curriculum vitae of Md Nazmus Shakib.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "dropdown-blog",
+              title: "Blog",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/blog/";
+              },
+            },{id: "dropdown-writing",
+              title: "Writing",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/writing/";
+              },
+            },{id: "dropdown-photography",
+              title: "Photography",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/photography/";
+              },
+            },{id: "dropdown-vlog",
+              title: "Vlog",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/vlog/";
+              },
+            },{id: "dropdown-news",
+              title: "News",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/news/";
+              },
+            },{id: "news-a-poster-learning-based-cpu-burst-prediction-for-efficient-scheduling-in-operating-systems-was-accepted-for-presentation-at-the-informs-annual-meeting-2025",
+          title: 'A poster “Learning-Based CPU Burst Prediction for Efficient Scheduling in Operating Systems” was...',
+          description: "",
+          section: "News",},{id: "news-our-paper-modeling-electric-vehicle-car-following-behavior-classical-vs-machine-learning-approach-was-accepted-at-ieee-itsc-2025-in-australia",
+          title: 'Our paper “Modeling Electric Vehicle Car-Following Behavior: Classical vs Machine Learning Approach” was...',
+          description: "",
+          section: "News",},{id: "news-our-paper-string-stability-assessment-of-followerstopper-as-wave-dampening-controller-for-mixed-autonomy-was-submitted-to-the-trb-annual-meeting-2026",
+          title: 'Our paper “String Stability Assessment of Followerstopper as Wave-Dampening Controller for Mixed-Autonomy” was...',
+          description: "",
+          section: "News",},{id: "news-presented-the-poster-learning-based-cpu-burst-prediction-for-efficient-scheduling-in-operating-systems-at-the-informs-annual-meeting-2025-in-atlanta-georgia-october-26-29",
+          title: 'Presented the poster “Learning-Based CPU Burst Prediction for Efficient Scheduling in Operating Systems”...',
+          description: "",
+          section: "News",},{id: "news-our-paper-modeling-electric-vehicle-car-following-behavior-classical-vs-machine-learning-approach-was-presented-at-ieee-itsc-2025-in-gold-coast-australia-november-18-21",
+          title: 'Our paper “Modeling Electric Vehicle Car-Following Behavior: Classical vs Machine Learning Approach” was...',
+          description: "",
+          section: "News",},{id: "news-our-paper-string-stability-assessment-of-followerstopper-as-wave-dampening-controller-for-mixed-autonomy-was-presented-at-the-trb-annual-meeting-2026-in-washington-d-c",
+          title: 'Our paper “String Stability Assessment of Followerstopper as Wave-Dampening Controller for Mixed-Autonomy” was...',
+          description: "",
+          section: "News",},{id: "news-spending-summer-2026-as-a-graduate-student-researcher-at-the-aarc-lab-university-of-alabama-in-huntsville",
+          title: 'Spending Summer 2026 as a Graduate Student Researcher at the AARC Lab, University...',
+          description: "",
+          section: "News",},{id: "news-presented-our-paper-string-stability-analysis-of-followerstopper-for-mixed-autonomy-vehicle-platoons-at-the-2026-ieee-intelligent-vehicles-symposium-iv-in-detroit-michigan-supported-by-an-ieee-iv-travel-grant",
+          title: 'Presented our paper “String Stability Analysis of Followerstopper for Mixed-Autonomy Vehicle Platoons” at...',
+          description: "",
+          section: "News",},{id: "news-submitted-our-paper-degradation-aware-lightweight-multimodal-fusion-for-resilient-headway-estimation-to-the-acm-ieee-international-conference-on-cyber-physical-systems-iccps",
+          title: 'Submitted our paper “Degradation-Aware Lightweight Multimodal Fusion for Resilient Headway Estimation” to the...',
+          description: "",
+          section: "News",},{id: "photos-moon-at-dusk",
+          title: 'Moon at dusk...',
+          description: "",
+          section: "Photos",handler: () => {
+              window.location.href = "/photos/moon-at-dusk/";
+            },},{id: "photos-sunset-at-lake-guntersville",
+          title: 'Sunset at Lake Guntersville',
+          description: "",
+          section: "Photos",handler: () => {
+              window.location.href = "/photos/sunset-at-lake-guntersville/";
+            },},{id: "projects-multimodal-headway-estimation-in-carla-ros-2",
+          title: 'Multimodal Headway Estimation in CARLA + ROS 2',
+          description: "A camera–LiDAR simulation pipeline in CARLA and ROS 2, and a lightweight fusion model that stays accurate when one sensor degrades.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/0_carla_ros2_fusion/";
+            },},{id: "projects-mnist-digit-classifier-web-app",
+          title: 'MNIST Digit Classifier Web App',
+          description: "A convolutional neural network for handwritten digits, exported to ONNX and deployed two ways, as a Flask web service and right here in your browser. Draw a digit and try it.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/10_mnist_flask/";
+            },},{id: "projects-radix-4-booth-vs-array-multiplier-rtl-to-layout",
+          title: 'Radix-4 Booth vs. Array Multiplier: RTL to Layout',
+          description: "An 8-bit signed radix-4 Booth multiplier and a Baugh-Wooley array baseline, taken from SystemVerilog to routed layout in 90 nm and compared on area, delay and power.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/11_booth_multiplier/";
+            },},{id: "projects-string-stability-of-followerstopper",
+          title: 'String Stability of Followerstopper',
+          description: "Does a wave-dampening controller actually stop phantom traffic jams in a mixed-autonomy platoon? A time-domain string-stability study in SUMO and CARLA.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_followerstopper/";
+            },},{id: "projects-driver-adaptive-abnormality-detection",
+          title: 'Driver-Adaptive Abnormality Detection',
+          description: "Soft-clustering each driver&#39;s own style to flag when they drive unlike themselves. Best Paper Award, ICEEICT 2021.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/2_driving_abnormality/";
+            },},{id: "projects-dnn-based-anticipatory-car-following",
+          title: 'DNN-Based Anticipatory Car Following',
+          description: "Distilling a Model Predictive Controller into neural networks for real-time, fuel-efficient anticipatory driving.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/3_dnn_car_following/";
+            },},{id: "projects-learning-based-cpu-burst-prediction",
+          title: 'Learning-Based CPU Burst Prediction',
+          description: "Predicting a process&#39;s run time at submission so CPU schedulers can make better decisions, with millisecond-free inference.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/4_cpu_burst/";
+            },},{id: "projects-two-vehicle-v2v-messaging-with-ros-2-simulink",
+          title: 'Two-Vehicle V2V Messaging with ROS 2 + Simulink',
+          description: "A MATLAB/Simulink prototype in which two vehicles exchange velocity and position over ROS 2 topics.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/6_ros2_simulink/";
+            },},{id: "projects-parallel-bee-colony-optimization-for-pid-tuning",
+          title: 'Parallel Bee Colony Optimization for PID Tuning',
+          description: "A swarm-intelligence optimizer that tunes PID controllers automatically, made over 5× faster with OpenMP multithreading in C++.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/7_bco_pid/";
+            },},{id: "projects-cruise-control-with-ga-pid-and-lqr",
+          title: 'Cruise Control with GA-PID and LQR',
+          description: "A side-by-side study of PID and LQR speed controllers for a vehicle cruise control system, from the physics model to MATLAB/Simulink results.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/8_cruise_control/";
+            },},{id: "projects-16-bit-single-cycle-cpu-in-verilog",
+          title: '16-bit Single-Cycle CPU in Verilog',
+          description: "A custom 16-bit instruction set and the single-cycle processor that runs it, from opcode map to waveform-verified Verilog and an FPGA demo.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/9_isa_cpu/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%6D%64%6E%61%7A%6D%75%73.%73%68%61%6B%69%62.%63%73%65@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=0ulwrwEAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0000-0002-5209-9597", "_blank");
+        },
+      },{
+        id: 'social-researchgate',
+        title: 'ResearchGate',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.researchgate.net/profile/Md-Nazmus-Shakib-4/", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/nsriad", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/nazmus-shakib-riad", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>

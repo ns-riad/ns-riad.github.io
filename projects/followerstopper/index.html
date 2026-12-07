@@ -1,0 +1,598 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <title> String Stability of Followerstopper | Md Nazmus Shakib </title> <meta name="author" content="Md Nazmus Shakib"> <meta name="description" content="Does a wave-dampening controller actually stop phantom traffic jams in a mixed-autonomy platoon? A time-domain string-stability study in SUMO and CARLA."> <meta name="keywords" content="Md Nazmus Shakib, machine learning, intelligent transportation systems, cyber-physical systems, mixed autonomy, UAH"> <meta property="og:site_name" content="Md Nazmus Shakib"> <meta property="og:type" content="website"> <meta property="og:title" content="Md Nazmus Shakib | String Stability of Followerstopper"> <meta property="og:url" content="https://ns-riad.github.io/projects/followerstopper/"> <meta property="og:description" content="Does a wave-dampening controller actually stop phantom traffic jams in a mixed-autonomy platoon? A time-domain string-stability study in SUMO and CARLA."> <meta property="og:image" content="https://ns-riad.github.io/assets/img/projects/followerstopper/graphical_abstract_card.jpg"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="String Stability of Followerstopper"> <meta name="twitter:description" content="Does a wave-dampening controller actually stop phantom traffic jams in a mixed-autonomy platoon? A time-domain string-stability study in SUMO and CARLA."> <meta name="twitter:image" content="https://ns-riad.github.io/assets/img/projects/followerstopper/graphical_abstract_card.jpg"> <script type="application/ld+json">
+    {
+        "author":
+        {
+            "@type": "Person",
+            "name": "Md Nazmus Shakib"
+        },
+        "url": "https://ns-riad.github.io/projects/followerstopper/",
+        "@type": "WebSite",
+        "description": "Does a wave-dampening controller actually stop phantom traffic jams in a mixed-autonomy platoon? A time-domain string-stability study in SUMO and CARLA.",
+        "headline": "String Stability of Followerstopper",
+        
+        "sameAs": ["https://scholar.google.com/citations?user=0ulwrwEAAAAJ","https://orcid.org/0000-0002-5209-9597","https://www.researchgate.net/profile/Md-Nazmus-Shakib-4/","https://github.com/nsriad","https://www.linkedin.com/in/nazmus-shakib-riad"],
+        
+        "name": "Md Nazmus Shakib",
+        "@context": "https://schema.org"
+    }
+  </script> <meta name="citation_title" content="String Stability Analysis of Followerstopper for Mixed-Autonomy Vehicle Platoons"> <meta name="citation_author" content="Shakib, Md Nazmus"> <meta name="citation_author" content="Uddin, Shihab"> <meta name="citation_author" content="Bhadani, Rahul"> <meta name="citation_publication_date" content="2026"> <meta name="citation_conference_title" content="2026 IEEE Intelligent Vehicles Symposium (IV)"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"></noscript> <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"></noscript> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Lora:400,400i,500,600,700,700i|Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons|Noto+Serif+Bengali:400,600|Hind+Siliguri:400,500&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="print" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/logos/nsr-flat-cobalt-light-tab.svg?v=ecd71705a62924176b6d312265241892"> <link rel="apple-touch-icon" href="/assets/logos/nsr-flat-cobalt-light-tab-180.png?v=41e7182441ab358191ddd2f06d2b8d08"> <link rel="stylesheet" href="/assets/css/main.css?v=6d1789522bfbd360aeca5d959d483b66"> <link rel="canonical" href="https://ns-riad.github.io/projects/followerstopper/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <a class="skip-link" href="#main">Skip to content</a> <script>document.addEventListener("DOMContentLoaded",function(){var m=document.querySelector("[role=main]");if(m&&!m.id)m.id="main";});</script> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="brand-mark" aria-hidden="true"><img class="bm-light" src="/assets/logos/nsr-flat-cobalt.svg" alt="" width="24" height="24"><img class="bm-dark" src="/assets/logos/nsr-flat-cobalt-light.svg" alt="" width="24" height="24"></span> <span class="font-weight-bold">Md Nazmus</span> Shakib </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">About </a> </li> <li class="nav-item "> <a class="nav-link" href="/research/">Research </a> </li> <li class="nav-item "> <a class="nav-link" href="/experience/">Experience </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">Projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/awards/">Awards </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">More </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/photography/">Photography</a> <div class="dropdown-divider"></div> <a class="dropdown-item " href="/news/">News</a> </div> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> <script>
+    // THEME BUTTON: two states only (light ⇄ dark). The first visit follows the device;
+    // a click switches and the new theme spreads out in a circle from the button.
+    // Replaces the theme's 3-way cycle (al_folio_core/assets/js/theme.js → toggleThemeSetting).
+    if (typeof toggleThemeSetting !== "undefined") {
+      toggleThemeSetting = function () {
+        var d = document.documentElement;
+        var next = determineComputedTheme() === "dark" ? "light" : "dark";
+        var btn = document.getElementById("light-toggle");
+        var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!document.startViewTransition || reduce || !btn) return setThemeSetting(next);
+        var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        d.style.setProperty("--vt-x", x + "px");
+        d.style.setProperty("--vt-y", y + "px");
+        d.style.setProperty("--vt-r", Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + "px");
+        d.classList.add("theme-vt");
+        var t = document.startViewTransition(function () { setThemeSetting(next); d.classList.remove("transition"); });
+        t.ready.catch(function () {});
+        t.finished.finally(function () { d.classList.remove("theme-vt"); });
+      };
+    }
+  </script> <script>
+    // ROLL: dropdowns and panels unroll like a paper scroll instead of snapping open.
+    // Covers: publication Abs / Bib / Award panels, the mobile menu, the "More" dropdown.
+    // Timing: ROLL_OPEN / ROLL_CLOSE below. Look: _sass/_custom.scss → "ROLL".
+    document.addEventListener("DOMContentLoaded", function () {
+      if (!window.Element || !Element.prototype.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var ROLL_OPEN = 520, ROLL_CLOSE = 360; // ms
+      var EASE_OPEN = "cubic-bezier(0.22, 0.8, 0.28, 1)", EASE_CLOSE = "cubic-bezier(0.4, 0, 0.6, 1)";
+      var targets = [
+        { sel: ".publications .abstract.hidden, .publications .bibtex.hidden, .publications .award.hidden", cls: "open" },
+        { sel: "#navbar .navbar-collapse", cls: "show" },
+        { sel: "#navbar .dropdown-menu", cls: "show" }
+      ];
+      function run(el, opening) {
+        if (el._roll) el._roll.cancel();
+        el.classList.add("is-rolling");
+        if (!opening) {
+          el.classList.add("is-closing");
+          if (getComputedStyle(el).display === "none") el.style.setProperty("display", "block", "important"); // theme hides it at once
+        }
+        el.style.maxHeight = "none";
+        el.style.overflow = "hidden";
+        var h = el.scrollHeight;
+        var dur = opening ? Math.min(ROLL_OPEN + h * 0.15, 760) : ROLL_CLOSE;
+        el._roll = el.animate(
+          opening
+            ? [{ height: "0px", opacity: 0.35 }, { height: h + "px", opacity: 1 }]
+            : [{ height: h + "px", opacity: 1 }, { height: "0px", opacity: 0.2 }],
+          { duration: dur, easing: opening ? EASE_OPEN : EASE_CLOSE }
+        );
+        el._roll.onfinish = el._roll.oncancel = function () {
+          el._roll = null;
+          el.classList.remove("is-rolling", "is-closing");
+          el.style.maxHeight = "";
+          el.style.overflow = "";
+          el.style.removeProperty("display");
+        };
+      }
+      targets.forEach(function (t) {
+        document.querySelectorAll(t.sel).forEach(function (el) {
+          new MutationObserver(function (muts) {
+            muts.forEach(function (m) {
+              var was = (m.oldValue || "").split(/\s+/).indexOf(t.cls) > -1;
+              var now = el.classList.contains(t.cls);
+              if (was !== now) run(el, now);
+            });
+          }).observe(el, { attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+        });
+      });
+    });
+  </script> <script>
+    // Research/selected papers: show the bib `note` ("Submitted", …) as a tag next to the venue
+    // instead of on its own line. Style: _sass/_custom.scss → "status tag".
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll(".publications .periodical + .periodical").forEach(function (n) {
+        var t = n.textContent.trim();
+        n.classList.add("is-note-empty");
+        if (!t) return;
+        var tag = document.createElement("span");
+        tag.className = "pub-note";
+        tag.textContent = t;
+        n.previousElementSibling.appendChild(tag);
+      });
+      // "N more authors": the theme types the hidden names back as plain text; once it finishes,
+      // highlight my name there too (same <em> as in the visible list).
+      var ME = /(Md\.? Nazmus Shakib|M\. ?N\. Shakib)/;
+      document.querySelectorAll(".publications .more-authors").forEach(function (el) {
+        new MutationObserver(function () {
+          if (/more authors?$/.test(el.textContent) || el.querySelector("em") || !ME.test(el.textContent)) return;
+          clearTimeout(el._me);
+          el._me = setTimeout(function () {
+            if (ME.test(el.textContent) && !el.querySelector("em")) el.innerHTML = el.innerHTML.replace(ME, "<em>$1</em>");
+          }, 60);
+        }).observe(el, { childList: true, characterData: true, subtree: true });
+      });
+    });
+  </script> <script>
+      (function () {
+        var d = document.documentElement;
+        if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        d.classList.add("motion");
+        setTimeout(function () { d.classList.add("motion-ready"); }, 900); // never keep the page hidden
+        var SEL = [
+          ".post-header", ".reveal", ".hero-rule",
+          ".publications h2.bibliography", "ol.bibliography > li",
+          ".projects h2.category", ".projects .row > .col",
+          ".tl-item", ".terms-head", ".sem-nav",
+          ".award-row", ".cert-card", ".cert-text", ".awards h2", ".awards h3",
+          ".cvx-head", ".cvx-title", ".cvx-entry", ".cvx-oneline", ".cvx-pubs > li", ".cvx-text",
+          ".news tr", ".post-list > li", ".video-card", ".poem-list > li",
+          ".post > article > h2", ".post > article > p", ".post > article > ul", ".post > article > figure",
+          ".post .post-content > *"
+        ].join(",");
+        var SKIP = ".desk, .sem-panels, .photo-page, .home .hero-interests, .rv-off";
+        document.addEventListener("DOMContentLoaded", function () {
+          var main = document.querySelector("[role=main]");
+          if (!main) return d.classList.add("motion-ready");
+          // Blocks already on the first screen are never hidden: they paint immediately
+          // (keeps Largest Contentful Paint fast). Only blocks below the fold fade up.
+          var fold = window.innerHeight;
+          var els = [].filter.call(main.querySelectorAll(SEL), function (el) {
+            return !el.closest(SKIP) && !(el.parentElement && el.parentElement.closest(".rv")) &&
+              el.getBoundingClientRect().top > fold;
+          });
+          var io = new IntersectionObserver(function (entries) {
+            var n = 0; // stagger blocks that appear together
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              var el = e.target;
+              io.unobserve(el);
+              el.style.setProperty("--rv-delay", Math.min(n++ * 70, 350) + "ms");
+              el.classList.add("is-in");
+              el.addEventListener("animationend", function () {
+                el.classList.remove("rv", "is-in");
+                el.style.removeProperty("--rv-delay");
+              }, { once: true });
+            });
+          }, { threshold: 0.06, rootMargin: "0px 0px -6% 0px" });
+          els.forEach(function (el) { el.classList.add("rv"); io.observe(el); });
+          d.classList.add("motion-ready");
+
+          // CURSOR SPOTLIGHT: a soft glow follows the mouse over list items and cards.
+          // Which items: the SPOT list. Look: _sass/_custom.scss → "SPOTLIGHT".
+          if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            var SPOT = "ol.bibliography > li, .cvx-entry, .cvx-pubs > li, .course, .tl-item > .card-soft, .award-row, .cert-card, .pcard, .news tr, .post-list > li, .video-card";
+            main.querySelectorAll(SPOT).forEach(function (el) { el.classList.add("spot"); });
+            var tgt = null, px = 0, py = 0, raf = 0;
+            var paint = function () {
+              raf = 0;
+              if (!tgt) return;
+              var r = tgt.getBoundingClientRect();
+              tgt.style.setProperty("--mx", px - r.left + "px");
+              tgt.style.setProperty("--my", py - r.top + "px");
+            };
+            document.addEventListener("pointermove", function (e) {
+              var t = e.target.closest ? e.target.closest(".spot") : null; // innermost item only
+              if (t !== tgt) {
+                if (tgt) tgt.classList.remove("is-spot");
+                if (t) t.classList.add("is-spot");
+                tgt = t;
+              }
+              if (!tgt) return;
+              px = e.clientX; py = e.clientY;
+              if (!raf) raf = requestAnimationFrame(paint);
+            }, { passive: true });
+            document.addEventListener("pointerleave", function () { if (tgt) tgt.classList.remove("is-spot"); tgt = null; });
+          }
+          window.addEventListener("beforeprint", function () { d.classList.remove("motion"); });
+        });
+      })();
+    </script> <button class="to-top" id="to-top" type="button" aria-label="Back to top"> <svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg> <span>Top</span> </button> <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var b = document.getElementById("to-top");
+        var f = document.querySelector("footer.fixed-bottom");
+        var fh = function () { document.documentElement.style.setProperty("--footer-h", (f ? f.offsetHeight : 0) + "px"); };
+        fh();
+        addEventListener("resize", fh);
+        var on = function () { b.classList.toggle("is-visible", scrollY > Math.min(600, innerHeight * 0.8)); };
+        addEventListener("scroll", on, { passive: true });
+        on();
+        b.addEventListener("click", function () {
+          scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        });
+      });
+    </script> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">String Stability of Followerstopper</h1> <p class="post-description">Does a wave-dampening controller actually stop phantom traffic jams in a mixed-autonomy platoon? A time-domain string-stability study in SUMO and CARLA.</p> </header> <article> <div class="pj-facts"> <dl> <div class="pj-fact"> <dt>Tools</dt> <dd>SUMO · CARLA · Python</dd> </div> <div class="pj-fact"> <dt>Platoon</dt> <dd>1 human-driven leader + 7 automated followers</dd> </div> <div class="pj-fact"> <dt>Leader input</dt> <dd>Real-world speed profile</dd> </div> <div class="pj-fact is-key"> <dt>Head-to-tail amplification</dt> <dd> <strong>≈ 0.994</strong> in both simulators</dd> </div> <div class="pj-fact is-key"> <dt>Mean flow speed</dt> <dd> <strong>12.83 → 15.68 m/s</strong> once Followerstopper engages</dd> </div> <div class="pj-fact is-key"> <dt>Published</dt> <dd> <strong>IEEE IV 2026</strong>, Detroit</dd> </div> <div class="pj-fact"> <dt>Also presented</dt> <dd>TRB Annual Meeting 2026, Washington, D.C.</dd> </div> </dl> <div class="pj-actions"> <a class="pcard-btn" href="https://github.com/nsriad/FollowerStopper-String-Stability" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-github"></i> Code (SUMO framework)</a> </div> </div> <nav class="pjnav" aria-label="On this page" hidden=""> <div class="pjtl"> <div class="pjtl-inner"> <div class="pjtl-track"><span class="pjtl-fill"></span></div> <ol class="pjtl-list"></ol> </div> </div> <button class="pjnav-fab" type="button" aria-expanded="false" aria-label="Sections"> <svg class="pjnav-ring" viewbox="0 0 50 50" aria-hidden="true"> <rect class="bg" x="1.5" y="1.5" width="47" height="47" rx="11" pathlength="100"></rect> <rect class="fg" x="1.5" y="1.5" width="47" height="47" rx="11" pathlength="100"></rect> </svg> <span class="pjnav-fab-num">01</span> <i class="fa-solid fa-list-ul" aria-hidden="true"></i> </button> <div class="pjnav-sheet" role="dialog" aria-label="Sections"> <div class="pjnav-head">On this page</div> <ol class="pjnav-list"></ol> </div> </nav> <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var nav = document.querySelector(".pjnav");
+    if (!nav) return;
+    var heads = [].slice.call(document.querySelectorAll(".post article > h2"));
+    // the layout's "References" heading (after the article) is the last section
+    var refs = document.querySelector(".post > .publications");
+    if (refs && refs.previousElementSibling && refs.previousElementSibling.tagName === "H2") {
+      if (!refs.previousElementSibling.id) refs.previousElementSibling.id = "references";
+      heads.push(refs.previousElementSibling);
+    }
+    if (!heads.length) return nav.remove();
+    document.body.appendChild(nav); // fixed to the window, outside the theme's scrolling wrapper
+    nav.hidden = false;
+    document.documentElement.classList.add("has-pjnav");
+    var sheetList = nav.querySelector(".pjnav-sheet .pjnav-list");
+    var topLi = document.createElement("li"), topA = document.createElement("a");
+    topA.href = "#"; topA.className = "pjnav-top";
+    topA.innerHTML = '<span class="n">↑</span><span class="t">Back to top</span>';
+    topA.addEventListener("click", function (e) { e.preventDefault(); setOpen(false); scrollTo({ top: 0, behavior: "smooth" }); });
+    topLi.appendChild(topA);
+    nav.style.setProperty("--pjtl-n", heads.length);
+    var fab = nav.querySelector(".pjnav-fab"), tlFill = nav.querySelector(".pjtl-fill"),
+      ring = nav.querySelector(".pjnav-ring .fg"), num = nav.querySelector(".pjnav-fab-num");
+    var groups = [].map.call(nav.querySelectorAll(".pjnav-list"), function (ol) {
+      return heads.map(function (h, i) {
+        if (!h.id) h.id = "s-" + (i + 1);
+        var li = document.createElement("li"), a = document.createElement("a");
+        a.href = "#" + h.id;
+        a.style.setProperty("--i", i);
+        a.innerHTML = '<span class="n">' + String(i + 1).padStart(2, "0") + '</span><span class="t">' + h.textContent.trim() + "</span>";
+        a.addEventListener("click", function () { setOpen(false); });
+        li.appendChild(a);
+        ol.appendChild(li);
+        return a;
+      });
+    });
+    // desktop timeline: dots spaced evenly, each at the centre of its slot
+    var n = heads.length, pos = heads.map(function (_, i) { return ((i + 0.5) / n) * 100; });
+    var dots = heads.map(function (h, i) {
+      var li = document.createElement("li"), a = document.createElement("a");
+      li.style.top = pos[i] + "%";
+      a.href = "#" + h.id;
+      a.title = h.textContent.trim();
+      a.innerHTML = '<span class="dot"></span><span class="lbl"><span class="n">' + String(i + 1).padStart(2, "0") + "</span>" + h.textContent.trim() + "</span>";
+      li.appendChild(a);
+      nav.querySelector(".pjtl-list").appendChild(li);
+      return li;
+    });
+    var navbar = document.getElementById("navbar");
+
+    // section links scroll to an exact spot just below the fixed bars (no stacked offsets)
+    function offsetTop() {
+      return (navbar ? navbar.getBoundingClientRect().bottom : 0) + 24;
+    }
+    function goTo(h, tries) {
+      tries = tries || 0;
+      var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      scrollTo({ top: h.getBoundingClientRect().top + scrollY - offsetTop(), behavior: reduce || tries ? "auto" : "smooth" });
+      if (!tries) history.replaceState(null, "", "#" + h.id);
+      // figures above may finish loading during the scroll and push the section down: re-check once settled
+      if (tries < 4) setTimeout(function () {
+        if (Math.abs(h.getBoundingClientRect().top - offsetTop()) > 4) goTo(h, tries + 1);
+      }, tries ? 250 : 700);
+    }
+    nav.addEventListener("click", function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var h = document.getElementById(a.getAttribute("href").slice(1));
+      if (!h) return;
+      e.preventDefault();
+      goTo(h);
+    });
+
+    sheetList.insertBefore(topLi, sheetList.firstChild);
+    function setOpen(o) { nav.classList.toggle("is-open", o); fab.setAttribute("aria-expanded", o); }
+    fab.addEventListener("click", function (e) { e.stopPropagation(); setOpen(!nav.classList.contains("is-open")); });
+    document.addEventListener("click", function (e) { if (!nav.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+    var article = document.querySelector(".post article"), active = -2;
+    function docTop(el) { return el.getBoundingClientRect().top + scrollY; }
+    function update() {
+      var line = scrollY + innerHeight * 0.3; // the reading line
+      var start = docTop(article), end = start + article.offsetHeight - innerHeight * 0.6;
+      var tops = heads.map(docTop), i = -1;
+      tops.forEach(function (t, k) { if (t <= line) i = k; });
+      var atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+      if (atEnd) i = n - 1; // the last section may never reach the reading line
+      // timeline fill: interpolate between the dots of the current and next section
+      var f;
+      if (atEnd) f = 100;
+      else if (i < 0) f = pos[0] * Math.max(0, (line - start) / (tops[0] - start));
+      else {
+        var a = tops[i], b = i + 1 < n ? tops[i + 1] : Math.max(end, a + 1), to = i + 1 < n ? pos[i + 1] : 100;
+        f = pos[i] + (to - pos[i]) * Math.min(1, Math.max(0, (line - a) / (b - a)));
+      }
+      tlFill.style.transform = "scaleY(" + Math.min(f, 100) / 100 + ")";
+      var p = Math.min(1, Math.max(0, (line - start) / (end - start)));
+      ring.style.strokeDashoffset = 100 - p * 100;
+      nav.classList.toggle("is-shown", scrollY > 280);
+      if (i === active) return;
+      active = i;
+      dots.forEach(function (d, k) { d.classList.toggle("is-active", k === i); d.classList.toggle("is-read", k < i); });
+      groups.forEach(function (g) { g.forEach(function (a, k) { a.classList.toggle("is-active", k === i); a.classList.toggle("is-read", k < i); }); });
+      num.textContent = String(Math.max(i, 0) + 1).padStart(2, "0");
+    }
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
+  });
+</script> <p>Stop-and-go waves, the “phantom traffic jams” that appear without any obstacle, grow as small speed changes are amplified from one car to the next. <em>Followerstopper</em> is an adaptive cruise control law designed to absorb those waves. This project asks whether it does so in a realistic platoon where a human drives the lead car <a class="citation" href="#shakib2026iv">(Shakib et al., 2026)</a>.</p> <figure class="pj-fig" style="max-width: 1000px"> <button type="button" class="pj-fig-btn" data-cert-img="/assets/img/projects/followerstopper/graphical_abstract.webp" data-cert-title="Fig. 1. Graphical abstract: the eight-vehicle platoon, the two simulators and the Followerstopper loop, the string-stability metrics, and the key results. Click to enlarge." aria-label="Enlarge figure 1"> <img src="/assets/img/projects/followerstopper/graphical_abstract.webp" alt="Graphical abstract: the eight-vehicle platoon, the two simulators and the Followerstopper loop, the string-stability metrics, and the key results. Click to enlarge." loading="lazy"> </button> <figcaption><span class="pj-fig-n">Fig. 1</span> Graphical abstract: the eight-vehicle platoon, the two simulators and the Followerstopper loop, the string-stability metrics, and the key results. Click to enlarge.</figcaption> </figure> <h2 id="the-question">The question</h2> <p>A platoon is <strong>string stable</strong> if a disturbance shrinks, rather than grows, as it travels back from the leader. In terms of each follower’s speed error,</p> \[\lvert \Delta v_i(t) \rvert \le \lvert v_{i-1}(t) \rvert \quad \forall\, i \ge 1, \qquad \Delta v_i(t) = v_{i-1}(t) - v_i(t) .\] <p>The headline measure is the <strong>head-to-tail amplification</strong>, the last follower’s largest speed swing compared with the first follower’s:</p> \[A_{ht} = \max_t \frac{\lvert v_n(t) - v_{eq} \rvert}{\lvert v_1(t) - v_{eq} \rvert}\] <p>A value \(A_{ht} &lt; 1\) means disturbances <strong>attenuate</strong> on their way down the platoon.</p> <div class="pj-where"> <ul> <li>\(v_i(t)\): speed of vehicle \(i\) (\(i = 0\) is the human-driven leader, \(i = 1, \dots, n\) the followers, \(n = 7\))</li> <li>\(\Delta v_i(t)\): relative speed to the car ahead; positive when the follower is slower than its leader</li> <li>\(v_{eq}\): equilibrium (mean) speed of the platoon</li> <li>\(A_{ht}\): head-to-tail amplification; above 1 the wave grows down the platoon, below 1 it fades</li> </ul> </div> <h2 id="the-controller">The controller</h2> <p>Followerstopper (Stern et al., 2018) turns the gap to the car ahead into a <strong>commanded speed</strong>. It keeps a safety buffer that widens when the car ahead is closing in, and drives no faster than a reference speed \(r\):</p> \[v_{\text{cmd}} = \begin{cases} 0, &amp; \Delta x \le \Delta x_1 \\[2pt] v\,\dfrac{\Delta x - \Delta x_1}{\Delta x_2 - \Delta x_1}, &amp; \Delta x_1 &lt; \Delta x \le \Delta x_2 \\[8pt] v + (r - v)\,\dfrac{\Delta x - \Delta x_2}{\Delta x_3 - \Delta x_2}, &amp; \Delta x_2 &lt; \Delta x \le \Delta x_3 \\[8pt] r, &amp; \Delta x &gt; \Delta x_3 \end{cases}\] \[\Delta x_k = \Delta x_k^0 + \frac{(\Delta v_-)^2}{2 d_k}, \qquad k = 1, 2, 3\] <div class="pj-where"> <ul> <li>\(\Delta x\): gap (space headway) to the vehicle ahead; \(\Delta v = v_{\text{lead}} - v_{\text{ego}}\): relative speed</li> <li>\(v = \min\!\big(\max(v_{\text{lead}}, 0),\, r\big)\): the leader’s speed, capped at the reference speed \(r\)</li> <li>\(\Delta x_1 &lt; \Delta x_2 &lt; \Delta x_3\): stop, adapt and free-flow boundaries of the gap</li> <li>\(\Delta x_k^0\): their values at equal speeds (4.5, 5.25 and 6.0 m); \(d_k\): assumed decelerations (1.5, 1.0 and 0.5 m/s²)</li> <li>\(\Delta v_- = \min(\Delta v, 0)\): closing speed only, so the buffer widens only when the gap is shrinking</li> </ul> </div> <p>Between the boundaries the command blends smoothly from a full stop to the leader’s speed and then to \(r\). That blending is what lets the car <strong>absorb</strong> a wave instead of copying it.</p> <h2 id="setup">Setup</h2> <ul> <li> <strong>Platoon:</strong> eight vehicles. One human-driven leader replays a real-world speed profile (Fig. 2), followed by seven automated vehicles.</li> <li> <strong>Human baseline:</strong> before Followerstopper is switched on, and in the all-human comparison run, followers use the Intelligent Driver Model (IDM), a standard model of human car following:</li> </ul> \[\dot v = a_{\max}\left[1 - \left(\frac{v}{v_0}\right)^{\delta} - \left(\frac{s^*(v, \Delta v)}{s}\right)^{2}\right]\] \[s^*(v, \Delta v) = s_0 + vT + \frac{v\,\Delta v}{2\sqrt{a_{\max} b}}\] <div class="pj-where"> <ul> <li>\(v\), \(\dot v\): the follower’s speed and acceleration; \(s\): its gap to the car ahead</li> <li>\(\Delta v = v - v_{\text{lead}}\): approach rate (positive when closing in)</li> <li>\(v_0\): desired speed; \(T\): desired time gap; \(s_0\): minimum standstill gap</li> <li>\(a_{\max}\): maximum acceleration; \(b\): comfortable deceleration; \(\delta\): acceleration exponent (usually 4)</li> <li>\(s^*\): the gap the driver wants at the current speeds</li> </ul> </div> <ul> <li> <strong>Two simulators</strong>, so the result doesn’t depend on one tool’s vehicle model: <ul> <li> <strong>SUMO</strong>, a microscopic traffic simulator;</li> <li> <strong>CARLA</strong>, a high-fidelity physics-engine simulator.</li> </ul> </li> <li> <strong>Time step:</strong> 0.02 s (50 Hz). Followers drive as humans (IDM) for the first 120 s, then switch to Followerstopper.</li> <li> <strong>Framework:</strong> an open SUMO setup supporting ring, straight and circular networks, exporting speed, headway and spacing-error plots.</li> </ul> <figure class="pj-fig"> <button type="button" class="pj-fig-btn" data-cert-img="/assets/img/projects/followerstopper/leader_speed_profile.webp" data-cert-title="Fig. 2. Real-world speed profile replayed by the human-driven leader: repeated stops, slowdowns and accelerations up to about 30 m/s." aria-label="Enlarge figure 2"> <img src="/assets/img/projects/followerstopper/leader_speed_profile.webp" alt="Real-world speed profile replayed by the human-driven leader: repeated stops, slowdowns and accelerations up to about 30 m/s." loading="lazy"> </button> <figcaption><span class="pj-fig-n">Fig. 2</span> Real-world speed profile replayed by the human-driven leader: repeated stops, slowdowns and accelerations up to about 30 m/s.</figcaption> </figure> <h2 id="what-changes">What changes</h2> <p>The same leader drives the same profile twice: once with all-human (IDM) followers, and once with Followerstopper switched on at \(t \approx 120\) s.</p> <div class="pj-fig-row"> <figure class="pj-fig"> <button type="button" class="pj-fig-btn" data-cert-img="/assets/img/projects/followerstopper/speeds_human.webp" data-cert-title="Fig. 3. All followers human-driven (IDM): every slowdown is passed on, and later vehicles lag further and further behind." aria-label="Enlarge figure 3"> <img src="/assets/img/projects/followerstopper/speeds_human.webp" alt="All followers human-driven (IDM): every slowdown is passed on, and later vehicles lag further and further behind." loading="lazy"> </button> <figcaption><span class="pj-fig-n">Fig. 3</span> All followers human-driven (IDM): every slowdown is passed on, and later vehicles lag further and further behind.</figcaption> </figure> <figure class="pj-fig"> <button type="button" class="pj-fig-btn" data-cert-img="/assets/img/projects/followerstopper/speeds_fs.webp" data-cert-title="Fig. 4. Followerstopper switched on at 120 s: the followers' speeds collapse onto one smooth curve." aria-label="Enlarge figure 4"> <img src="/assets/img/projects/followerstopper/speeds_fs.webp" alt="Followerstopper switched on at 120 s: the followers' speeds collapse onto one smooth curve." loading="lazy"> </button> <figcaption><span class="pj-fig-n">Fig. 4</span> Followerstopper switched on at 120 s: the followers’ speeds collapse onto one smooth curve.</figcaption> </figure> </div> <div class="pj-fig-row"> <figure class="pj-fig"> <button type="button" class="pj-fig-btn" data-cert-img="/assets/img/projects/followerstopper/relative_speed.webp" data-cert-title="Fig. 5. Relative speed $$\Delta v_i(t)$$ between neighbours: large oscillations under manual driving, near zero once Followerstopper is on." aria-label="Enlarge figure 5"> <img src="/assets/img/projects/followerstopper/relative_speed.webp" alt="Relative speed $$\Delta v_i(t)$$ between neighbours: large oscillations under manual driving, near zero once Followerstopper is on." loading="lazy"> </button> <figcaption><span class="pj-fig-n">Fig. 5</span> Relative speed \(\Delta v_i(t)\) between neighbours: large oscillations under manual driving, near zero once Followerstopper is on.</figcaption> </figure> <figure class="pj-fig"> <button type="button" class="pj-fig-btn" data-cert-img="/assets/img/projects/followerstopper/space_headway.webp" data-cert-title="Fig. 6. Space headway $$\Delta x_i(t)$$: after activation each gap settles to a steady value instead of oscillating." aria-label="Enlarge figure 6"> <img src="/assets/img/projects/followerstopper/space_headway.webp" alt="Space headway $$\Delta x_i(t)$$: after activation each gap settles to a steady value instead of oscillating." loading="lazy"> </button> <figcaption><span class="pj-fig-n">Fig. 6</span> Space headway \(\Delta x_i(t)\): after activation each gap settles to a steady value instead of oscillating.</figcaption> </figure> </div> <h2 id="evaluation">Evaluation</h2> <p>A <strong>time-domain</strong> framework, so it applies to real, non-sinusoidal traffic rather than idealized frequency responses:</p> <ul> <li> <strong>Head-to-tail amplification</strong> \(A_{ht}\) (above).</li> <li> <strong>Relative-speed energy</strong> between each pair of neighbours. Disturbances attenuate when it shrinks down the platoon:</li> </ul> \[E_n = \lVert v_{n-1}(t) - v_n(t) \rVert_2\] <p>The platoon is string stable in this sense if \(E_{n+1} \le E_n\) for every \(n\).</p> <div class="pj-where"> <ul> <li>\(v_n(t)\): speed of vehicle \(n\) (\(n = 0\) is the leader)</li> <li>\(E_n\): \(L_2\) “energy” of the speed difference between vehicle \(n\) and the car ahead of it</li> </ul> </div> <ul> <li> <strong>Spacing error</strong>, how far each gap is from the gap the follower should keep:</li> </ul> \[e_i(t) = x_{i-1}(t) - x_i(t) - d_i^{des}(t), \qquad d_i^{des}(t) = d_0 + h\, v_i(t)\] <div class="pj-where"> <ul> <li>\(x_i(t)\): position of vehicle \(i\); \(x_{i-1}(t) - x_i(t)\): its actual gap</li> <li>\(d_i^{des}(t)\): desired gap, growing with speed; \(d_0\): standstill distance; \(h\): time headway</li> </ul> </div> <figure class="pj-fig"> <button type="button" class="pj-fig-btn" data-cert-img="/assets/img/projects/followerstopper/l2_norm.webp" data-cert-title="Fig. 7. $$L_2$$ norm of the relative speed for each pair of neighbours (SUMO). Every bar is smaller than the one before it: the disturbance loses energy at each step." aria-label="Enlarge figure 7"> <img src="/assets/img/projects/followerstopper/l2_norm.webp" alt="$$L_2$$ norm of the relative speed for each pair of neighbours (SUMO). Every bar is smaller than the one before it: the disturbance loses energy at each step." loading="lazy"> </button> <figcaption><span class="pj-fig-n">Fig. 7</span> \(L_2\) norm of the relative speed for each pair of neighbours (SUMO). Every bar is smaller than the one before it: the disturbance loses energy at each step.</figcaption> </figure> <div class="pj-caption">Table 1. Relative-speed energy down the platoon (values from Fig. 7)</div> <table class="pj-table"> <thead> <tr> <th style="text-align: left">Pair</th> <th style="text-align: right">\(E_n\)</th> <th style="text-align: right">\(E_n / E_{n-1}\)</th> </tr> </thead> <tbody> <tr> <td style="text-align: left">Leader → 1</td> <td style="text-align: right">169.67</td> <td style="text-align: right">–</td> </tr> <tr> <td style="text-align: left">1 → 2</td> <td style="text-align: right">101.92</td> <td style="text-align: right">0.60</td> </tr> <tr> <td style="text-align: left">2 → 3</td> <td style="text-align: right">85.42</td> <td style="text-align: right">0.84</td> </tr> <tr> <td style="text-align: left">3 → 4</td> <td style="text-align: right">74.58</td> <td style="text-align: right">0.87</td> </tr> <tr> <td style="text-align: left">4 → 5</td> <td style="text-align: right">66.49</td> <td style="text-align: right">0.89</td> </tr> <tr> <td style="text-align: left">5 → 6</td> <td style="text-align: right">58.75</td> <td style="text-align: right">0.88</td> </tr> <tr> <td style="text-align: left">6 → 7</td> <td style="text-align: right">53.43</td> <td style="text-align: right">0.91</td> </tr> </tbody> </table> <p>Every ratio is below 1, so each vehicle passes on less disturbance than it received. The energy reaching the last car is less than a third of what the first follower saw.</p> <h2 id="results">Results</h2> <ul> <li> <strong>Amplification:</strong> \(A_{ht} \approx 0.994\) in <strong>both SUMO and CARLA</strong>. The leader’s perturbations are slightly <em>attenuated</em> rather than amplified.</li> <li> <strong>Energy:</strong> the \(L_2\) disturbance energy decreases downstream along the platoon (Table 1).</li> <li> <strong>Flow:</strong> the mean flow speed rises from about <strong>12.83 to 15.68 m/s</strong>, and space headways settle around <strong>35–40 m</strong>.</li> <li> <strong>Transients:</strong> once Followerstopper engages, large relative-speed oscillations and spacing deviations are damped quickly (Figs. 5 and 6).</li> <li> <strong>Consistency:</strong> the same behaviour in both simulators shows the result holds under realistic vehicle dynamics, not just in one model.</li> </ul> <div class="pj-fig-row"> <figure class="pj-fig"> <button type="button" class="pj-fig-btn" data-cert-img="/assets/img/projects/followerstopper/heatmap_human.webp" data-cert-title="Fig. 8. Time–space diagram, all-human platoon: trajectories fan out as the wave spreads." aria-label="Enlarge figure 8"> <img src="/assets/img/projects/followerstopper/heatmap_human.webp" alt="Time–space diagram, all-human platoon: trajectories fan out as the wave spreads." loading="lazy"> </button> <figcaption><span class="pj-fig-n">Fig. 8</span> Time–space diagram, all-human platoon: trajectories fan out as the wave spreads.</figcaption> </figure> <figure class="pj-fig"> <button type="button" class="pj-fig-btn" data-cert-img="/assets/img/projects/followerstopper/heatmap_fs.webp" data-cert-title="Fig. 9. With Followerstopper: the platoon moves as one tight band." aria-label="Enlarge figure 9"> <img src="/assets/img/projects/followerstopper/heatmap_fs.webp" alt="With Followerstopper: the platoon moves as one tight band." loading="lazy"> </button> <figcaption><span class="pj-fig-n">Fig. 9</span> With Followerstopper: the platoon moves as one tight band.</figcaption> </figure> </div> <h2 id="takeaways">Takeaways</h2> <ul> <li>Followerstopper effectively <strong>stabilizes mixed-autonomy traffic</strong> by dissipating disturbances along the platoon.</li> <li> <strong>Time-domain metrics</strong> make string stability measurable on real speed traces.</li> <li>Cross-checking two simulators is a cheap guard against simulator-specific artefacts.</li> </ul> <dialog class="lightbox" id="lightbox" aria-label="Image viewer"> <button class="lightbox-close" type="button" aria-label="Close">×</button> <img class="lightbox-img" src="" alt=""> <div class="lightbox-bar"> <span class="lightbox-title"></span> <a class="lightbox-pdf" href="#" target="_blank" rel="noopener">Open PDF <i class="fa-solid fa-arrow-up-right-from-square"></i></a> </div> </dialog> <script>
+  (function () {
+    var dlg = document.getElementById("lightbox");
+    if (!dlg || dlg.dataset.bound) return;
+    dlg.dataset.bound = "1";
+    var img = dlg.querySelector(".lightbox-img"),
+      title = dlg.querySelector(".lightbox-title"),
+      pdf = dlg.querySelector(".lightbox-pdf");
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-cert-img]");
+      if (!t) return;
+      e.preventDefault();
+      img.src = t.dataset.certImg;
+      img.alt = t.dataset.certTitle || "";
+      // project figures: reuse the caption already on the page, so math shows typeset (not raw $$…$$)
+      var cap = t.closest("figure") && t.closest("figure").querySelector("figcaption");
+      if (cap) title.innerHTML = cap.innerHTML;
+      else title.textContent = t.dataset.certTitle || "";
+      if (t.dataset.certPdf) { pdf.href = t.dataset.certPdf; pdf.hidden = false; } else { pdf.hidden = true; }
+      dlg.showModal();
+    });
+    dlg.addEventListener("click", function (e) {
+      if (e.target === dlg || e.target.classList.contains("lightbox-close")) dlg.close();
+    });
+  })();
+</script> </article> <h2>References</h2> <div class="publications"> <h2 class="bibliography">2026</h2> <ol class="bibliography"><li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100" style="background-color:#00629B"> <div>IV</div> </abbr> <figure> <picture> <img src="/assets/img/publication_preview/string_stability.webp" class="preview z-depth-1 rounded" width="100%" height="auto" alt="string_stability.webp" data-zoomable loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> <div id="shakib2026iv" class="col-sm-8"> <div class="title">String Stability Analysis of Followerstopper for Mixed-Autonomy Vehicle Platoons</div> <div class="author"> <em>Md Nazmus Shakib</em>, Shihab Uddin, and Rahul Bhadani </div> <div class="periodical"> <em>In 2026 IEEE Intelligent Vehicles Symposium (IV)</em>, 2026 </div> <div class="periodical"> </div> <div class="links"> <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> </div> <div class="abstract hidden"> <p>This study evaluates the string stability of the Followerstopper controller, a known wave-dampening adaptive cruise control algorithm, in an eight-vehicle platoon scenario. An eight-vehicle platoon (one human-driven leader and seven automated followers) is simulated using a real-world leader speed profile, implemented in both a microscopic traffic simulator SUMO and a high-fidelity physics-engine simulator CARLA. We employ a time-domain evaluation framework with metrics such as head-to-tail velocity amplification, L2-norm disturbance attenuation, relative speed differences, and spacing error. Results show that the Followerstopper controller nearly eliminates disturbance amplification: the head-to-tail amplification factor is approximately 0.994 in both SUMO and CARLA, indicating slight attenuation of the leader’s perturbations. The disturbance "energy" (quantified via the L2 norm of speed errors) decreases downstream, and once the Followerstopper is activated, large relative speed oscillations and spacing deviations are rapidly damped. These improvements are consistent across both simulators, which demonstrates robust performance of Followerstopper under realistic vehicle dynamics. The proposed time-domain-based string stability assessment in realistic mixed-autonomy settings indicates that Followerstopper effectively stabilizes traffic flow by dissipating disturbances in platoon formation.</p> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@inproceedings</span><span class="p">{</span><span class="nl">shakib2026iv</span><span class="p">,</span>
+  <span class="na">title</span> <span class="p">=</span> <span class="s">{String Stability Analysis of Followerstopper for Mixed-Autonomy Vehicle Platoons}</span><span class="p">,</span>
+  <span class="na">author</span> <span class="p">=</span> <span class="s">{Shakib, Md Nazmus and Uddin, Shihab and Bhadani, Rahul}</span><span class="p">,</span>
+  <span class="na">booktitle</span> <span class="p">=</span> <span class="s">{2026 IEEE Intelligent Vehicles Symposium (IV)}</span><span class="p">,</span>
+  <span class="na">year</span> <span class="p">=</span> <span class="s">{2026}</span><span class="p">,</span>
+  <span class="na">organization</span> <span class="p">=</span> <span class="s">{IEEE}</span><span class="p">,</span>
+<span class="p">}</span></code></pre></figure> </div> </div> </div> </li></ol> </div> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> <span class="ft-line"> <img class="ft-mark" src="/assets/logos/nsr-flat-cobalt-light.svg" alt="" width="14" height="14"> © 2026 Md Nazmus Shakib <a class="footer-admin" href="/admin/" rel="nofollow" aria-label="Site admin">·</a> Updated Dec 2026 </span> </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "About",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-research",
+          title: "Research",
+          description: "Research on reliable multimodal learning, trustworthy machine intelligence and mixed-autonomy traffic for autonomous and cyber-physical systems. Publications listed newest first.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/research/";
+          },
+        },{id: "nav-experience",
+          title: "Experience",
+          description: "Research and teaching experience, from graduate research and teaching in the US to two and a half years as a Lecturer in Bangladesh.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/experience/";
+          },
+        },{id: "nav-projects",
+          title: "Projects",
+          description: "Research and coursework projects in multimodal fusion, traffic control, machine learning and computer architecture, several with full technical write-ups.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-awards",
+          title: "Awards",
+          description: "Honors, awards and certifications, including the ICEEICT 2021 Best Paper Award and the IEEE IV 2026 travel grant.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/awards/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "Curriculum vitae of Md Nazmus Shakib.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "dropdown-blog",
+              title: "Blog",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/blog/";
+              },
+            },{id: "dropdown-writing",
+              title: "Writing",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/writing/";
+              },
+            },{id: "dropdown-photography",
+              title: "Photography",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/photography/";
+              },
+            },{id: "dropdown-vlog",
+              title: "Vlog",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/vlog/";
+              },
+            },{id: "dropdown-news",
+              title: "News",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/news/";
+              },
+            },{id: "news-a-poster-learning-based-cpu-burst-prediction-for-efficient-scheduling-in-operating-systems-was-accepted-for-presentation-at-the-informs-annual-meeting-2025",
+          title: 'A poster “Learning-Based CPU Burst Prediction for Efficient Scheduling in Operating Systems” was...',
+          description: "",
+          section: "News",},{id: "news-our-paper-modeling-electric-vehicle-car-following-behavior-classical-vs-machine-learning-approach-was-accepted-at-ieee-itsc-2025-in-australia",
+          title: 'Our paper “Modeling Electric Vehicle Car-Following Behavior: Classical vs Machine Learning Approach” was...',
+          description: "",
+          section: "News",},{id: "news-our-paper-string-stability-assessment-of-followerstopper-as-wave-dampening-controller-for-mixed-autonomy-was-submitted-to-the-trb-annual-meeting-2026",
+          title: 'Our paper “String Stability Assessment of Followerstopper as Wave-Dampening Controller for Mixed-Autonomy” was...',
+          description: "",
+          section: "News",},{id: "news-presented-the-poster-learning-based-cpu-burst-prediction-for-efficient-scheduling-in-operating-systems-at-the-informs-annual-meeting-2025-in-atlanta-georgia-october-26-29",
+          title: 'Presented the poster “Learning-Based CPU Burst Prediction for Efficient Scheduling in Operating Systems”...',
+          description: "",
+          section: "News",},{id: "news-our-paper-modeling-electric-vehicle-car-following-behavior-classical-vs-machine-learning-approach-was-presented-at-ieee-itsc-2025-in-gold-coast-australia-november-18-21",
+          title: 'Our paper “Modeling Electric Vehicle Car-Following Behavior: Classical vs Machine Learning Approach” was...',
+          description: "",
+          section: "News",},{id: "news-our-paper-string-stability-assessment-of-followerstopper-as-wave-dampening-controller-for-mixed-autonomy-was-presented-at-the-trb-annual-meeting-2026-in-washington-d-c",
+          title: 'Our paper “String Stability Assessment of Followerstopper as Wave-Dampening Controller for Mixed-Autonomy” was...',
+          description: "",
+          section: "News",},{id: "news-spending-summer-2026-as-a-graduate-student-researcher-at-the-aarc-lab-university-of-alabama-in-huntsville",
+          title: 'Spending Summer 2026 as a Graduate Student Researcher at the AARC Lab, University...',
+          description: "",
+          section: "News",},{id: "news-presented-our-paper-string-stability-analysis-of-followerstopper-for-mixed-autonomy-vehicle-platoons-at-the-2026-ieee-intelligent-vehicles-symposium-iv-in-detroit-michigan-supported-by-an-ieee-iv-travel-grant",
+          title: 'Presented our paper “String Stability Analysis of Followerstopper for Mixed-Autonomy Vehicle Platoons” at...',
+          description: "",
+          section: "News",},{id: "news-submitted-our-paper-degradation-aware-lightweight-multimodal-fusion-for-resilient-headway-estimation-to-the-acm-ieee-international-conference-on-cyber-physical-systems-iccps",
+          title: 'Submitted our paper “Degradation-Aware Lightweight Multimodal Fusion for Resilient Headway Estimation” to the...',
+          description: "",
+          section: "News",},{id: "photos-moon-at-dusk",
+          title: 'Moon at dusk...',
+          description: "",
+          section: "Photos",handler: () => {
+              window.location.href = "/photos/moon-at-dusk/";
+            },},{id: "photos-sunset-at-lake-guntersville",
+          title: 'Sunset at Lake Guntersville',
+          description: "",
+          section: "Photos",handler: () => {
+              window.location.href = "/photos/sunset-at-lake-guntersville/";
+            },},{id: "projects-multimodal-headway-estimation-in-carla-ros-2",
+          title: 'Multimodal Headway Estimation in CARLA + ROS 2',
+          description: "A camera–LiDAR simulation pipeline in CARLA and ROS 2, and a lightweight fusion model that stays accurate when one sensor degrades.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/carla-ros2-fusion/";
+            },},{id: "projects-mnist-digit-classifier-web-app",
+          title: 'MNIST Digit Classifier Web App',
+          description: "A convolutional neural network for handwritten digits, exported to ONNX and deployed two ways, as a Flask web service and right here in your browser. Draw a digit and try it.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/mnist-flask/";
+            },},{id: "projects-radix-4-booth-vs-array-multiplier-rtl-to-layout",
+          title: 'Radix-4 Booth vs. Array Multiplier: RTL to Layout',
+          description: "An 8-bit signed radix-4 Booth multiplier and a Baugh-Wooley array baseline, taken from SystemVerilog to routed layout in 90 nm and compared on area, delay and power.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/booth-multiplier/";
+            },},{id: "projects-string-stability-of-followerstopper",
+          title: 'String Stability of Followerstopper',
+          description: "Does a wave-dampening controller actually stop phantom traffic jams in a mixed-autonomy platoon? A time-domain string-stability study in SUMO and CARLA.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/followerstopper/";
+            },},{id: "projects-driver-adaptive-abnormality-detection",
+          title: 'Driver-Adaptive Abnormality Detection',
+          description: "Soft-clustering each driver&#39;s own style to flag when they drive unlike themselves. Best Paper Award, ICEEICT 2021.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/driving-abnormality/";
+            },},{id: "projects-dnn-based-anticipatory-car-following",
+          title: 'DNN-Based Anticipatory Car Following',
+          description: "Distilling a Model Predictive Controller into neural networks for real-time, fuel-efficient anticipatory driving.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/dnn-car-following/";
+            },},{id: "projects-learning-based-cpu-burst-prediction",
+          title: 'Learning-Based CPU Burst Prediction',
+          description: "Predicting a process&#39;s run time at submission so CPU schedulers can make better decisions, with millisecond-free inference.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/cpu-burst/";
+            },},{id: "projects-two-vehicle-v2v-messaging-with-ros-2-simulink",
+          title: 'Two-Vehicle V2V Messaging with ROS 2 + Simulink',
+          description: "A MATLAB/Simulink prototype in which two vehicles exchange velocity and position over ROS 2 topics.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ros2-simulink/";
+            },},{id: "projects-parallel-bee-colony-optimization-for-pid-tuning",
+          title: 'Parallel Bee Colony Optimization for PID Tuning',
+          description: "A swarm-intelligence optimizer that tunes PID controllers automatically, made over 5× faster with OpenMP multithreading in C++.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/bco-pid/";
+            },},{id: "projects-cruise-control-with-ga-pid-and-lqr",
+          title: 'Cruise Control with GA-PID and LQR',
+          description: "A side-by-side study of PID and LQR speed controllers for a vehicle cruise control system, from the physics model to MATLAB/Simulink results.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/cruise-control/";
+            },},{id: "projects-16-bit-single-cycle-cpu-in-verilog",
+          title: '16-bit Single-Cycle CPU in Verilog',
+          description: "A custom 16-bit instruction set and the single-cycle processor that runs it, from opcode map to waveform-verified Verilog and an FPGA demo.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/isa-cpu/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%6D%64%6E%61%7A%6D%75%73.%73%68%61%6B%69%62.%63%73%65@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=0ulwrwEAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0000-0002-5209-9597", "_blank");
+        },
+      },{
+        id: 'social-researchgate',
+        title: 'ResearchGate',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.researchgate.net/profile/Md-Nazmus-Shakib-4/", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/nsriad", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/nazmus-shakib-riad", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>

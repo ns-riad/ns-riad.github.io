@@ -1,0 +1,843 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <title> MNIST Digit Classifier Web App | Md Nazmus Shakib </title> <meta name="author" content="Md Nazmus Shakib"> <meta name="description" content="A convolutional neural network for handwritten digits, exported to ONNX and deployed two ways, as a Flask web service and right here in your browser. Draw a digit and try it."> <meta name="keywords" content="Md Nazmus Shakib, machine learning, intelligent transportation systems, cyber-physical systems, mixed autonomy, UAH"> <meta property="og:site_name" content="Md Nazmus Shakib"> <meta property="og:type" content="website"> <meta property="og:title" content="Md Nazmus Shakib | MNIST Digit Classifier Web App"> <meta property="og:url" content="https://ns-riad.github.io/projects/mnist-flask/"> <meta property="og:description" content="A convolutional neural network for handwritten digits, exported to ONNX and deployed two ways, as a Flask web service and right here in your browser. Draw a digit and try it."> <meta property="og:image" content="https://ns-riad.github.io/assets/img/projects/thumb-mnist.webp"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="MNIST Digit Classifier Web App"> <meta name="twitter:description" content="A convolutional neural network for handwritten digits, exported to ONNX and deployed two ways, as a Flask web service and right here in your browser. Draw a digit and try it."> <meta name="twitter:image" content="https://ns-riad.github.io/assets/img/projects/thumb-mnist.webp"> <script type="application/ld+json">
+    {
+        "author":
+        {
+            "@type": "Person",
+            "name": "Md Nazmus Shakib"
+        },
+        "url": "https://ns-riad.github.io/projects/mnist-flask/",
+        "@type": "WebSite",
+        "description": "A convolutional neural network for handwritten digits, exported to ONNX and deployed two ways, as a Flask web service and right here in your browser. Draw a digit and try it.",
+        "headline": "MNIST Digit Classifier Web App",
+        
+        "sameAs": ["https://scholar.google.com/citations?user=0ulwrwEAAAAJ","https://orcid.org/0000-0002-5209-9597","https://www.researchgate.net/profile/Md-Nazmus-Shakib-4/","https://github.com/nsriad","https://www.linkedin.com/in/nazmus-shakib-riad"],
+        
+        "name": "Md Nazmus Shakib",
+        "@context": "https://schema.org"
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"></noscript> <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"></noscript> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Lora:400,400i,500,600,700,700i|Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons|Noto+Serif+Bengali:400,600|Hind+Siliguri:400,500&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="print" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/logos/nsr-flat-cobalt-light-tab.svg?v=ecd71705a62924176b6d312265241892"> <link rel="apple-touch-icon" href="/assets/logos/nsr-flat-cobalt-light-tab-180.png?v=41e7182441ab358191ddd2f06d2b8d08"> <link rel="stylesheet" href="/assets/css/main.css?v=6d1789522bfbd360aeca5d959d483b66"> <link rel="canonical" href="https://ns-riad.github.io/projects/mnist-flask/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <a class="skip-link" href="#main">Skip to content</a> <script>document.addEventListener("DOMContentLoaded",function(){var m=document.querySelector("[role=main]");if(m&&!m.id)m.id="main";});</script> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="brand-mark" aria-hidden="true"><img class="bm-light" src="/assets/logos/nsr-flat-cobalt.svg" alt="" width="24" height="24"><img class="bm-dark" src="/assets/logos/nsr-flat-cobalt-light.svg" alt="" width="24" height="24"></span> <span class="font-weight-bold">Md Nazmus</span> Shakib </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">About </a> </li> <li class="nav-item "> <a class="nav-link" href="/research/">Research </a> </li> <li class="nav-item "> <a class="nav-link" href="/experience/">Experience </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">Projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/awards/">Awards </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">More </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/photography/">Photography</a> <div class="dropdown-divider"></div> <a class="dropdown-item " href="/news/">News</a> </div> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> <script>
+    // THEME BUTTON: two states only (light ⇄ dark). The first visit follows the device;
+    // a click switches and the new theme spreads out in a circle from the button.
+    // Replaces the theme's 3-way cycle (al_folio_core/assets/js/theme.js → toggleThemeSetting).
+    if (typeof toggleThemeSetting !== "undefined") {
+      toggleThemeSetting = function () {
+        var d = document.documentElement;
+        var next = determineComputedTheme() === "dark" ? "light" : "dark";
+        var btn = document.getElementById("light-toggle");
+        var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!document.startViewTransition || reduce || !btn) return setThemeSetting(next);
+        var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        d.style.setProperty("--vt-x", x + "px");
+        d.style.setProperty("--vt-y", y + "px");
+        d.style.setProperty("--vt-r", Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + "px");
+        d.classList.add("theme-vt");
+        var t = document.startViewTransition(function () { setThemeSetting(next); d.classList.remove("transition"); });
+        t.ready.catch(function () {});
+        t.finished.finally(function () { d.classList.remove("theme-vt"); });
+      };
+    }
+  </script> <script>
+    // ROLL: dropdowns and panels unroll like a paper scroll instead of snapping open.
+    // Covers: publication Abs / Bib / Award panels, the mobile menu, the "More" dropdown.
+    // Timing: ROLL_OPEN / ROLL_CLOSE below. Look: _sass/_custom.scss → "ROLL".
+    document.addEventListener("DOMContentLoaded", function () {
+      if (!window.Element || !Element.prototype.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var ROLL_OPEN = 520, ROLL_CLOSE = 360; // ms
+      var EASE_OPEN = "cubic-bezier(0.22, 0.8, 0.28, 1)", EASE_CLOSE = "cubic-bezier(0.4, 0, 0.6, 1)";
+      var targets = [
+        { sel: ".publications .abstract.hidden, .publications .bibtex.hidden, .publications .award.hidden", cls: "open" },
+        { sel: "#navbar .navbar-collapse", cls: "show" },
+        { sel: "#navbar .dropdown-menu", cls: "show" }
+      ];
+      function run(el, opening) {
+        if (el._roll) el._roll.cancel();
+        el.classList.add("is-rolling");
+        if (!opening) {
+          el.classList.add("is-closing");
+          if (getComputedStyle(el).display === "none") el.style.setProperty("display", "block", "important"); // theme hides it at once
+        }
+        el.style.maxHeight = "none";
+        el.style.overflow = "hidden";
+        var h = el.scrollHeight;
+        var dur = opening ? Math.min(ROLL_OPEN + h * 0.15, 760) : ROLL_CLOSE;
+        el._roll = el.animate(
+          opening
+            ? [{ height: "0px", opacity: 0.35 }, { height: h + "px", opacity: 1 }]
+            : [{ height: h + "px", opacity: 1 }, { height: "0px", opacity: 0.2 }],
+          { duration: dur, easing: opening ? EASE_OPEN : EASE_CLOSE }
+        );
+        el._roll.onfinish = el._roll.oncancel = function () {
+          el._roll = null;
+          el.classList.remove("is-rolling", "is-closing");
+          el.style.maxHeight = "";
+          el.style.overflow = "";
+          el.style.removeProperty("display");
+        };
+      }
+      targets.forEach(function (t) {
+        document.querySelectorAll(t.sel).forEach(function (el) {
+          new MutationObserver(function (muts) {
+            muts.forEach(function (m) {
+              var was = (m.oldValue || "").split(/\s+/).indexOf(t.cls) > -1;
+              var now = el.classList.contains(t.cls);
+              if (was !== now) run(el, now);
+            });
+          }).observe(el, { attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+        });
+      });
+    });
+  </script> <script>
+    // Research/selected papers: show the bib `note` ("Submitted", …) as a tag next to the venue
+    // instead of on its own line. Style: _sass/_custom.scss → "status tag".
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll(".publications .periodical + .periodical").forEach(function (n) {
+        var t = n.textContent.trim();
+        n.classList.add("is-note-empty");
+        if (!t) return;
+        var tag = document.createElement("span");
+        tag.className = "pub-note";
+        tag.textContent = t;
+        n.previousElementSibling.appendChild(tag);
+      });
+      // "N more authors": the theme types the hidden names back as plain text; once it finishes,
+      // highlight my name there too (same <em> as in the visible list).
+      var ME = /(Md\.? Nazmus Shakib|M\. ?N\. Shakib)/;
+      document.querySelectorAll(".publications .more-authors").forEach(function (el) {
+        new MutationObserver(function () {
+          if (/more authors?$/.test(el.textContent) || el.querySelector("em") || !ME.test(el.textContent)) return;
+          clearTimeout(el._me);
+          el._me = setTimeout(function () {
+            if (ME.test(el.textContent) && !el.querySelector("em")) el.innerHTML = el.innerHTML.replace(ME, "<em>$1</em>");
+          }, 60);
+        }).observe(el, { childList: true, characterData: true, subtree: true });
+      });
+    });
+  </script> <script>
+      (function () {
+        var d = document.documentElement;
+        if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        d.classList.add("motion");
+        setTimeout(function () { d.classList.add("motion-ready"); }, 900); // never keep the page hidden
+        var SEL = [
+          ".post-header", ".reveal", ".hero-rule",
+          ".publications h2.bibliography", "ol.bibliography > li",
+          ".projects h2.category", ".projects .row > .col",
+          ".tl-item", ".terms-head", ".sem-nav",
+          ".award-row", ".cert-card", ".cert-text", ".awards h2", ".awards h3",
+          ".cvx-head", ".cvx-title", ".cvx-entry", ".cvx-oneline", ".cvx-pubs > li", ".cvx-text",
+          ".news tr", ".post-list > li", ".video-card", ".poem-list > li",
+          ".post > article > h2", ".post > article > p", ".post > article > ul", ".post > article > figure",
+          ".post .post-content > *"
+        ].join(",");
+        var SKIP = ".desk, .sem-panels, .photo-page, .home .hero-interests, .rv-off";
+        document.addEventListener("DOMContentLoaded", function () {
+          var main = document.querySelector("[role=main]");
+          if (!main) return d.classList.add("motion-ready");
+          // Blocks already on the first screen are never hidden: they paint immediately
+          // (keeps Largest Contentful Paint fast). Only blocks below the fold fade up.
+          var fold = window.innerHeight;
+          var els = [].filter.call(main.querySelectorAll(SEL), function (el) {
+            return !el.closest(SKIP) && !(el.parentElement && el.parentElement.closest(".rv")) &&
+              el.getBoundingClientRect().top > fold;
+          });
+          var io = new IntersectionObserver(function (entries) {
+            var n = 0; // stagger blocks that appear together
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              var el = e.target;
+              io.unobserve(el);
+              el.style.setProperty("--rv-delay", Math.min(n++ * 70, 350) + "ms");
+              el.classList.add("is-in");
+              el.addEventListener("animationend", function () {
+                el.classList.remove("rv", "is-in");
+                el.style.removeProperty("--rv-delay");
+              }, { once: true });
+            });
+          }, { threshold: 0.06, rootMargin: "0px 0px -6% 0px" });
+          els.forEach(function (el) { el.classList.add("rv"); io.observe(el); });
+          d.classList.add("motion-ready");
+
+          // CURSOR SPOTLIGHT: a soft glow follows the mouse over list items and cards.
+          // Which items: the SPOT list. Look: _sass/_custom.scss → "SPOTLIGHT".
+          if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            var SPOT = "ol.bibliography > li, .cvx-entry, .cvx-pubs > li, .course, .tl-item > .card-soft, .award-row, .cert-card, .pcard, .news tr, .post-list > li, .video-card";
+            main.querySelectorAll(SPOT).forEach(function (el) { el.classList.add("spot"); });
+            var tgt = null, px = 0, py = 0, raf = 0;
+            var paint = function () {
+              raf = 0;
+              if (!tgt) return;
+              var r = tgt.getBoundingClientRect();
+              tgt.style.setProperty("--mx", px - r.left + "px");
+              tgt.style.setProperty("--my", py - r.top + "px");
+            };
+            document.addEventListener("pointermove", function (e) {
+              var t = e.target.closest ? e.target.closest(".spot") : null; // innermost item only
+              if (t !== tgt) {
+                if (tgt) tgt.classList.remove("is-spot");
+                if (t) t.classList.add("is-spot");
+                tgt = t;
+              }
+              if (!tgt) return;
+              px = e.clientX; py = e.clientY;
+              if (!raf) raf = requestAnimationFrame(paint);
+            }, { passive: true });
+            document.addEventListener("pointerleave", function () { if (tgt) tgt.classList.remove("is-spot"); tgt = null; });
+          }
+          window.addEventListener("beforeprint", function () { d.classList.remove("motion"); });
+        });
+      })();
+    </script> <button class="to-top" id="to-top" type="button" aria-label="Back to top"> <svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg> <span>Top</span> </button> <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var b = document.getElementById("to-top");
+        var f = document.querySelector("footer.fixed-bottom");
+        var fh = function () { document.documentElement.style.setProperty("--footer-h", (f ? f.offsetHeight : 0) + "px"); };
+        fh();
+        addEventListener("resize", fh);
+        var on = function () { b.classList.toggle("is-visible", scrollY > Math.min(600, innerHeight * 0.8)); };
+        addEventListener("scroll", on, { passive: true });
+        on();
+        b.addEventListener("click", function () {
+          scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        });
+      });
+    </script> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">MNIST Digit Classifier Web App</h1> <p class="post-description">A convolutional neural network for handwritten digits, exported to ONNX and deployed two ways, as a Flask web service and right here in your browser. Draw a digit and try it.</p> </header> <article> <div class="pj-facts"> <dl> <div class="pj-fact"> <dt>Tools</dt> <dd>PyTorch · ONNX · Flask · ONNX Runtime Web</dd> </div> <div class="pj-fact"> <dt>Model</dt> <dd>2-layer CNN, 0.9 MB</dd> </div> <div class="pj-fact"> <dt>Data</dt> <dd>MNIST, 28 × 28 grayscale digits</dd> </div> <div class="pj-fact is-key"> <dt>Accuracy</dt> <dd> <strong>99.21%</strong> on held-out data</dd> </div> <div class="pj-fact is-key"> <dt>Live demo</dt> <dd> <strong>Runs in your browser</strong>, below</dd> </div> </dl> <div class="pj-actions"> <a class="pcard-btn" href="https://github.com/nsriad/MNIST-Flask-App" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-github"></i> Code (PyTorch · ONNX · Flask)</a> </div> </div> <nav class="pjnav" aria-label="On this page" hidden=""> <div class="pjtl"> <div class="pjtl-inner"> <div class="pjtl-track"><span class="pjtl-fill"></span></div> <ol class="pjtl-list"></ol> </div> </div> <button class="pjnav-fab" type="button" aria-expanded="false" aria-label="Sections"> <svg class="pjnav-ring" viewbox="0 0 50 50" aria-hidden="true"> <rect class="bg" x="1.5" y="1.5" width="47" height="47" rx="11" pathlength="100"></rect> <rect class="fg" x="1.5" y="1.5" width="47" height="47" rx="11" pathlength="100"></rect> </svg> <span class="pjnav-fab-num">01</span> <i class="fa-solid fa-list-ul" aria-hidden="true"></i> </button> <div class="pjnav-sheet" role="dialog" aria-label="Sections"> <div class="pjnav-head">On this page</div> <ol class="pjnav-list"></ol> </div> </nav> <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var nav = document.querySelector(".pjnav");
+    if (!nav) return;
+    var heads = [].slice.call(document.querySelectorAll(".post article > h2"));
+    // the layout's "References" heading (after the article) is the last section
+    var refs = document.querySelector(".post > .publications");
+    if (refs && refs.previousElementSibling && refs.previousElementSibling.tagName === "H2") {
+      if (!refs.previousElementSibling.id) refs.previousElementSibling.id = "references";
+      heads.push(refs.previousElementSibling);
+    }
+    if (!heads.length) return nav.remove();
+    document.body.appendChild(nav); // fixed to the window, outside the theme's scrolling wrapper
+    nav.hidden = false;
+    document.documentElement.classList.add("has-pjnav");
+    var sheetList = nav.querySelector(".pjnav-sheet .pjnav-list");
+    var topLi = document.createElement("li"), topA = document.createElement("a");
+    topA.href = "#"; topA.className = "pjnav-top";
+    topA.innerHTML = '<span class="n">↑</span><span class="t">Back to top</span>';
+    topA.addEventListener("click", function (e) { e.preventDefault(); setOpen(false); scrollTo({ top: 0, behavior: "smooth" }); });
+    topLi.appendChild(topA);
+    nav.style.setProperty("--pjtl-n", heads.length);
+    var fab = nav.querySelector(".pjnav-fab"), tlFill = nav.querySelector(".pjtl-fill"),
+      ring = nav.querySelector(".pjnav-ring .fg"), num = nav.querySelector(".pjnav-fab-num");
+    var groups = [].map.call(nav.querySelectorAll(".pjnav-list"), function (ol) {
+      return heads.map(function (h, i) {
+        if (!h.id) h.id = "s-" + (i + 1);
+        var li = document.createElement("li"), a = document.createElement("a");
+        a.href = "#" + h.id;
+        a.style.setProperty("--i", i);
+        a.innerHTML = '<span class="n">' + String(i + 1).padStart(2, "0") + '</span><span class="t">' + h.textContent.trim() + "</span>";
+        a.addEventListener("click", function () { setOpen(false); });
+        li.appendChild(a);
+        ol.appendChild(li);
+        return a;
+      });
+    });
+    // desktop timeline: dots spaced evenly, each at the centre of its slot
+    var n = heads.length, pos = heads.map(function (_, i) { return ((i + 0.5) / n) * 100; });
+    var dots = heads.map(function (h, i) {
+      var li = document.createElement("li"), a = document.createElement("a");
+      li.style.top = pos[i] + "%";
+      a.href = "#" + h.id;
+      a.title = h.textContent.trim();
+      a.innerHTML = '<span class="dot"></span><span class="lbl"><span class="n">' + String(i + 1).padStart(2, "0") + "</span>" + h.textContent.trim() + "</span>";
+      li.appendChild(a);
+      nav.querySelector(".pjtl-list").appendChild(li);
+      return li;
+    });
+    var navbar = document.getElementById("navbar");
+
+    // section links scroll to an exact spot just below the fixed bars (no stacked offsets)
+    function offsetTop() {
+      return (navbar ? navbar.getBoundingClientRect().bottom : 0) + 24;
+    }
+    function goTo(h, tries) {
+      tries = tries || 0;
+      var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      scrollTo({ top: h.getBoundingClientRect().top + scrollY - offsetTop(), behavior: reduce || tries ? "auto" : "smooth" });
+      if (!tries) history.replaceState(null, "", "#" + h.id);
+      // figures above may finish loading during the scroll and push the section down: re-check once settled
+      if (tries < 4) setTimeout(function () {
+        if (Math.abs(h.getBoundingClientRect().top - offsetTop()) > 4) goTo(h, tries + 1);
+      }, tries ? 250 : 700);
+    }
+    nav.addEventListener("click", function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var h = document.getElementById(a.getAttribute("href").slice(1));
+      if (!h) return;
+      e.preventDefault();
+      goTo(h);
+    });
+
+    sheetList.insertBefore(topLi, sheetList.firstChild);
+    function setOpen(o) { nav.classList.toggle("is-open", o); fab.setAttribute("aria-expanded", o); }
+    fab.addEventListener("click", function (e) { e.stopPropagation(); setOpen(!nav.classList.contains("is-open")); });
+    document.addEventListener("click", function (e) { if (!nav.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+    var article = document.querySelector(".post article"), active = -2;
+    function docTop(el) { return el.getBoundingClientRect().top + scrollY; }
+    function update() {
+      var line = scrollY + innerHeight * 0.3; // the reading line
+      var start = docTop(article), end = start + article.offsetHeight - innerHeight * 0.6;
+      var tops = heads.map(docTop), i = -1;
+      tops.forEach(function (t, k) { if (t <= line) i = k; });
+      var atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+      if (atEnd) i = n - 1; // the last section may never reach the reading line
+      // timeline fill: interpolate between the dots of the current and next section
+      var f;
+      if (atEnd) f = 100;
+      else if (i < 0) f = pos[0] * Math.max(0, (line - start) / (tops[0] - start));
+      else {
+        var a = tops[i], b = i + 1 < n ? tops[i + 1] : Math.max(end, a + 1), to = i + 1 < n ? pos[i + 1] : 100;
+        f = pos[i] + (to - pos[i]) * Math.min(1, Math.max(0, (line - a) / (b - a)));
+      }
+      tlFill.style.transform = "scaleY(" + Math.min(f, 100) / 100 + ")";
+      var p = Math.min(1, Math.max(0, (line - start) / (end - start)));
+      ring.style.strokeDashoffset = 100 - p * 100;
+      nav.classList.toggle("is-shown", scrollY > 280);
+      if (i === active) return;
+      active = i;
+      dots.forEach(function (d, k) { d.classList.toggle("is-active", k === i); d.classList.toggle("is-read", k < i); });
+      groups.forEach(function (g) { g.forEach(function (a, k) { a.classList.toggle("is-active", k === i); a.classList.toggle("is-read", k < i); }); });
+      num.textContent = String(Math.max(i, 0) + 1).padStart(2, "0");
+    }
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
+  });
+</script> <p>This project trains a small convolutional neural network to read handwritten digits, exports it to the portable <strong>ONNX</strong> format, and serves it through a <strong>Flask</strong> web app where you upload an image and get a prediction. The same ONNX file also powers the live demo below, running directly in your browser.</p> <h2 id="try-it">Try it</h2> <p>Draw a digit with your mouse, finger or pen, upload a photo of one, or pick an MNIST sample. The prediction updates as you draw.</p> <div class="mn-demo" data-model="/assets/demos/mnist/mnist_cnn.onnx"> <div class="mn-panel mn-input"> <div class="mn-tabs" role="tablist"> <button type="button" class="is-on" data-mode="draw" role="tab"><i class="fa-solid fa-pen"></i> Draw</button> <button type="button" data-mode="upload" role="tab"><i class="fa-solid fa-upload"></i> Upload</button> </div> <div class="mn-stage"> <canvas class="mn-canvas" width="280" height="280" aria-label="Drawing area: draw a digit"></canvas> <span class="mn-hint">Draw a digit (0–9)</span> <label class="mn-drop" hidden=""> <input type="file" accept="image/*" hidden=""> <i class="fa-solid fa-image"></i> <span>Choose or drop an image</span> <small>a single digit; any background</small> </label> </div> <div class="mn-row"> <button type="button" class="mn-btn mn-clear"><i class="fa-solid fa-eraser"></i> Clear</button> <span class="mn-status">Loading model…</span> </div> <div class="mn-samples"> <span class="mn-label">Or try an MNIST sample</span> <div class="mn-sample-row"> <button type="button" class="mn-sample" data-src="/assets/demos/mnist/samples/0.png" aria-label="Sample digit 0"><img src="/assets/demos/mnist/samples/0.png" alt="" width="28" height="28"></button><button type="button" class="mn-sample" data-src="/assets/demos/mnist/samples/1.png" aria-label="Sample digit 1"><img src="/assets/demos/mnist/samples/1.png" alt="" width="28" height="28"></button><button type="button" class="mn-sample" data-src="/assets/demos/mnist/samples/2.png" aria-label="Sample digit 2"><img src="/assets/demos/mnist/samples/2.png" alt="" width="28" height="28"></button><button type="button" class="mn-sample" data-src="/assets/demos/mnist/samples/3.png" aria-label="Sample digit 3"><img src="/assets/demos/mnist/samples/3.png" alt="" width="28" height="28"></button><button type="button" class="mn-sample" data-src="/assets/demos/mnist/samples/4.png" aria-label="Sample digit 4"><img src="/assets/demos/mnist/samples/4.png" alt="" width="28" height="28"></button><button type="button" class="mn-sample" data-src="/assets/demos/mnist/samples/5.png" aria-label="Sample digit 5"><img src="/assets/demos/mnist/samples/5.png" alt="" width="28" height="28"></button><button type="button" class="mn-sample" data-src="/assets/demos/mnist/samples/6.png" aria-label="Sample digit 6"><img src="/assets/demos/mnist/samples/6.png" alt="" width="28" height="28"></button><button type="button" class="mn-sample" data-src="/assets/demos/mnist/samples/7.png" aria-label="Sample digit 7"><img src="/assets/demos/mnist/samples/7.png" alt="" width="28" height="28"></button><button type="button" class="mn-sample" data-src="/assets/demos/mnist/samples/8.png" aria-label="Sample digit 8"><img src="/assets/demos/mnist/samples/8.png" alt="" width="28" height="28"></button><button type="button" class="mn-sample" data-src="/assets/demos/mnist/samples/9.png" aria-label="Sample digit 9"><img src="/assets/demos/mnist/samples/9.png" alt="" width="28" height="28"></button> </div> </div> </div> <div class="mn-panel mn-output" aria-live="polite"> <div class="mn-top"> <div> <span class="mn-label">Prediction</span> <div class="mn-digit">–</div> <div class="mn-conf"> </div> </div> <div class="mn-seen"> <span class="mn-label">Model input</span> <canvas class="mn-mini" width="28" height="28"></canvas> <small>28 × 28</small> </div> </div> <div class="mn-bars"> <div class="mn-bar" data-k="0"> <span class="mn-k">0</span> <span class="mn-track"><span class="mn-fill"></span></span> <span class="mn-pct">0%</span> </div> <div class="mn-bar" data-k="1"> <span class="mn-k">1</span> <span class="mn-track"><span class="mn-fill"></span></span> <span class="mn-pct">0%</span> </div> <div class="mn-bar" data-k="2"> <span class="mn-k">2</span> <span class="mn-track"><span class="mn-fill"></span></span> <span class="mn-pct">0%</span> </div> <div class="mn-bar" data-k="3"> <span class="mn-k">3</span> <span class="mn-track"><span class="mn-fill"></span></span> <span class="mn-pct">0%</span> </div> <div class="mn-bar" data-k="4"> <span class="mn-k">4</span> <span class="mn-track"><span class="mn-fill"></span></span> <span class="mn-pct">0%</span> </div> <div class="mn-bar" data-k="5"> <span class="mn-k">5</span> <span class="mn-track"><span class="mn-fill"></span></span> <span class="mn-pct">0%</span> </div> <div class="mn-bar" data-k="6"> <span class="mn-k">6</span> <span class="mn-track"><span class="mn-fill"></span></span> <span class="mn-pct">0%</span> </div> <div class="mn-bar" data-k="7"> <span class="mn-k">7</span> <span class="mn-track"><span class="mn-fill"></span></span> <span class="mn-pct">0%</span> </div> <div class="mn-bar" data-k="8"> <span class="mn-k">8</span> <span class="mn-track"><span class="mn-fill"></span></span> <span class="mn-pct">0%</span> </div> <div class="mn-bar" data-k="9"> <span class="mn-k">9</span> <span class="mn-track"><span class="mn-fill"></span></span> <span class="mn-pct">0%</span> </div> </div> <p class="mn-foot"><i class="fa-solid fa-lock"></i> Runs entirely in your browser from the project's ONNX file. Nothing is uploaded.</p> </div> </div> <script>
+(function () {
+  var root = document.querySelector(".mn-demo");
+  if (!root) return;
+  var cv = root.querySelector(".mn-canvas"), ctx = cv.getContext("2d");
+  var mini = root.querySelector(".mn-mini"), mctx = mini.getContext("2d");
+  var hint = root.querySelector(".mn-hint"), drop = root.querySelector(".mn-drop"), file = drop.querySelector("input");
+  var status = root.querySelector(".mn-status"), out = root.querySelector(".mn-digit"), conf = root.querySelector(".mn-conf");
+  var bars = [].slice.call(root.querySelectorAll(".mn-bar"));
+  var session = null, loading = null, timer = null;
+
+  function blank() { ctx.fillStyle = "#000"; ctx.fillRect(0, 0, 280, 280); }
+  blank();
+
+  // ---- read the ONNX file: a tiny protobuf reader for the graph's ops and weight tensors ----
+  function readONNX(buf) {
+    var u = new Uint8Array(buf);
+    function fields(s, e, cb) {
+      var i = s;
+      while (i < e) {
+        var key = 0, sh = 0, c;
+        do { c = u[i++]; key += (c & 127) * Math.pow(2, sh); sh += 7; } while (c > 127);
+        var f = Math.floor(key / 8), t = key % 8, v = 0;
+        if (t === 0) { sh = 0; do { c = u[i++]; v += (c & 127) * Math.pow(2, sh); sh += 7; } while (c > 127); cb(f, t, v); }
+        else if (t === 2) { var n = 0; sh = 0; do { c = u[i++]; n += (c & 127) * Math.pow(2, sh); sh += 7; } while (c > 127); cb(f, t, i, i + n); i += n; }
+        else if (t === 5) { i += 4; } else if (t === 1) { i += 8; } else throw new Error("bad wire type");
+      }
+    }
+    var txt = new TextDecoder(), ops = [], W = {};
+    fields(0, u.length, function (f, t, s, e) {
+      if (f !== 7 || t !== 2) return; // ModelProto.graph
+      fields(s, e, function (g, t2, s2, e2) {
+        if (t2 !== 2) return;
+        if (g === 1) fields(s2, e2, function (h, t3, a, b) { if (h === 4 && t3 === 2) ops.push(txt.decode(u.subarray(a, b))); }); // NodeProto.op_type
+        if (g === 5) { // TensorProto (initializer)
+          var name = "", raw = null;
+          fields(s2, e2, function (h, t3, a, b) {
+            if (h === 8 && t3 === 2) name = txt.decode(u.subarray(a, b));
+            if (h === 9 && t3 === 2) raw = buf.slice(a, b);
+          });
+          if (raw) W[name] = new Float32Array(raw);
+        }
+      });
+    });
+    var want = "Conv,Relu,MaxPool,Conv,Relu,MaxPool,Flatten,Gemm,Relu,Gemm";
+    if (ops.join() !== want) throw new Error("unexpected graph: " + ops.join());
+    return W;
+  }
+
+  // ---- forward pass (NCHW, same maths as the ONNX graph) ----
+  function conv(x, C, H, w, b, K) { // 3×3, stride 1, no padding, + ReLU
+    var Ho = H - 2, o = new Float32Array(K * Ho * Ho);
+    for (var k = 0; k < K; k++) for (var i = 0; i < Ho; i++) for (var j = 0; j < Ho; j++) {
+      var s = b[k];
+      for (var c = 0; c < C; c++) {
+        var wo = (k * C + c) * 9, xo = c * H * H + i * H + j;
+        s += w[wo] * x[xo] + w[wo + 1] * x[xo + 1] + w[wo + 2] * x[xo + 2]
+           + w[wo + 3] * x[xo + H] + w[wo + 4] * x[xo + H + 1] + w[wo + 5] * x[xo + H + 2]
+           + w[wo + 6] * x[xo + 2 * H] + w[wo + 7] * x[xo + 2 * H + 1] + w[wo + 8] * x[xo + 2 * H + 2];
+      }
+      o[k * Ho * Ho + i * Ho + j] = s > 0 ? s : 0;
+    }
+    return o;
+  }
+  function pool(x, C, H) { // 2×2 max, stride 2 (floor)
+    var Ho = Math.floor(H / 2), o = new Float32Array(C * Ho * Ho);
+    for (var c = 0; c < C; c++) for (var i = 0; i < Ho; i++) for (var j = 0; j < Ho; j++) {
+      var p = c * H * H + 2 * i * H + 2 * j;
+      o[c * Ho * Ho + i * Ho + j] = Math.max(x[p], x[p + 1], x[p + H], x[p + H + 1]);
+    }
+    return o;
+  }
+  function dense(x, w, b, relu) { // Gemm with transB = 1: y = x·Wᵀ + b
+    var n = b.length, m = x.length, o = new Float32Array(n);
+    for (var k = 0; k < n; k++) { var s = b[k], r = k * m; for (var i = 0; i < m; i++) s += w[r + i] * x[i]; o[k] = relu && s < 0 ? 0 : s; }
+    return o;
+  }
+  function forward(W, x) {
+    var a = pool(conv(x, 1, 28, W["conv1.weight"], W["conv1.bias"], 32), 32, 26);   // 32×13×13
+    a = pool(conv(a, 32, 13, W["conv2.weight"], W["conv2.bias"], 64), 64, 11);      // 64×5×5
+    a = dense(a, W["fc1.weight"], W["fc1.bias"], true);                              // 128
+    return dense(a, W["fc2.weight"], W["fc2.bias"], false);                          // 10 logits
+  }
+
+  function load() {
+    if (loading) return loading;
+    loading = fetch(root.dataset.model)
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(function (buf) {
+        session = readONNX(buf);
+        status.textContent = "Model ready";
+        root.classList.add("is-ready");
+      })
+      .catch(function (e) { status.textContent = "Couldn't load the model"; console.error(e); });
+    return loading;
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: "300px" });
+    io.observe(root);
+  } else load();
+
+  // ---- MNIST-style preprocessing: any source → white-on-black 28×28 Float32 ----
+  function toTensor(src, sw, sh, isDrawing, inner) {
+    var W = 140, H = 140, k = Math.min(W / sw, H / sh);
+    var w = Math.max(1, Math.round(sw * k)), h = Math.max(1, Math.round(sh * k));
+    var a = document.createElement("canvas"); a.width = w; a.height = h;
+    var ac = a.getContext("2d"); ac.drawImage(src, 0, 0, w, h);
+    var px = ac.getImageData(0, 0, w, h), d = px.data, g = new Float32Array(w * h), i, x, y;
+    for (i = 0; i < w * h; i++) {
+      var al = d[i * 4 + 3] / 255; // transparent pixels count as background
+      var lum = (0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2]) / 255;
+      g[i] = isDrawing ? lum : lum * al + (1 - al);
+    }
+    if (!isDrawing) {
+      // light background (border mostly bright) → invert so the digit is white on black, like MNIST
+      var sum = 0, cnt = 0;
+      for (x = 0; x < w; x++) { sum += g[x] + g[(h - 1) * w + x]; cnt += 2; }
+      for (y = 0; y < h; y++) { sum += g[y * w] + g[y * w + w - 1]; cnt += 2; }
+      if (sum / cnt > 0.5) for (i = 0; i < g.length; i++) g[i] = 1 - g[i];
+      // stretch contrast: darkest → 0, brightest → 1
+      var lo = 1, hi = 0;
+      for (i = 0; i < g.length; i++) { if (g[i] < lo) lo = g[i]; if (g[i] > hi) hi = g[i]; }
+      for (i = 0; i < g.length; i++) g[i] = hi > lo ? Math.max(0, (g[i] - lo) / (hi - lo) - 0.15) / 0.85 : 0;
+    }
+    // a framed picture (e.g. a plot of an MNIST digit: dark square on a white page) shows up as a huge
+    // block of "ink"; find the rows/columns that are mostly ink and look inside that frame instead
+    if (!isDrawing && !inner) {
+      var ink = 0;
+      for (i = 0; i < g.length; i++) if (g[i] > 0.5) ink++;
+      if (ink / g.length > 0.3) {
+        var r0 = -1, r1 = -1, c0 = -1, c1 = -1, n;
+        for (y = 0; y < h; y++) { n = 0; for (x = 0; x < w; x++) if (g[y * w + x] > 0.5) n++; if (n > 0.45 * w) { if (r0 < 0) r0 = y; r1 = y; } }
+        for (x = 0; x < w; x++) { n = 0; for (y = 0; y < h; y++) if (g[y * w + x] > 0.5) n++; if (n > 0.45 * h) { if (c0 < 0) c0 = x; c1 = x; } }
+        if (r0 >= 0 && c0 >= 0 && r1 - r0 > 10 && c1 - c0 > 10) {
+          var fx = Math.floor((c0 + 2) / k), fy = Math.floor((r0 + 2) / k), fw = Math.floor((c1 - c0 - 4) / k), fh = Math.floor((r1 - r0 - 4) / k);
+          var f = document.createElement("canvas"); f.width = fw; f.height = fh;
+          f.getContext("2d").drawImage(src, fx, fy, fw, fh, 0, 0, fw, fh);
+          var t2 = toTensor(f, fw, fh, false, true);
+          if (t2) return t2;
+        }
+      }
+    }
+    // bounding box of the ink
+    var x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) if (g[y * w + x] > 0.2) {
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+    }
+    if (x1 < 0) return null;
+    for (i = 0; i < g.length; i++) { var v = Math.round(g[i] * 255); d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v; d[i * 4 + 3] = 255; }
+    ac.putImageData(px, 0, 0);
+    // fit the digit into a 20×20 box, then centre it by mass in 28×28
+    var bw = x1 - x0 + 1, bh = y1 - y0 + 1, s = 20 / Math.max(bw, bh);
+    var dw = bw * s, dh = bh * s;
+    function render(ox, oy) {
+      mctx.fillStyle = "#000"; mctx.fillRect(0, 0, 28, 28);
+      mctx.imageSmoothingEnabled = true; mctx.imageSmoothingQuality = "high";
+      mctx.drawImage(a, x0, y0, bw, bh, ox, oy, dw, dh);
+      return mctx.getImageData(0, 0, 28, 28).data;
+    }
+    var ox = (28 - dw) / 2, oy = (28 - dh) / 2, m = render(ox, oy), mx = 0, my = 0, ms = 0;
+    for (i = 0; i < 784; i++) { var p = m[i * 4]; ms += p; mx += (i % 28) * p; my += Math.floor(i / 28) * p; }
+    if (ms > 0) {
+      var sx = Math.max(-4, Math.min(4, 13.5 - mx / ms)), sy = Math.max(-4, Math.min(4, 13.5 - my / ms));
+      m = render(ox + sx, oy + sy);
+    }
+    var t = new Float32Array(784);
+    for (i = 0; i < 784; i++) t[i] = m[i * 4] / 255;
+    return t;
+  }
+
+  function show(probs) {
+    var best = 0;
+    for (var k = 1; k < 10; k++) if (probs[k] > probs[best]) best = k;
+    out.textContent = best;
+    out.classList.remove("is-pop"); void out.offsetWidth; out.classList.add("is-pop");
+    conf.textContent = (probs[best] * 100).toFixed(1) + "% confident";
+    bars.forEach(function (b, k) {
+      b.classList.toggle("is-best", k === best);
+      b.querySelector(".mn-fill").style.width = (probs[k] * 100).toFixed(1) + "%";
+      b.querySelector(".mn-pct").textContent = (probs[k] * 100 < 0.1 && probs[k] > 0 ? "<0.1" : (probs[k] * 100).toFixed(1)) + "%";
+    });
+  }
+  function reset() {
+    out.textContent = "–"; conf.innerHTML = "&nbsp;";
+    mctx.fillStyle = "#000"; mctx.fillRect(0, 0, 28, 28);
+    bars.forEach(function (b) { b.classList.remove("is-best"); b.querySelector(".mn-fill").style.width = "0"; b.querySelector(".mn-pct").textContent = "0%"; });
+  }
+  reset();
+
+  function predict(src, sw, sh, isDrawing) {
+    var t = toTensor(src, sw, sh, isDrawing);
+    if (!t) { reset(); return; }
+    load().then(function () {
+      if (!session) return;
+      var z = forward(session, t), mx = Math.max.apply(null, z), e = [], sum = 0;
+      for (var k = 0; k < 10; k++) { e[k] = Math.exp(z[k] - mx); sum += e[k]; }
+      show(e.map(function (v) { return v / sum; }));
+    });
+  }
+
+  // ---- drawing (mouse, pen, touch) ----
+  var drawing = false, last = null;
+  function pos(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * 280 / r.width, (e.clientY - r.top) * 280 / r.height]; }
+  cv.addEventListener("pointerdown", function (e) {
+    drawing = true; last = pos(e); cv.setPointerCapture(e.pointerId); hint.hidden = true;
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(last[0], last[1], 9, 0, 7); ctx.fill();
+  });
+  cv.addEventListener("pointermove", function (e) {
+    if (!drawing) return;
+    var p = pos(e);
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 18; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
+    last = p;
+    clearTimeout(timer); timer = setTimeout(function () { predict(cv, 280, 280, true); }, 120); // live while drawing
+  });
+  ["pointerup", "pointercancel"].forEach(function (ev) {
+    cv.addEventListener(ev, function () { if (drawing) { drawing = false; predict(cv, 280, 280, true); } });
+  });
+
+  // ---- upload / samples ----
+  function useImage(url) {
+    var img = new Image();
+    img.onload = function () {
+      blank(); hint.hidden = true;
+      var k = Math.min(280 / img.width, 280 / img.height), w = img.width * k, h = img.height * k;
+      ctx.imageSmoothingEnabled = img.width > 64;
+      ctx.drawImage(img, (280 - w) / 2, (280 - h) / 2, w, h);
+      ctx.imageSmoothingEnabled = true;
+      setMode("draw", true);
+      predict(img, img.width, img.height, false);
+    };
+    img.src = url;
+  }
+  // read files as data: URLs (the site's security policy allows data: images, not blob:)
+  function useFile(f) {
+    if (!f || f.type.indexOf("image/") !== 0) return;
+    var rd = new FileReader();
+    rd.onload = function () { useImage(rd.result); };
+    rd.readAsDataURL(f);
+  }
+  file.addEventListener("change", function () { useFile(file.files[0]); file.value = ""; });
+  drop.addEventListener("dragover", function (e) { e.preventDefault(); drop.classList.add("is-over"); });
+  drop.addEventListener("dragleave", function () { drop.classList.remove("is-over"); });
+  drop.addEventListener("drop", function (e) {
+    e.preventDefault(); drop.classList.remove("is-over");
+    useFile(e.dataTransfer.files[0]);
+  });
+  root.querySelectorAll(".mn-sample").forEach(function (b) {
+    b.addEventListener("click", function () {
+      root.querySelectorAll(".mn-sample").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+      useImage(b.dataset.src);
+    });
+  });
+
+  // ---- tabs + clear ----
+  function setMode(m, keep) {
+    root.querySelectorAll(".mn-tabs button").forEach(function (t) { t.classList.toggle("is-on", t.dataset.mode === m); });
+    drop.hidden = m !== "upload";
+    if (m === "upload" && !keep) { blank(); reset(); hint.hidden = true; }
+    if (m === "draw" && !keep) { hint.hidden = false; }
+  }
+  root.querySelectorAll(".mn-tabs button").forEach(function (t) { t.addEventListener("click", function () { setMode(t.dataset.mode); if (t.dataset.mode === "draw") { blank(); reset(); } }); });
+  root.querySelector(".mn-clear").addEventListener("click", function () {
+    blank(); reset(); hint.hidden = false; setMode("draw", true);
+    root.querySelectorAll(".mn-sample").forEach(function (x) { x.classList.remove("is-on"); });
+  });
+})();
+</script> <h2 id="the-model">The model</h2> <h3 id="architecture">Architecture</h3> <p>Two convolution blocks extract strokes and shapes, and two fully connected layers turn them into scores for the ten digits:</p> <div class="pj-caption">Table 1. Network layers</div> <table class="pj-table"> <thead> <tr> <th style="text-align: left">Layer</th> <th style="text-align: left">Output shape</th> <th style="text-align: left">Details</th> </tr> </thead> <tbody> <tr> <td style="text-align: left">Input</td> <td style="text-align: left">1 × 28 × 28</td> <td style="text-align: left">grayscale, pixels in [0, 1]</td> </tr> <tr> <td style="text-align: left">Conv + ReLU</td> <td style="text-align: left">32 × 26 × 26</td> <td style="text-align: left">3 × 3 kernels</td> </tr> <tr> <td style="text-align: left">Max-pool</td> <td style="text-align: left">32 × 13 × 13</td> <td style="text-align: left">2 × 2</td> </tr> <tr> <td style="text-align: left">Conv + ReLU</td> <td style="text-align: left">64 × 11 × 11</td> <td style="text-align: left">3 × 3 kernels</td> </tr> <tr> <td style="text-align: left">Max-pool</td> <td style="text-align: left">64 × 5 × 5</td> <td style="text-align: left">2 × 2</td> </tr> <tr> <td style="text-align: left">Dense + ReLU</td> <td style="text-align: left">128</td> <td style="text-align: left">dropout 0.5</td> </tr> <tr> <td style="text-align: left">Dense</td> <td style="text-align: left">10</td> <td style="text-align: left">one score (logit) per digit</td> </tr> </tbody> </table> <p>The scores \(z_k\) become probabilities with the softmax, and the prediction is the most likely digit:</p> \[p_k = \frac{e^{z_k}}{\sum_{j=0}^{9} e^{z_j}}, \qquad \hat{y} = \arg\max_k \, p_k .\] <h3 id="training">Training</h3> <p>The 60,000 MNIST training images were split 67% / 33% into training and held-out test sets. The network was trained with cross-entropy loss and Adam for 50 epochs, with the learning rate decayed by 10% after every epoch:</p> \[\eta_t = 0.001 \times 0.9^{\,t}, \qquad t = 0, 1, \dots, 49 .\] <p>It reaches <strong>99.21% accuracy</strong> on the held-out images. The trained network is then exported to ONNX (opset 11) with a dynamic batch size, giving a single 0.9 MB file that any ONNX runtime can execute.</p> <h2 id="deployment">Deployment</h2> <h3 id="flask-web-service">Flask web service</h3> <p>The original app wraps the ONNX model in a small Flask server (simplified):</p> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">session</span> <span class="o">=</span> <span class="n">ort</span><span class="p">.</span><span class="nc">InferenceSession</span><span class="p">(</span><span class="sh">"</span><span class="s">mnist_cnn.onnx</span><span class="sh">"</span><span class="p">)</span>
+
+<span class="nd">@app.route</span><span class="p">(</span><span class="sh">"</span><span class="s">/predict</span><span class="sh">"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="sh">"</span><span class="s">POST</span><span class="sh">"</span><span class="p">])</span>
+<span class="k">def</span> <span class="nf">predict</span><span class="p">():</span>
+    <span class="n">image</span> <span class="o">=</span> <span class="n">Image</span><span class="p">.</span><span class="nf">open</span><span class="p">(</span><span class="n">request</span><span class="p">.</span><span class="n">files</span><span class="p">[</span><span class="sh">"</span><span class="s">file</span><span class="sh">"</span><span class="p">]).</span><span class="nf">convert</span><span class="p">(</span><span class="sh">"</span><span class="s">L</span><span class="sh">"</span><span class="p">).</span><span class="nf">resize</span><span class="p">((</span><span class="mi">28</span><span class="p">,</span> <span class="mi">28</span><span class="p">))</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">asarray</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="n">float32</span><span class="p">)[</span><span class="bp">None</span><span class="p">,</span> <span class="bp">None</span><span class="p">]</span> <span class="o">/</span> <span class="mf">255.0</span>     <span class="c1"># [1, 1, 28, 28]
+</span>    <span class="n">logits</span> <span class="o">=</span> <span class="n">session</span><span class="p">.</span><span class="nf">run</span><span class="p">(</span><span class="bp">None</span><span class="p">,</span> <span class="p">{</span><span class="n">session</span><span class="p">.</span><span class="nf">get_inputs</span><span class="p">()[</span><span class="mi">0</span><span class="p">].</span><span class="n">name</span><span class="p">:</span> <span class="n">x</span><span class="p">})[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">probs</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">exp</span><span class="p">(</span><span class="n">logits</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="nf">exp</span><span class="p">(</span><span class="n">logits</span><span class="p">).</span><span class="nf">sum</span><span class="p">()</span>
+    <span class="k">return</span> <span class="nf">jsonify</span><span class="p">(</span><span class="n">prediction</span><span class="o">=</span><span class="nf">int</span><span class="p">(</span><span class="n">probs</span><span class="p">.</span><span class="nf">argmax</span><span class="p">()),</span> <span class="n">confidence</span><span class="o">=</span><span class="n">probs</span><span class="p">.</span><span class="nf">tolist</span><span class="p">())</span>
+</code></pre></div></div> <p>The web page uploads an image, the server runs the model, and the page draws the returned confidences as a bar chart.</p> <h3 id="in-the-browser">In the browser</h3> <p>The demo above loads <strong>the same <code class="language-plaintext highlighter-rouge">mnist_cnn.onnx</code> file</strong> with ONNX Runtime Web (WebAssembly), so inference happens on your device: there’s no server to run, it costs nothing to host, and your drawing never leaves the page.</p> <p>Real inputs rarely look like MNIST, so the browser version adds the same preprocessing that was used to build the dataset:</p> <ol> <li> <strong>Polarity.</strong> Digits must be white on black; dark-on-light images are inverted.</li> <li> <strong>Crop.</strong> The digit’s bounding box is cut out, discarding empty space.</li> <li> <strong>Scale.</strong> The digit is resized to fit a 20 × 20 box, keeping its aspect ratio.</li> <li> <strong>Centre.</strong> It is placed in a 28 × 28 frame so that its <strong>centre of mass</strong> sits in the middle:</li> </ol> \[\bar{x} = \frac{\sum_{i} x_i\, I_i}{\sum_i I_i}, \qquad \bar{y} = \frac{\sum_{i} y_i\, I_i}{\sum_i I_i}, \qquad (\bar{x}, \bar{y}) \to (14, 14).\] <p>Skipping these steps is the most common reason a 99 % model “fails” on hand-drawn digits: the network has only ever seen centred, normalized strokes.</p> <h2 id="takeaways">Takeaways</h2> <ul> <li> <strong>ONNX decouples training from serving.</strong> One file trained in PyTorch runs unchanged in Python (Flask) and in JavaScript (the browser).</li> <li> <strong>Preprocessing is part of the model.</strong> Matching the training distribution (polarity, size, centring) matters as much as accuracy on the test set.</li> <li> <strong>Small models belong at the edge.</strong> At 0.9 MB, this network loads in a moment and runs instantly on a phone, with no server at all.</li> </ul> <h2 id="code">Code</h2> <div class="pj-note pj-ref"> <p><i class="fa-solid fa-code"></i> <strong>Source:</strong> the training notebook, exported ONNX model and Flask app are in <a href="https://github.com/nsriad/MNIST-Flask-App" rel="external nofollow noopener" target="_blank">nsriad/MNIST-Flask-App</a>. The in-browser demo uses that same model file.</p> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> <span class="ft-line"> <img class="ft-mark" src="/assets/logos/nsr-flat-cobalt-light.svg" alt="" width="14" height="14"> © 2026 Md Nazmus Shakib <a class="footer-admin" href="/admin/" rel="nofollow" aria-label="Site admin">·</a> Updated Dec 2026 </span> </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "About",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-research",
+          title: "Research",
+          description: "Research on reliable multimodal learning, trustworthy machine intelligence and mixed-autonomy traffic for autonomous and cyber-physical systems. Publications listed newest first.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/research/";
+          },
+        },{id: "nav-experience",
+          title: "Experience",
+          description: "Research and teaching experience, from graduate research and teaching in the US to two and a half years as a Lecturer in Bangladesh.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/experience/";
+          },
+        },{id: "nav-projects",
+          title: "Projects",
+          description: "Research and coursework projects in multimodal fusion, traffic control, machine learning and computer architecture, several with full technical write-ups.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-awards",
+          title: "Awards",
+          description: "Honors, awards and certifications, including the ICEEICT 2021 Best Paper Award and the IEEE IV 2026 travel grant.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/awards/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "Curriculum vitae of Md Nazmus Shakib.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "dropdown-blog",
+              title: "Blog",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/blog/";
+              },
+            },{id: "dropdown-writing",
+              title: "Writing",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/writing/";
+              },
+            },{id: "dropdown-photography",
+              title: "Photography",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/photography/";
+              },
+            },{id: "dropdown-vlog",
+              title: "Vlog",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/vlog/";
+              },
+            },{id: "dropdown-news",
+              title: "News",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/news/";
+              },
+            },{id: "news-a-poster-learning-based-cpu-burst-prediction-for-efficient-scheduling-in-operating-systems-was-accepted-for-presentation-at-the-informs-annual-meeting-2025",
+          title: 'A poster “Learning-Based CPU Burst Prediction for Efficient Scheduling in Operating Systems” was...',
+          description: "",
+          section: "News",},{id: "news-our-paper-modeling-electric-vehicle-car-following-behavior-classical-vs-machine-learning-approach-was-accepted-at-ieee-itsc-2025-in-australia",
+          title: 'Our paper “Modeling Electric Vehicle Car-Following Behavior: Classical vs Machine Learning Approach” was...',
+          description: "",
+          section: "News",},{id: "news-our-paper-string-stability-assessment-of-followerstopper-as-wave-dampening-controller-for-mixed-autonomy-was-submitted-to-the-trb-annual-meeting-2026",
+          title: 'Our paper “String Stability Assessment of Followerstopper as Wave-Dampening Controller for Mixed-Autonomy” was...',
+          description: "",
+          section: "News",},{id: "news-presented-the-poster-learning-based-cpu-burst-prediction-for-efficient-scheduling-in-operating-systems-at-the-informs-annual-meeting-2025-in-atlanta-georgia-october-26-29",
+          title: 'Presented the poster “Learning-Based CPU Burst Prediction for Efficient Scheduling in Operating Systems”...',
+          description: "",
+          section: "News",},{id: "news-our-paper-modeling-electric-vehicle-car-following-behavior-classical-vs-machine-learning-approach-was-presented-at-ieee-itsc-2025-in-gold-coast-australia-november-18-21",
+          title: 'Our paper “Modeling Electric Vehicle Car-Following Behavior: Classical vs Machine Learning Approach” was...',
+          description: "",
+          section: "News",},{id: "news-our-paper-string-stability-assessment-of-followerstopper-as-wave-dampening-controller-for-mixed-autonomy-was-presented-at-the-trb-annual-meeting-2026-in-washington-d-c",
+          title: 'Our paper “String Stability Assessment of Followerstopper as Wave-Dampening Controller for Mixed-Autonomy” was...',
+          description: "",
+          section: "News",},{id: "news-spending-summer-2026-as-a-graduate-student-researcher-at-the-aarc-lab-university-of-alabama-in-huntsville",
+          title: 'Spending Summer 2026 as a Graduate Student Researcher at the AARC Lab, University...',
+          description: "",
+          section: "News",},{id: "news-presented-our-paper-string-stability-analysis-of-followerstopper-for-mixed-autonomy-vehicle-platoons-at-the-2026-ieee-intelligent-vehicles-symposium-iv-in-detroit-michigan-supported-by-an-ieee-iv-travel-grant",
+          title: 'Presented our paper “String Stability Analysis of Followerstopper for Mixed-Autonomy Vehicle Platoons” at...',
+          description: "",
+          section: "News",},{id: "news-submitted-our-paper-degradation-aware-lightweight-multimodal-fusion-for-resilient-headway-estimation-to-the-acm-ieee-international-conference-on-cyber-physical-systems-iccps",
+          title: 'Submitted our paper “Degradation-Aware Lightweight Multimodal Fusion for Resilient Headway Estimation” to the...',
+          description: "",
+          section: "News",},{id: "photos-moon-at-dusk",
+          title: 'Moon at dusk...',
+          description: "",
+          section: "Photos",handler: () => {
+              window.location.href = "/photos/moon-at-dusk/";
+            },},{id: "photos-sunset-at-lake-guntersville",
+          title: 'Sunset at Lake Guntersville',
+          description: "",
+          section: "Photos",handler: () => {
+              window.location.href = "/photos/sunset-at-lake-guntersville/";
+            },},{id: "projects-multimodal-headway-estimation-in-carla-ros-2",
+          title: 'Multimodal Headway Estimation in CARLA + ROS 2',
+          description: "A camera–LiDAR simulation pipeline in CARLA and ROS 2, and a lightweight fusion model that stays accurate when one sensor degrades.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/carla-ros2-fusion/";
+            },},{id: "projects-mnist-digit-classifier-web-app",
+          title: 'MNIST Digit Classifier Web App',
+          description: "A convolutional neural network for handwritten digits, exported to ONNX and deployed two ways, as a Flask web service and right here in your browser. Draw a digit and try it.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/mnist-flask/";
+            },},{id: "projects-radix-4-booth-vs-array-multiplier-rtl-to-layout",
+          title: 'Radix-4 Booth vs. Array Multiplier: RTL to Layout',
+          description: "An 8-bit signed radix-4 Booth multiplier and a Baugh-Wooley array baseline, taken from SystemVerilog to routed layout in 90 nm and compared on area, delay and power.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/booth-multiplier/";
+            },},{id: "projects-string-stability-of-followerstopper",
+          title: 'String Stability of Followerstopper',
+          description: "Does a wave-dampening controller actually stop phantom traffic jams in a mixed-autonomy platoon? A time-domain string-stability study in SUMO and CARLA.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/followerstopper/";
+            },},{id: "projects-driver-adaptive-abnormality-detection",
+          title: 'Driver-Adaptive Abnormality Detection',
+          description: "Soft-clustering each driver&#39;s own style to flag when they drive unlike themselves. Best Paper Award, ICEEICT 2021.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/driving-abnormality/";
+            },},{id: "projects-dnn-based-anticipatory-car-following",
+          title: 'DNN-Based Anticipatory Car Following',
+          description: "Distilling a Model Predictive Controller into neural networks for real-time, fuel-efficient anticipatory driving.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/dnn-car-following/";
+            },},{id: "projects-learning-based-cpu-burst-prediction",
+          title: 'Learning-Based CPU Burst Prediction',
+          description: "Predicting a process&#39;s run time at submission so CPU schedulers can make better decisions, with millisecond-free inference.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/cpu-burst/";
+            },},{id: "projects-two-vehicle-v2v-messaging-with-ros-2-simulink",
+          title: 'Two-Vehicle V2V Messaging with ROS 2 + Simulink',
+          description: "A MATLAB/Simulink prototype in which two vehicles exchange velocity and position over ROS 2 topics.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ros2-simulink/";
+            },},{id: "projects-parallel-bee-colony-optimization-for-pid-tuning",
+          title: 'Parallel Bee Colony Optimization for PID Tuning',
+          description: "A swarm-intelligence optimizer that tunes PID controllers automatically, made over 5× faster with OpenMP multithreading in C++.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/bco-pid/";
+            },},{id: "projects-cruise-control-with-ga-pid-and-lqr",
+          title: 'Cruise Control with GA-PID and LQR',
+          description: "A side-by-side study of PID and LQR speed controllers for a vehicle cruise control system, from the physics model to MATLAB/Simulink results.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/cruise-control/";
+            },},{id: "projects-16-bit-single-cycle-cpu-in-verilog",
+          title: '16-bit Single-Cycle CPU in Verilog',
+          description: "A custom 16-bit instruction set and the single-cycle processor that runs it, from opcode map to waveform-verified Verilog and an FPGA demo.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/isa-cpu/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%6D%64%6E%61%7A%6D%75%73.%73%68%61%6B%69%62.%63%73%65@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=0ulwrwEAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0000-0002-5209-9597", "_blank");
+        },
+      },{
+        id: 'social-researchgate',
+        title: 'ResearchGate',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.researchgate.net/profile/Md-Nazmus-Shakib-4/", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/nsriad", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/nazmus-shakib-riad", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>

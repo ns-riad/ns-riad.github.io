@@ -55,7 +55,7 @@ $glow-drift-time: 10s; /* one sweep; bigger = slower (e.g. 20s lively, 60s barel
 $glow-drift-distance: 8%; /* how far the glows travel (share of the screen) */
 $glow-drift-repeat: infinite; /* infinite = float back and forth forever; 1 = glide once, then rest at the end point */
 $glow-scroll: 25vh; /* how far the glows slide while scrolling top → bottom; 0 = they stay put */
-$glow-strength: 50%;
+$glow-strength: 30%;
 $glow-a: #ffebb8; /* warm yellow */
 $glow-b: #feefca; /* soft peach */
 /* dark mode: same layout, drift and scroll; its own colors and strength. Lighter warm tones lift the

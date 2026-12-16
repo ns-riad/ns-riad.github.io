@@ -29,3 +29,7 @@ assets/projects/
 SITE_GUIDE.md
 
 PageSpeed_Insight/
+
+# Source PDFs dropped next to images (graphical abstracts, paper figures). The site publishes only the
+# WebP/JPG made from them, so the PDFs stay on this computer.
+assets/img/**/*.pdf

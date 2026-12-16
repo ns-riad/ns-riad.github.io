@@ -37,8 +37,33 @@ html[data-theme="dark"] {
  * Some light tones to try: #f6f1e6 (ivory, current) · #f3ecdc (aged paper) · #f8f5ee (hint of warm)
  * ========================================================================== */
 $paper-enabled: true;
-$paper-light: #f9edcf;
-$paper-card-light: #fff6de;
+$paper-light: #fff8ec; /* cream base (was #f9edcf golden paper, cards #fff6de) */
+$paper-card-light: #fffcf6;
+/* PAGE GLOW (light and dark mode): two soft color washes behind the page, sized to the screen (not the page), so short
+   and very long pages look alike. Scrolling slides them: the top glow drifts away and the bottom one
+   rises in, so the tone shifts as you read (scroll position comes from a tiny script in header.liquid).
+     $glow-enabled  false → flat $paper-light
+     $glow-layout   diagonal (top-left → bottom-right) | sides (left ↔ right)
+     $glow-drift    true → the glows also float very slowly (off for visitors who prefer reduced motion);
+                    speed, distance and repeat below. The two glows always move as mirror images.
+     $glow-strength how visible the glows are, 0–100%
+     $glow-a / -b   the two colors (first: top-left or left; second: bottom-right or right) */
+$glow-enabled: true;
+$glow-layout: sides; // sides/diagonal
+$glow-drift: true;
+$glow-drift-time: 10s; /* one sweep; bigger = slower (e.g. 20s lively, 60s barely noticeable) */
+$glow-drift-distance: 8%; /* how far the glows travel (share of the screen) */
+$glow-drift-repeat: infinite; /* infinite = float back and forth forever; 1 = glide once, then rest at the end point */
+$glow-scroll: 25vh; /* how far the glows slide while scrolling top → bottom; 0 = they stay put */
+$glow-strength: 50%;
+$glow-a: #ffebb8; /* warm yellow */
+$glow-b: #feefca; /* soft peach */
+/* dark mode: same layout, drift and scroll; its own colors and strength. Lighter warm tones lift the
+   brown page like lamplight. $glow-dark-enabled: false → flat $paper-dark. */
+$glow-dark-enabled: false;
+$glow-dark-strength: 50%;
+$glow-dark-a: #b8935a; /* warm amber */
+$glow-dark-b: #b8935a; /* second glow (same = even, like light mode) */
 $paper-dark: #635843; /* dark-mode page: deep golden brown */
 $paper-card-dark: #564935; /* dark-mode cards, a touch lighter */
 $grain-opacity: 0; /* light-mode grain, 0 to 1 (0 = smooth paper) */
@@ -67,6 +92,96 @@ $footer-dark: #a5823f; /* dark-mode footer: antique gold, clearly lighter than t
     --global-footer-bg-color: #{$footer-dark};
     --global-footer-text-color: #24190b; /* dark ink reads better on the lighter gold */
     --global-footer-link-color: #1a1208;
+  }
+  @if $glow-enabled {
+    /* glow colors per theme; the layers below read these */
+    :root {
+      --glow-a: color-mix(in srgb, #{$glow-a} #{$glow-strength}, transparent);
+      --glow-b: color-mix(in srgb, #{$glow-b} #{$glow-strength}, transparent);
+    }
+    html[data-theme="dark"] {
+      --glow-a: color-mix(in srgb, #{$glow-dark-a} #{$glow-dark-strength}, transparent);
+      --glow-b: color-mix(in srgb, #{$glow-dark-b} #{$glow-dark-strength}, transparent);
+    }
+    /* each layer is 130% of the screen (inset -15%) so moving it never shows an edge */
+    body::before,
+    html::before {
+      content: "";
+      position: fixed;
+      inset: -15%;
+      z-index: -1;
+      pointer-events: none;
+      translate: 0 calc(var(--sp, 0) * -1 * #{$glow-scroll});
+      will-change: transform, translate;
+    }
+    @if $glow-layout == sides {
+      body::before {
+        background: radial-gradient(ellipse 40% 70% at 12% 50%, var(--glow-a), transparent 70%);
+      }
+      html::before {
+        background: radial-gradient(ellipse 40% 70% at 88% 50%, var(--glow-b), transparent 70%);
+      }
+    } @else {
+      body::before {
+        background: radial-gradient(ellipse 55% 45% at 18% 15%, var(--glow-a), transparent 70%);
+      }
+      html::before {
+        background: radial-gradient(ellipse 55% 45% at 85% 92%, var(--glow-b), transparent 70%);
+      }
+    }
+    @if not $glow-dark-enabled {
+      html[data-theme="dark"] body::before,
+      html[data-theme="dark"]::before {
+        display: none;
+      }
+    }
+    @if $glow-drift {
+      $d: $glow-drift-distance;
+      /* glow b mirrors glow a: left/right in "sides", through the center in "diagonal" */
+      $my: -1;
+      @if $glow-layout == sides {
+        $my: 1;
+      }
+      $mode: alternate;
+      @if $glow-drift-repeat == 1 {
+        $mode: forwards;
+      }
+      body::before {
+        animation: glow-drift-a $glow-drift-time ease-in-out $glow-drift-repeat $mode;
+      }
+      html::before {
+        animation: glow-drift-b $glow-drift-time ease-in-out $glow-drift-repeat $mode;
+      }
+      @keyframes glow-drift-a {
+        0% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate($d, $d * -0.6) scale(1.08); }
+        100% { transform: translate($d * 0.4, $d) scale(0.96); }
+      }
+      @keyframes glow-drift-b {
+        0% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(-$d, $d * -0.6 * $my) scale(1.08); }
+        100% { transform: translate($d * -0.4, $d * $my) scale(0.96); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        body::before,
+        html::before {
+          animation: none;
+        }
+      }
+    }
+    /* navbar lets the glow show through */
+    html:not([data-theme="dark"]) .navbar {
+      background-color: color-mix(in srgb, var(--global-bg-color) 72%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 1;
+    }
+    @media print {
+      body::before,
+      html::before {
+        display: none;
+      }
+    }
   }
   /* grain: fine neutral specks over the page (never blocks clicks). The specks are colorless
      (dark in light mode, light in dark mode), so a higher $grain-opacity adds texture, not color. */

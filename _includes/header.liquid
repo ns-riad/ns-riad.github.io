@@ -2,11 +2,13 @@
   SITE OVERRIDE of al_folio_core/_includes/header.liquid
   Changes: (1) dropdown children honour `section:` toggles, (2) icon-only search button (magnifying glass only; the ⌘K / Ctrl+K shortcut still works),
   (3) two-state theme button with circle reveal, (4) scroll reveal + cursor spotlight scripts at the bottom,
-  (5) phones: navbar hides on scroll down and returns on scroll up, (6) NSR mark in the brand (all pages).
+  (5) phones: navbar hides on scroll down and returns on scroll up, (6) NSR mark in the brand (all pages), (7) scroll position for the page glow.
 {% endcomment %}
 <header>
   <a class="skip-link" href="#main">Skip to content</a>
   <script>document.addEventListener("DOMContentLoaded",function(){var m=document.querySelector("[role=main]");if(m&&!m.id)m.id="main";});</script>
+  <script>/* page glow: --sp = how far down the page (0 → 1), used by the background glow */
+  (function(){var r=document.documentElement,q=0;function u(){q=0;var m=r.scrollHeight-innerHeight;r.style.setProperty("--sp",m>0?Math.min(1,Math.max(0,scrollY/m)).toFixed(3):0);}addEventListener("scroll",function(){if(!q){q=1;requestAnimationFrame(u);}},{passive:true});addEventListener("resize",u);addEventListener("load",u);u();})();</script>
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
